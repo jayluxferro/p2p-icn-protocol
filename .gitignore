@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+artifacts/latest-stress-bundle/
+artifacts/latest-transport-benchmark-bundle/
+*.aux *.bbl *.blg *.fdb_latexmk *.fls *.log *.out *.pdf
+.DS_Store

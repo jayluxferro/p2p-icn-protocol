@@ -1,0 +1,9 @@
+This study proposes a method for decentralized peer-to-peer communication that implements a publish-and-subscribe model by introducing an Information Center Network (ICN)-based multicast protocol at the MAC layer. The overall structure of this paper is well distributed, the text is smoothly elaborated, and the proposed decentralized peer-to-peer communication method is of interest to the reader. However, the following problems exist.
+
+1. The summary section is not comprehensive, please check and revise it carefully, and should focus on highlighting the innovation of the paper and the results of the new method described in the paper.
+
+2. The principle implementation of the P2P protocol proposed in this paper is not clearly described in part, and it is recommended to describe it in detail or add diagrams.
+
+ 
+
+After revising the content of the manuscript, I suggested that it be published.

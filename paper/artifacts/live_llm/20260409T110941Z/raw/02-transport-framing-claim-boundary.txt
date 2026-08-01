@@ -1,0 +1,4 @@
+╭─ ⚕ Hermes ───────────────────────────────────────────────────────────────────╮
+{"case_id":"transport-framing-claim-boundary","claim_label":"bounded_transport_or_security_signal","primary_gap":"heterogeneous_live_validation_missing","target_section":"limitations","tighten_limitations":true,"recommended_edit":"Revise claims to: binary framing reduced wire bytes in loopback and stress-bundle tests; do not generalize latency or deployment benefit beyond these bounded scenarios without heterogeneous live-network validation.","rationale":"The packet consistently shows lower wire bytes for binary framing in loopback and deterministic stress tests, but latency gains are mixed once authentication is added and no multi-hop, wireless, or gateway-mediated path is tested. That supports a bounded transport claim, not operational readiness.","confidence":0.93}
+
+session_id: 20260409_111044_682592

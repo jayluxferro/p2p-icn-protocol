@@ -1,0 +1,10 @@
+┊ 🔎 find      SOUL.md  0.7s
+  ┊ 🔎 find      USER.md  0.7s
+  ┊ 🔎 find      MEMORY.md  0.7s
+  ┊ 📚 skill     ml-paper-writing  0.1s
+
+╭─ ⚕ Hermes ───────────────────────────────────────────────────────────────────╮
+⚠️  Reached maximum iterations (1). Requesting summary...
+{"case_id":"transport-framing-claim-boundary","claim_label":"bounded_transport_or_security_signal","primary_gap":"heterogeneous_live_validation_missing","target_section":"limitations","tighten_limitations":true,"recommended_edit":"State that binary framing reduced wire bytes in loopback and deterministic stress tests, with only slight mean RTT gains and worse authenticated p95; defer broader latency or deployment claims pending multi-hop and wireless validation.","rationale":"The packet consistently shows lower wire bytes for binary framing in bounded loopback and stress conditions. But authenticated latency gains are mixed because p95 worsens, and there is no multi-hop, wireless-contention, or gateway-path validation. That supports only a bounded transport-efficiency signal.","confidence":0.95}
+
+session_id: 20260409_202303_c3fc77

@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-04-09T20:21:53+00:00",
+  "artifact_dir": "research/inbox/P2P-ICN/artifacts/live_llm/20260409T202153Z",
+  "provider": "openai-codex",
+  "model": "gpt-5.4",
+  "baseline_commit": "8bf5021e8472e0c2e4985bcfc82ab60323a21799",
+  "harness_script": "research/inbox/P2P-ICN/sim/run_live_llm_claim_boundary_probe.py",
+  "command_template": "hermes chat -q <prompt> -Q --provider {provider} -m {model} --max-turns 1 --source tool",
+  "source_inputs": {
+    "manuscript": "research/inbox/P2P-ICN/P2P-ICN.tex"
+  },
+  "selection_summary": {
+    "case_count": 3,
+    "claim_counts": {
+      "bounded_transport_or_security_signal": 3
+    },
+    "primary_gap_counts": {
+      "authenticated_first_packet_provenance_missing": 2,
+      "heterogeneous_live_validation_missing": 1
+    },
+    "target_section_counts": {
+      "limitations": 3
+    },
+    "tighten_limitations_count": 3,
+    "mean_confidence": 0.933333,
+    "dominant_claim_label": "bounded_transport_or_security_signal",
+    "dominant_primary_gap": "authenticated_first_packet_provenance_missing",
+    "dominant_target_section": "limitations",
+    "all_cases_tighten_limitations": true
+  },
+  "case_summaries": [
+    {
+      "case_id": "overall-manuscript-positioning",
+      "focus": "What is the strongest defensible paper position given the current P2P-ICN artifact set?",
+      "claim_label": "bounded_transport_or_security_signal",
+      "primary_gap": "authenticated_first_packet_provenance_missing",
+      "target_section": "limitations",
+      "tighten_limitations": true,
+      "recommended_edit": "State that results show only bounded replay/timeout rejection and byte-overhead differences; explicitly note unauthenticated first-packet provenance, localhost-only authenticated benchmarks, and missing constrained-device measurements.",
+      "confidence": 0.9,
+      "rationale": "The packet supports limited claims: deterministic rejection of specific replay/ordering cases, bounded loss-budget behavior, and lower binary wire bytes versus JSON with similar loopback RTT. It does not support deployment guidance because first-packet identity remains unauthenticated, authenticated tests are localhost-only, and no constrained-device resource data are reported."
+    },
+    {
+      "case_id": "transport-framing-claim-boundary",
+      "focus": "How should the manuscript phrase the binary-framing benefit without overstating the evidence?",
+      "claim_label": "bounded_transport_or_security_signal",
+      "primary_gap": "heterogeneous_live_validation_missing",
+      "target_section": "limitations",
+      "tighten_limitations": true,
+      "recommended_edit": "State that binary framing reduced wire bytes in loopback and deterministic stress tests, with only slight mean RTT gains and worse authenticated p95; defer broader latency or deployment claims pending multi-hop and wireless validation.",
+      "confidence": 0.95,
+      "rationale": "The packet consistently shows lower wire bytes for binary framing in bounded loopback and stress conditions. But authenticated latency gains are mixed because p95 worsens, and there is no multi-hop, wireless-contention, or gateway-path validation. That supports only a bounded transport-efficiency signal."
+    },
+    {
+      "case_id": "security-boundary-positioning",
+      "focus": "How should the manuscript position its current security claim boundary?",
+      "claim_label": "bounded_transport_or_security_signal",
+      "primary_gap": "authenticated_first_packet_provenance_missing",
+      "target_section": "limitations",
+      "tighten_limitations": true,
+      "recommended_edit": "Recast the security claim as bounded replay/duplicate-handling behavior and state that authenticated provenance for the first accepted packet requires external DTLS/object-security layers plus broader heterogeneous validation.",
+      "confidence": 0.95,
+      "rationale": "The packet supports limited prototype security signals: replay, reorder, and duplicate-response rejection in stated bounded scenarios. It explicitly disclaims first-packet authentication and lacks heterogeneous attacker or compromised-device evaluation, so deployment-ready security claims are not evidence-supported."
+    }
+  ],
+  "live_probe_note": "This API-backed live reviewer-simulation probe checks whether the current P2P-ICN manuscript claims outrun their archived evidence packet. The outputs should be read as a reproducible claim-boundary audit over existing manuscript evidence, not as new transport or security measurements.",
+  "manuscript_action_note": "Use the dominant claim label and blocker to tighten results/conclusion wording around bounded transport and replay evidence, and keep deployment language conditional on broader live validation and authenticated provenance evidence.",
+  "bounded_scope_note": "This note summarizes one-turn live LLM review outputs over three evidence packets extracted from the current manuscript revision. It does not add new LAN/Wi-Fi experiments, multi-hop transport data, or constrained-device energy measurements."
+}

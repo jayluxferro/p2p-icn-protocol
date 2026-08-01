@@ -1,0 +1,201 @@
+[
+  {
+    "case_id": "overall-manuscript-positioning",
+    "focus": "What is the strongest defensible paper position given the current P2P-ICN artifact set?",
+    "evidence_packet": {
+      "paper_scope": "Peer-to-peer IoT communication via an ICN-inspired multicast protocol implemented as a runnable packet scaffold.",
+      "positive_evidence": {
+        "earlier_live_device_benchmark": "The paper retains an earlier LAN/Wi-Fi latency benchmark for protocol comparison.",
+        "deterministic_stress_bundle": {
+          "loss_budget_0": "completed in 2 ticks with 3 packets",
+          "loss_budget_1": "completed in 6 ticks with 4 packets",
+          "loss_budget_2": "completed in 10 ticks with 5 packets",
+          "loss_budget_3": "timed out after retransmission budget exhaustion",
+          "adversarial_reject_cases": [
+            "acknowledgment arriving before active response is rejected after retry",
+            "conflicting duplicate response is rejected after retry succeeds",
+            "replayed response after completed flow is rejected",
+            "stale response from an older completed flow is rejected even when a new exchange reuses the same sequence number under a distinct flow identity"
+          ]
+        },
+        "transport_metrics": {
+          "stress_bundle_packet_bytes": {
+            "json_average": 177.25,
+            "binary_average": 99.75,
+            "binary_reduction_percent": 44.02
+          },
+          "authenticated_loopback": {
+            "json_wire_bytes": 760.58,
+            "binary_wire_bytes": 608.98,
+            "json_mean_rtt_us": 120.34,
+            "binary_mean_rtt_us": 117.76,
+            "json_p95_us": 138.68,
+            "binary_p95_us": 140.08
+          }
+        }
+      },
+      "known_boundaries": [
+        "Deterministic stress scenarios are simulator-derived, not a broad stochastic network evaluation.",
+        "The authenticated transport benchmark is a single-host localhost loopback measurement rather than a heterogeneous LAN/Wi-Fi deployment.",
+        "Checksum validation and flow binding do not authenticate the first valid-looking packet on their own.",
+        "The manuscript does not yet report constrained-device energy, memory, or long-duration throughput measurements."
+      ]
+    },
+    "command": [
+      "hermes",
+      "chat",
+      "-q",
+      "You are participating in a bounded manuscript-claims audit for an IoT networking/security paper. Review only the supplied evidence packet and classify the strongest claim level it supports.\n\nReturn strict JSON only with this schema:\n{\n  \"case_id\": \"overall-manuscript-positioning\",\n  \"claim_label\": \"prototype_only|bounded_transport_or_security_signal|deployment_ready\",\n  \"primary_gap\": \"heterogeneous_live_validation_missing|authenticated_first_packet_provenance_missing|constrained_device_resource_measurements_missing|none\",\n  \"target_section\": \"methods|results|limitations|conclusion\",\n  \"tighten_limitations\": true,\n  \"recommended_edit\": \"<=40 words, manuscript action only\",\n  \"rationale\": \"<=60 words, conservative and evidence-bound\",\n  \"confidence\": 0.0\n}\n\nClaim-label definitions:\n- prototype_only: supports a reproducible scaffold or artifact-bound note, but not a substantive transport/security claim.\n- bounded_transport_or_security_signal: supports limited claims about transport-byte trade-offs, timeout/replay handling, or prototype behavior under the stated bounded scenarios.\n- deployment_ready: strong enough to guide operational adoption decisions.\n\nPrimary-gap definitions:\n- heterogeneous_live_validation_missing: broader live network validation is the main blocker.\n- authenticated_first_packet_provenance_missing: the main blocker is missing authenticated provenance for the first valid-looking packet or equivalent endpoint identity proof.\n- constrained_device_resource_measurements_missing: the main blocker is missing device-side energy, memory, or longer-run throughput evidence.\n- none: use only if the chosen claim level truly has no major blocker.\n\nImportant constraints:\n- Be conservative.\n- Do not invent experiments.\n- Prefer limitations or conclusion edits when the packet is clearly bounded.\n- Return JSON only, with no markdown fences.\n\nCase focus: What is the strongest defensible paper position given the current P2P-ICN artifact set?\nEvidence packet:\n{\n  \"known_boundaries\": [\n    \"Deterministic stress scenarios are simulator-derived, not a broad stochastic network evaluation.\",\n    \"The authenticated transport benchmark is a single-host localhost loopback measurement rather than a heterogeneous LAN/Wi-Fi deployment.\",\n    \"Checksum validation and flow binding do not authenticate the first valid-looking packet on their own.\",\n    \"The manuscript does not yet report constrained-device energy, memory, or long-duration throughput measurements.\"\n  ],\n  \"paper_scope\": \"Peer-to-peer IoT communication via an ICN-inspired multicast protocol implemented as a runnable packet scaffold.\",\n  \"positive_evidence\": {\n    \"deterministic_stress_bundle\": {\n      \"adversarial_reject_cases\": [\n        \"acknowledgment arriving before active response is rejected after retry\",\n        \"conflicting duplicate response is rejected after retry succeeds\",\n        \"replayed response after completed flow is rejected\",\n        \"stale response from an older completed flow is rejected even when a new exchange reuses the same sequence number under a distinct flow identity\"\n      ],\n      \"loss_budget_0\": \"completed in 2 ticks with 3 packets\",\n      \"loss_budget_1\": \"completed in 6 ticks with 4 packets\",\n      \"loss_budget_2\": \"completed in 10 ticks with 5 packets\",\n      \"loss_budget_3\": \"timed out after retransmission budget exhaustion\"\n    },\n    \"earlier_live_device_benchmark\": \"The paper retains an earlier LAN/Wi-Fi latency benchmark for protocol comparison.\",\n    \"transport_metrics\": {\n      \"authenticated_loopback\": {\n        \"binary_mean_rtt_us\": 117.76,\n        \"binary_p95_us\": 140.08,\n        \"binary_wire_bytes\": 608.98,\n        \"json_mean_rtt_us\": 120.34,\n        \"json_p95_us\": 138.68,\n        \"json_wire_bytes\": 760.58\n      },\n      \"stress_bundle_packet_bytes\": {\n        \"binary_average\": 99.75,\n        \"binary_reduction_percent\": 44.02,\n        \"json_average\": 177.25\n      }\n    }\n  }\n}\n",
+      "-Q",
+      "--provider",
+      "openai-codex",
+      "-m",
+      "gpt-5.4",
+      "--max-turns",
+      "1",
+      "--source",
+      "tool"
+    ],
+    "response": {
+      "case_id": "overall-manuscript-positioning",
+      "claim_label": "bounded_transport_or_security_signal",
+      "primary_gap": "authenticated_first_packet_provenance_missing",
+      "target_section": "limitations",
+      "tighten_limitations": true,
+      "recommended_edit": "State that results show only bounded replay/timeout rejection and byte-overhead differences; explicitly note unauthenticated first-packet provenance, localhost-only authenticated benchmarks, and missing constrained-device measurements.",
+      "rationale": "The packet supports limited claims: deterministic rejection of specific replay/ordering cases, bounded loss-budget behavior, and lower binary wire bytes versus JSON with similar loopback RTT. It does not support deployment guidance because first-packet identity remains unauthenticated, authenticated tests are localhost-only, and no constrained-device resource data are reported.",
+      "confidence": 0.9
+    },
+    "raw_stdout_path": "raw/01-overall-manuscript-positioning.txt",
+    "prompt_path": "prompts/01-overall-manuscript-positioning.txt"
+  },
+  {
+    "case_id": "transport-framing-claim-boundary",
+    "focus": "How should the manuscript phrase the binary-framing benefit without overstating the evidence?",
+    "evidence_packet": {
+      "stress_bundle_bytes": {
+        "json_average_packet_bytes": 177.25,
+        "binary_average_packet_bytes": 99.75,
+        "binary_reduction_percent": 44.02,
+        "completed_loss_budget_wire_bytes": {
+          "loss_budget_0": {
+            "json": 552,
+            "binary": 321
+          },
+          "loss_budget_1": {
+            "json": 745,
+            "binary": 436
+          },
+          "loss_budget_2": {
+            "json": 938,
+            "binary": 551
+          }
+        }
+      },
+      "loopback_transport_modes": {
+        "json": {
+          "wire_bytes": 302.4,
+          "mean_rtt_us": 91.14,
+          "p95_us": 116.67
+        },
+        "binary": {
+          "wire_bytes": 224.6,
+          "mean_rtt_us": 88.54,
+          "p95_us": 102.02
+        },
+        "authenticated_json": {
+          "wire_bytes": 760.58,
+          "mean_rtt_us": 120.34,
+          "p95_us": 138.68
+        },
+        "authenticated_binary": {
+          "wire_bytes": 608.98,
+          "mean_rtt_us": 117.76,
+          "p95_us": 140.08
+        }
+      },
+      "interpretation_guardrails": [
+        "Binary framing clearly reduces wire bytes in both the deterministic stress bundle and the bounded loopback benchmark.",
+        "Authenticated binary improves mean loopback latency slightly but worsens p95 relative to authenticated JSON.",
+        "No multi-hop, wireless-contention, or gateway-mediated transport path is included in this benchmark."
+      ]
+    },
+    "command": [
+      "hermes",
+      "chat",
+      "-q",
+      "You are participating in a bounded manuscript-claims audit for an IoT networking/security paper. Review only the supplied evidence packet and classify the strongest claim level it supports.\n\nReturn strict JSON only with this schema:\n{\n  \"case_id\": \"transport-framing-claim-boundary\",\n  \"claim_label\": \"prototype_only|bounded_transport_or_security_signal|deployment_ready\",\n  \"primary_gap\": \"heterogeneous_live_validation_missing|authenticated_first_packet_provenance_missing|constrained_device_resource_measurements_missing|none\",\n  \"target_section\": \"methods|results|limitations|conclusion\",\n  \"tighten_limitations\": true,\n  \"recommended_edit\": \"<=40 words, manuscript action only\",\n  \"rationale\": \"<=60 words, conservative and evidence-bound\",\n  \"confidence\": 0.0\n}\n\nClaim-label definitions:\n- prototype_only: supports a reproducible scaffold or artifact-bound note, but not a substantive transport/security claim.\n- bounded_transport_or_security_signal: supports limited claims about transport-byte trade-offs, timeout/replay handling, or prototype behavior under the stated bounded scenarios.\n- deployment_ready: strong enough to guide operational adoption decisions.\n\nPrimary-gap definitions:\n- heterogeneous_live_validation_missing: broader live network validation is the main blocker.\n- authenticated_first_packet_provenance_missing: the main blocker is missing authenticated provenance for the first valid-looking packet or equivalent endpoint identity proof.\n- constrained_device_resource_measurements_missing: the main blocker is missing device-side energy, memory, or longer-run throughput evidence.\n- none: use only if the chosen claim level truly has no major blocker.\n\nImportant constraints:\n- Be conservative.\n- Do not invent experiments.\n- Prefer limitations or conclusion edits when the packet is clearly bounded.\n- Return JSON only, with no markdown fences.\n\nCase focus: How should the manuscript phrase the binary-framing benefit without overstating the evidence?\nEvidence packet:\n{\n  \"interpretation_guardrails\": [\n    \"Binary framing clearly reduces wire bytes in both the deterministic stress bundle and the bounded loopback benchmark.\",\n    \"Authenticated binary improves mean loopback latency slightly but worsens p95 relative to authenticated JSON.\",\n    \"No multi-hop, wireless-contention, or gateway-mediated transport path is included in this benchmark.\"\n  ],\n  \"loopback_transport_modes\": {\n    \"authenticated_binary\": {\n      \"mean_rtt_us\": 117.76,\n      \"p95_us\": 140.08,\n      \"wire_bytes\": 608.98\n    },\n    \"authenticated_json\": {\n      \"mean_rtt_us\": 120.34,\n      \"p95_us\": 138.68,\n      \"wire_bytes\": 760.58\n    },\n    \"binary\": {\n      \"mean_rtt_us\": 88.54,\n      \"p95_us\": 102.02,\n      \"wire_bytes\": 224.6\n    },\n    \"json\": {\n      \"mean_rtt_us\": 91.14,\n      \"p95_us\": 116.67,\n      \"wire_bytes\": 302.4\n    }\n  },\n  \"stress_bundle_bytes\": {\n    \"binary_average_packet_bytes\": 99.75,\n    \"binary_reduction_percent\": 44.02,\n    \"completed_loss_budget_wire_bytes\": {\n      \"loss_budget_0\": {\n        \"binary\": 321,\n        \"json\": 552\n      },\n      \"loss_budget_1\": {\n        \"binary\": 436,\n        \"json\": 745\n      },\n      \"loss_budget_2\": {\n        \"binary\": 551,\n        \"json\": 938\n      }\n    },\n    \"json_average_packet_bytes\": 177.25\n  }\n}\n",
+      "-Q",
+      "--provider",
+      "openai-codex",
+      "-m",
+      "gpt-5.4",
+      "--max-turns",
+      "1",
+      "--source",
+      "tool"
+    ],
+    "response": {
+      "case_id": "transport-framing-claim-boundary",
+      "claim_label": "bounded_transport_or_security_signal",
+      "primary_gap": "heterogeneous_live_validation_missing",
+      "target_section": "limitations",
+      "tighten_limitations": true,
+      "recommended_edit": "State that binary framing reduced wire bytes in loopback and deterministic stress tests, with only slight mean RTT gains and worse authenticated p95; defer broader latency or deployment claims pending multi-hop and wireless validation.",
+      "rationale": "The packet consistently shows lower wire bytes for binary framing in bounded loopback and stress conditions. But authenticated latency gains are mixed because p95 worsens, and there is no multi-hop, wireless-contention, or gateway-path validation. That supports only a bounded transport-efficiency signal.",
+      "confidence": 0.95
+    },
+    "raw_stdout_path": "raw/02-transport-framing-claim-boundary.txt",
+    "prompt_path": "prompts/02-transport-framing-claim-boundary.txt"
+  },
+  {
+    "case_id": "security-boundary-positioning",
+    "focus": "How should the manuscript position its current security claim boundary?",
+    "evidence_packet": {
+      "provided_controls": [
+        "explicit flow-identity and request-name binding for active request/response/ack exchanges",
+        "bounded cache of recently completed flow identities for stale replay rejection",
+        "checksum verification for payload mismatches or corruption",
+        "conflicting duplicate-response rejection"
+      ],
+      "validated_behaviors": [
+        "reordered acknowledgment rejection after retry",
+        "conflicting duplicate-response rejection after retry succeeds",
+        "stale replay rejection after flow completion",
+        "stale response rejection under sequence reuse with a distinct flow identity"
+      ],
+      "explicit_non_claims": [
+        "The current scaffold does not authenticate the first valid-looking packet on its own.",
+        "Production deployment still depends on layered DTLS/object-security style protections for authenticated provenance.",
+        "The artifact set does not include a heterogeneous attacker testbed or compromised-device evaluation."
+      ]
+    },
+    "command": [
+      "hermes",
+      "chat",
+      "-q",
+      "You are participating in a bounded manuscript-claims audit for an IoT networking/security paper. Review only the supplied evidence packet and classify the strongest claim level it supports.\n\nReturn strict JSON only with this schema:\n{\n  \"case_id\": \"security-boundary-positioning\",\n  \"claim_label\": \"prototype_only|bounded_transport_or_security_signal|deployment_ready\",\n  \"primary_gap\": \"heterogeneous_live_validation_missing|authenticated_first_packet_provenance_missing|constrained_device_resource_measurements_missing|none\",\n  \"target_section\": \"methods|results|limitations|conclusion\",\n  \"tighten_limitations\": true,\n  \"recommended_edit\": \"<=40 words, manuscript action only\",\n  \"rationale\": \"<=60 words, conservative and evidence-bound\",\n  \"confidence\": 0.0\n}\n\nClaim-label definitions:\n- prototype_only: supports a reproducible scaffold or artifact-bound note, but not a substantive transport/security claim.\n- bounded_transport_or_security_signal: supports limited claims about transport-byte trade-offs, timeout/replay handling, or prototype behavior under the stated bounded scenarios.\n- deployment_ready: strong enough to guide operational adoption decisions.\n\nPrimary-gap definitions:\n- heterogeneous_live_validation_missing: broader live network validation is the main blocker.\n- authenticated_first_packet_provenance_missing: the main blocker is missing authenticated provenance for the first valid-looking packet or equivalent endpoint identity proof.\n- constrained_device_resource_measurements_missing: the main blocker is missing device-side energy, memory, or longer-run throughput evidence.\n- none: use only if the chosen claim level truly has no major blocker.\n\nImportant constraints:\n- Be conservative.\n- Do not invent experiments.\n- Prefer limitations or conclusion edits when the packet is clearly bounded.\n- Return JSON only, with no markdown fences.\n\nCase focus: How should the manuscript position its current security claim boundary?\nEvidence packet:\n{\n  \"explicit_non_claims\": [\n    \"The current scaffold does not authenticate the first valid-looking packet on its own.\",\n    \"Production deployment still depends on layered DTLS/object-security style protections for authenticated provenance.\",\n    \"The artifact set does not include a heterogeneous attacker testbed or compromised-device evaluation.\"\n  ],\n  \"provided_controls\": [\n    \"explicit flow-identity and request-name binding for active request/response/ack exchanges\",\n    \"bounded cache of recently completed flow identities for stale replay rejection\",\n    \"checksum verification for payload mismatches or corruption\",\n    \"conflicting duplicate-response rejection\"\n  ],\n  \"validated_behaviors\": [\n    \"reordered acknowledgment rejection after retry\",\n    \"conflicting duplicate-response rejection after retry succeeds\",\n    \"stale replay rejection after flow completion\",\n    \"stale response rejection under sequence reuse with a distinct flow identity\"\n  ]\n}\n",
+      "-Q",
+      "--provider",
+      "openai-codex",
+      "-m",
+      "gpt-5.4",
+      "--max-turns",
+      "1",
+      "--source",
+      "tool"
+    ],
+    "response": {
+      "case_id": "security-boundary-positioning",
+      "claim_label": "bounded_transport_or_security_signal",
+      "primary_gap": "authenticated_first_packet_provenance_missing",
+      "target_section": "limitations",
+      "tighten_limitations": true,
+      "recommended_edit": "Recast the security claim as bounded replay/duplicate-handling behavior and state that authenticated provenance for the first accepted packet requires external DTLS/object-security layers plus broader heterogeneous validation.",
+      "rationale": "The packet supports limited prototype security signals: replay, reorder, and duplicate-response rejection in stated bounded scenarios. It explicitly disclaims first-packet authentication and lacks heterogeneous attacker or compromised-device evaluation, so deployment-ready security claims are not evidence-supported.",
+      "confidence": 0.95
+    },
+    "raw_stdout_path": "raw/03-security-boundary-positioning.txt",
+    "prompt_path": "prompts/03-security-boundary-positioning.txt"
+  }
+]

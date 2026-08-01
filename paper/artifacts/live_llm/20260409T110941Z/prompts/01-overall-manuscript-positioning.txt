@@ -1,0 +1,72 @@
+You are participating in a bounded manuscript-claims audit for an IoT networking/security paper. Review only the supplied evidence packet and classify the strongest claim level it supports.
+
+Return strict JSON only with this schema:
+{
+  "case_id": "overall-manuscript-positioning",
+  "claim_label": "prototype_only|bounded_transport_or_security_signal|deployment_ready",
+  "primary_gap": "heterogeneous_live_validation_missing|authenticated_first_packet_provenance_missing|constrained_device_resource_measurements_missing|none",
+  "target_section": "methods|results|limitations|conclusion",
+  "tighten_limitations": true,
+  "recommended_edit": "<=40 words, manuscript action only",
+  "rationale": "<=60 words, conservative and evidence-bound",
+  "confidence": 0.0
+}
+
+Claim-label definitions:
+- prototype_only: supports a reproducible scaffold or artifact-bound note, but not a substantive transport/security claim.
+- bounded_transport_or_security_signal: supports limited claims about transport-byte trade-offs, timeout/replay handling, or prototype behavior under the stated bounded scenarios.
+- deployment_ready: strong enough to guide operational adoption decisions.
+
+Primary-gap definitions:
+- heterogeneous_live_validation_missing: broader live network validation is the main blocker.
+- authenticated_first_packet_provenance_missing: the main blocker is missing authenticated provenance for the first valid-looking packet or equivalent endpoint identity proof.
+- constrained_device_resource_measurements_missing: the main blocker is missing device-side energy, memory, or longer-run throughput evidence.
+- none: use only if the chosen claim level truly has no major blocker.
+
+Important constraints:
+- Be conservative.
+- Do not invent experiments.
+- Prefer limitations or conclusion edits when the packet is clearly bounded.
+- Return JSON only, with no markdown fences.
+
+Case focus: What is the strongest defensible paper position given the current P2P-ICN artifact set?
+Evidence packet:
+{
+  "known_boundaries": [
+    "Deterministic stress scenarios are simulator-derived, not a broad stochastic network evaluation.",
+    "The authenticated transport benchmark is a single-host localhost loopback measurement rather than a heterogeneous LAN/Wi-Fi deployment.",
+    "Checksum validation and flow binding do not authenticate the first valid-looking packet on their own.",
+    "The manuscript does not yet report constrained-device energy, memory, or long-duration throughput measurements."
+  ],
+  "paper_scope": "Peer-to-peer IoT communication via an ICN-inspired multicast protocol implemented as a runnable packet scaffold.",
+  "positive_evidence": {
+    "deterministic_stress_bundle": {
+      "adversarial_reject_cases": [
+        "acknowledgment arriving before active response is rejected after retry",
+        "conflicting duplicate response is rejected after retry succeeds",
+        "replayed response after completed flow is rejected",
+        "stale response from an older completed flow is rejected even when a new exchange reuses the same sequence number under a distinct flow identity"
+      ],
+      "loss_budget_0": "completed in 2 ticks with 3 packets",
+      "loss_budget_1": "completed in 6 ticks with 4 packets",
+      "loss_budget_2": "completed in 10 ticks with 5 packets",
+      "loss_budget_3": "timed out after retransmission budget exhaustion"
+    },
+    "earlier_live_device_benchmark": "The paper retains an earlier LAN/Wi-Fi latency benchmark for protocol comparison.",
+    "transport_metrics": {
+      "authenticated_loopback": {
+        "binary_mean_rtt_us": 117.76,
+        "binary_p95_us": 140.08,
+        "binary_wire_bytes": 608.98,
+        "json_mean_rtt_us": 120.34,
+        "json_p95_us": 138.68,
+        "json_wire_bytes": 760.58
+      },
+      "stress_bundle_packet_bytes": {
+        "binary_average": 99.75,
+        "binary_reduction_percent": 44.02,
+        "json_average": 177.25
+      }
+    }
+  }
+}

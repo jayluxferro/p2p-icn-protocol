@@ -1,0 +1,140 @@
+# Device inventory for P2P-ICN Levis benchmarks
+# Maps the same device classes used in the original LiMP Technologies 2022 paper
+
+devices:
+  - id: pi-1
+    hostname: raspberrypi-1.local
+    arch: armv7l
+    class: class-1          # IETF IoT classification
+    cpu: ARM Cortex-A53
+    memory_mb: 1024
+    os: raspbian
+    interfaces: [wlan0, eth0]
+    roles: [aggregator, sensor-gateway]
+
+  - id: pi-2
+    hostname: raspberrypi-2.local
+    arch: armv7l
+    class: class-1
+    cpu: ARM Cortex-A53
+    memory_mb: 1024
+    os: raspbian
+    interfaces: [wlan0, eth0]
+    roles: [aggregator]
+
+  - id: nano-1
+    hostname: jetson-nano-1.local
+    arch: aarch64
+    class: class-2
+    cpu: ARM Cortex-A57 MPCore
+    memory_mb: 4096
+    os: ubuntu
+    interfaces: [wlan0, eth0]
+    roles: [pool-gateway, aggregator]
+
+  - id: nano-2
+    hostname: jetson-nano-2.local
+    arch: aarch64
+    class: class-2
+    cpu: ARM Cortex-A57 MPCore
+    memory_mb: 4096
+    os: ubuntu
+    interfaces: [wlan0, eth0]
+    roles: [pool-gateway]
+
+  - id: tegra-1
+    hostname: tegra-1.local
+    arch: aarch64
+    class: class-2
+    cpu: ARM Cortex-A57 MPCore
+    memory_mb: 4096
+    os: ubuntu
+    interfaces: [wlan0, eth0]
+    roles: [pool-gateway]
+
+  - id: tegra-2
+    hostname: tegra-2.local
+    arch: aarch64
+    class: class-2
+    cpu: ARM Cortex-A57 MPCore
+    memory_mb: 4096
+    os: ubuntu
+    interfaces: [wlan0, eth0]
+    roles: [pool-gateway]
+
+  - id: phone-1
+    hostname: iphone-1.local
+    arch: aarch64
+    class: class-2
+    cpu: Apple A10 Fusion
+    memory_mb: 2048
+    os: ios
+    interfaces: [wlan0]
+    roles: [sensor-gateway]
+
+  - id: phone-2
+    hostname: iphone-2.local
+    arch: aarch64
+    class: class-2
+    cpu: Apple A10 Fusion
+    memory_mb: 2048
+    os: ios
+    interfaces: [wlan0]
+    roles: [sensor-gateway]
+
+  - id: controller
+    hostname: localhost
+    arch: arm64  # or x86_64
+    class: class-2
+    cpu: Apple M-series
+    memory_mb: 16384
+    os: darwin
+    interfaces: [en0]
+    roles: [orchestrator]
+
+# Device pairings for benchmarks (matches original paper: 2-to-5 mapping per type)
+pairings:
+  lan:
+    - [pi-1, pi-2]
+    - [pi-1, nano-1]
+    - [pi-1, nano-2]
+    - [pi-1, tegra-1]
+    - [pi-1, tegra-2]
+    - [pi-2, nano-1]
+    - [pi-2, nano-2]
+    - [pi-2, tegra-1]
+    - [pi-2, tegra-2]
+    - [nano-1, nano-2]
+    - [nano-1, tegra-1]
+    - [nano-1, tegra-2]
+    - [nano-2, tegra-1]
+    - [nano-2, tegra-2]
+    - [tegra-1, tegra-2]
+    - [pi-1, phone-1]
+    - [nano-1, phone-1]
+    - [tegra-1, phone-1]
+    - [pi-1, phone-2]
+    - [nano-1, phone-2]
+
+  wifi:
+    - [pi-1, pi-2]
+    - [pi-1, nano-1]
+    - [pi-1, nano-2]
+    - [pi-1, tegra-1]
+    - [pi-1, tegra-2]
+    - [nano-1, nano-2]
+    - [nano-1, tegra-1]
+    - [tegra-1, tegra-2]
+    - [pi-1, phone-1]
+    - [nano-1, phone-1]
+    - [tegra-1, phone-1]
+
+# Benchmark parameters (fallback defaults; network-tuned values come from
+# deploy/profiles/<profile>.yaml via harness apply_profile)
+benchmark:
+  file_sizes_mb: [0.5, 1.0, 1.5, 2.0]  # MB
+  payload_sizes: [0, 16, 32, 64, 128, 256, 512, 1024]  # bytes
+  iterations: 100                   # iterations per payload size
+  warmup: 10                        # warmup iterations discarded
+  timeout_seconds: 30
+  transport_modes: [tcp, udp, udp-dtls]  # transport variants to test

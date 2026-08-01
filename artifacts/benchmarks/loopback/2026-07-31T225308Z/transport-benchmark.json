@@ -1,0 +1,373 @@
+{
+  "generated_at": "2026-07-31T22:53:27.830155Z",
+  "iterations": 5000,
+  "channel_id": "lan-a",
+  "notes": {
+    "scope": "Microbenchmark of local Levis packet serialization and authenticated-envelope overhead; not a live LAN/Wi-Fi transport run.",
+    "security_boundary": "Authenticated modes measure HMAC envelope overhead with bounded nonce replay tracking, but do not replace full key exchange or session security."
+  },
+  "results": [
+    {
+      "sample": "discovery",
+      "description": "Stateless discovery probe used before content requests.",
+      "transport": "levis",
+      "authenticated": false,
+      "wire_bytes": 53,
+      "encode_total_ns": 11939791,
+      "decode_total_ns": 12078708,
+      "average_encode_ns": 2387.96,
+      "average_decode_ns": 2415.74,
+      "average_round_trip_ns": 4803.7,
+      "encode_messages_per_second": 418767.8,
+      "decode_messages_per_second": 413951.56,
+      "round_trip_messages_per_second": 208172.88
+    },
+    {
+      "sample": "discovery",
+      "description": "Stateless discovery probe used before content requests.",
+      "transport": "levis",
+      "authenticated": true,
+      "wire_bytes": 243.78,
+      "encode_total_ns": 31557042,
+      "decode_total_ns": 30862375,
+      "average_encode_ns": 6311.41,
+      "average_decode_ns": 6172.48,
+      "average_round_trip_ns": 12483.88,
+      "encode_messages_per_second": 158443.24,
+      "decode_messages_per_second": 162009.57,
+      "round_trip_messages_per_second": 80103.28
+    },
+    {
+      "sample": "request",
+      "description": "Interest packet with an explicit deterministic fixture flow identity.",
+      "transport": "levis",
+      "authenticated": false,
+      "wire_bytes": 90,
+      "encode_total_ns": 13021250,
+      "decode_total_ns": 12811458,
+      "average_encode_ns": 2604.25,
+      "average_decode_ns": 2562.29,
+      "average_round_trip_ns": 5166.54,
+      "encode_messages_per_second": 383987.71,
+      "decode_messages_per_second": 390275.64,
+      "round_trip_messages_per_second": 193553.07
+    },
+    {
+      "sample": "request",
+      "description": "Interest packet with an explicit deterministic fixture flow identity.",
+      "transport": "levis",
+      "authenticated": true,
+      "wire_bytes": 317.78,
+      "encode_total_ns": 33443833,
+      "decode_total_ns": 32062500,
+      "average_encode_ns": 6688.77,
+      "average_decode_ns": 6412.5,
+      "average_round_trip_ns": 13101.27,
+      "encode_messages_per_second": 149504.39,
+      "decode_messages_per_second": 155945.42,
+      "round_trip_messages_per_second": 76328.5
+    },
+    {
+      "sample": "response",
+      "description": "Compact single-reading content response bound to the request flow identity.",
+      "transport": "levis",
+      "authenticated": false,
+      "wire_bytes": 86,
+      "encode_total_ns": 12772958,
+      "decode_total_ns": 12792458,
+      "average_encode_ns": 2554.59,
+      "average_decode_ns": 2558.49,
+      "average_round_trip_ns": 5113.08,
+      "encode_messages_per_second": 391452.0,
+      "decode_messages_per_second": 390855.3,
+      "round_trip_messages_per_second": 195576.71
+    },
+    {
+      "sample": "response",
+      "description": "Compact single-reading content response bound to the request flow identity.",
+      "transport": "levis",
+      "authenticated": true,
+      "wire_bytes": 309.78,
+      "encode_total_ns": 33375333,
+      "decode_total_ns": 32564875,
+      "average_encode_ns": 6675.07,
+      "average_decode_ns": 6512.98,
+      "average_round_trip_ns": 13188.04,
+      "encode_messages_per_second": 149811.24,
+      "decode_messages_per_second": 153539.67,
+      "round_trip_messages_per_second": 75826.27
+    },
+    {
+      "sample": "bulk_response",
+      "description": "Larger multi-reading telemetry batch used to expose payload-size-dependent transport overhead.",
+      "transport": "levis",
+      "authenticated": false,
+      "wire_bytes": 693,
+      "encode_total_ns": 17794791,
+      "decode_total_ns": 14927583,
+      "average_encode_ns": 3558.96,
+      "average_decode_ns": 2985.52,
+      "average_round_trip_ns": 6544.47,
+      "encode_messages_per_second": 280981.1,
+      "decode_messages_per_second": 334950.41,
+      "round_trip_messages_per_second": 152800.65
+    },
+    {
+      "sample": "bulk_response",
+      "description": "Larger multi-reading telemetry batch used to expose payload-size-dependent transport overhead.",
+      "transport": "levis",
+      "authenticated": true,
+      "wire_bytes": 1523.78,
+      "encode_total_ns": 59356708,
+      "decode_total_ns": 49563375,
+      "average_encode_ns": 11871.34,
+      "average_decode_ns": 9912.67,
+      "average_round_trip_ns": 21784.02,
+      "encode_messages_per_second": 84236.48,
+      "decode_messages_per_second": 100880.94,
+      "round_trip_messages_per_second": 45905.22
+    },
+    {
+      "sample": "ack",
+      "description": "Terminal acknowledgement for the active flow.",
+      "transport": "levis",
+      "authenticated": false,
+      "wire_bytes": 70,
+      "encode_total_ns": 12514875,
+      "decode_total_ns": 12969750,
+      "average_encode_ns": 2502.97,
+      "average_decode_ns": 2593.95,
+      "average_round_trip_ns": 5096.92,
+      "encode_messages_per_second": 399524.57,
+      "decode_messages_per_second": 385512.44,
+      "round_trip_messages_per_second": 196196.73
+    },
+    {
+      "sample": "ack",
+      "description": "Terminal acknowledgement for the active flow.",
+      "transport": "levis",
+      "authenticated": true,
+      "wire_bytes": 277.78,
+      "encode_total_ns": 32743500,
+      "decode_total_ns": 31584792,
+      "average_encode_ns": 6548.7,
+      "average_decode_ns": 6316.96,
+      "average_round_trip_ns": 12865.66,
+      "encode_messages_per_second": 152702.06,
+      "decode_messages_per_second": 158304.03,
+      "round_trip_messages_per_second": 77726.3
+    }
+  ],
+  "summary": {
+    "levis": {
+      "mode": "levis",
+      "sample_count": 5,
+      "average_wire_bytes": 198.4,
+      "corpus_wire_bytes": 992.0,
+      "average_encode_ns": 2721.75,
+      "average_decode_ns": 2623.2,
+      "average_round_trip_ns": 5344.94,
+      "encode_messages_per_second": 367411.21,
+      "decode_messages_per_second": 381214.08,
+      "round_trip_messages_per_second": 187092.77
+    },
+    "authenticated_levis": {
+      "mode": "authenticated_levis",
+      "sample_count": 5,
+      "average_wire_bytes": 534.58,
+      "corpus_wire_bytes": 2672.9,
+      "average_encode_ns": 7619.06,
+      "average_decode_ns": 7065.52,
+      "average_round_trip_ns": 14684.57,
+      "encode_messages_per_second": 131249.82,
+      "decode_messages_per_second": 141532.44,
+      "round_trip_messages_per_second": 68098.67
+    }
+  },
+  "comparisons": {
+    "authenticated_over_plain": {
+      "wire_bytes_overhead": 336.18,
+      "wire_overhead_ratio": 1.6945,
+      "round_trip_overhead_ratio": 1.7474
+    }
+  },
+  "live_loopback": {
+    "transport": "localhost_tcp_echo",
+    "iterations": 50,
+    "notes": {
+      "scope": "Localhost TCP echo benchmark that measures real socket round-trip transport for pre-encoded Levis packet wires on 127.0.0.1.",
+      "security_boundary": "These loopback measurements include local kernel/socket overhead and packet validation on receive, but they are still single-host results rather than LAN/Wi-Fi deployment claims."
+    },
+    "results": [
+      {
+        "sample": "discovery",
+        "description": "Stateless discovery probe used before content requests.",
+        "transport": "levis",
+        "authenticated": false,
+        "wire_bytes": 53.0,
+        "average_round_trip_ns": 159645.8,
+        "min_round_trip_ns": 96542.0,
+        "p50_round_trip_ns": 172687.0,
+        "p95_round_trip_ns": 196985.9,
+        "max_round_trip_ns": 205458.0,
+        "round_trip_messages_per_second": 6263.87,
+        "throughput_bytes_per_second": 663969.86
+      },
+      {
+        "sample": "discovery",
+        "description": "Stateless discovery probe used before content requests.",
+        "transport": "levis",
+        "authenticated": true,
+        "wire_bytes": 244.8,
+        "average_round_trip_ns": 137346.66,
+        "min_round_trip_ns": 106291.0,
+        "p50_round_trip_ns": 132270.5,
+        "p95_round_trip_ns": 169603.95,
+        "max_round_trip_ns": 191000.0,
+        "round_trip_messages_per_second": 7280.85,
+        "throughput_bytes_per_second": 3564702.63
+      },
+      {
+        "sample": "request",
+        "description": "Interest packet with an explicit deterministic fixture flow identity.",
+        "transport": "levis",
+        "authenticated": false,
+        "wire_bytes": 90.0,
+        "average_round_trip_ns": 113671.72,
+        "min_round_trip_ns": 94958.0,
+        "p50_round_trip_ns": 107979.0,
+        "p95_round_trip_ns": 163976.6,
+        "max_round_trip_ns": 182583.0,
+        "round_trip_messages_per_second": 8797.26,
+        "throughput_bytes_per_second": 1583507.31
+      },
+      {
+        "sample": "request",
+        "description": "Interest packet with an explicit deterministic fixture flow identity.",
+        "transport": "levis",
+        "authenticated": true,
+        "wire_bytes": 318.8,
+        "average_round_trip_ns": 116005.9,
+        "min_round_trip_ns": 104000.0,
+        "p50_round_trip_ns": 114916.5,
+        "p95_round_trip_ns": 130324.85,
+        "max_round_trip_ns": 132959.0,
+        "round_trip_messages_per_second": 8620.25,
+        "throughput_bytes_per_second": 5496272.17
+      },
+      {
+        "sample": "response",
+        "description": "Compact single-reading content response bound to the request flow identity.",
+        "transport": "levis",
+        "authenticated": false,
+        "wire_bytes": 86.0,
+        "average_round_trip_ns": 108060.14,
+        "min_round_trip_ns": 98792.0,
+        "p50_round_trip_ns": 103271.5,
+        "p95_round_trip_ns": 124910.2,
+        "max_round_trip_ns": 134042.0,
+        "round_trip_messages_per_second": 9254.11,
+        "throughput_bytes_per_second": 1591706.25
+      },
+      {
+        "sample": "response",
+        "description": "Compact single-reading content response bound to the request flow identity.",
+        "transport": "levis",
+        "authenticated": true,
+        "wire_bytes": 310.8,
+        "average_round_trip_ns": 113473.34,
+        "min_round_trip_ns": 103791.0,
+        "p50_round_trip_ns": 109312.5,
+        "p95_round_trip_ns": 131124.85,
+        "max_round_trip_ns": 134458.0,
+        "round_trip_messages_per_second": 8812.64,
+        "throughput_bytes_per_second": 5477938.69
+      },
+      {
+        "sample": "bulk_response",
+        "description": "Larger multi-reading telemetry batch used to expose payload-size-dependent transport overhead.",
+        "transport": "levis",
+        "authenticated": false,
+        "wire_bytes": 693.0,
+        "average_round_trip_ns": 104652.46,
+        "min_round_trip_ns": 59125.0,
+        "p50_round_trip_ns": 110458.5,
+        "p95_round_trip_ns": 121077.05,
+        "max_round_trip_ns": 133792.0,
+        "round_trip_messages_per_second": 9555.44,
+        "throughput_bytes_per_second": 13243835.84
+      },
+      {
+        "sample": "bulk_response",
+        "description": "Larger multi-reading telemetry batch used to expose payload-size-dependent transport overhead.",
+        "transport": "levis",
+        "authenticated": true,
+        "wire_bytes": 1524.8,
+        "average_round_trip_ns": 71696.62,
+        "min_round_trip_ns": 64667.0,
+        "p50_round_trip_ns": 70291.5,
+        "p95_round_trip_ns": 82181.4,
+        "max_round_trip_ns": 85000.0,
+        "round_trip_messages_per_second": 13947.66,
+        "throughput_bytes_per_second": 42534780.58
+      },
+      {
+        "sample": "ack",
+        "description": "Terminal acknowledgement for the active flow.",
+        "transport": "levis",
+        "authenticated": false,
+        "wire_bytes": 70.0,
+        "average_round_trip_ns": 59052.46,
+        "min_round_trip_ns": 53833.0,
+        "p50_round_trip_ns": 56917.0,
+        "p95_round_trip_ns": 64520.8,
+        "max_round_trip_ns": 77834.0,
+        "round_trip_messages_per_second": 16934.1,
+        "throughput_bytes_per_second": 2370773.38
+      },
+      {
+        "sample": "ack",
+        "description": "Terminal acknowledgement for the active flow.",
+        "transport": "levis",
+        "authenticated": true,
+        "wire_bytes": 278.8,
+        "average_round_trip_ns": 66846.64,
+        "min_round_trip_ns": 57459.0,
+        "p50_round_trip_ns": 64687.5,
+        "p95_round_trip_ns": 78493.6,
+        "max_round_trip_ns": 80459.0,
+        "round_trip_messages_per_second": 14959.62,
+        "throughput_bytes_per_second": 8341481.34
+      }
+    ],
+    "summary": {
+      "levis": {
+        "mode": "levis",
+        "sample_count": 5,
+        "average_wire_bytes": 198.4,
+        "average_round_trip_ns": 109016.52,
+        "p50_round_trip_ns": 110262.6,
+        "p95_round_trip_ns": 134294.11,
+        "round_trip_messages_per_second": 9172.92,
+        "throughput_bytes_per_second": 3890758.53
+      },
+      "authenticated_levis": {
+        "mode": "authenticated_levis",
+        "sample_count": 5,
+        "average_wire_bytes": 535.6,
+        "average_round_trip_ns": 101073.83,
+        "p50_round_trip_ns": 98295.7,
+        "p95_round_trip_ns": 118345.73,
+        "round_trip_messages_per_second": 9893.76,
+        "throughput_bytes_per_second": 13083035.08
+      }
+    },
+    "comparisons": {
+      "authenticated_over_plain": {
+        "wire_bytes_overhead": 337.2,
+        "wire_overhead_ratio": 1.6996,
+        "round_trip_overhead_ratio": -0.0729
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-07-29T00:34:00.798003Z",
+  "device_id": "test",
+  "peer_id": "test",
+  "device_arch": "arm64",
+  "peer_arch": "unknown",
+  "network": "loopback",
+  "transport": "tcp",
+  "framing": "binary",
+  "auth": true,
+  "summary": {
+    "device_pair": "test-test",
+    "device_arch": "arm64",
+    "peer_arch": "unknown",
+    "network": "loopback",
+    "transport": "tcp",
+    "framing": "binary",
+    "auth": true,
+    "sample_count": 47,
+    "avg_latency_ms": 0.202,
+    "median_latency_ms": 0.202,
+    "min_latency_ms": 0.179,
+    "max_latency_ms": 0.225,
+    "p95_latency_ms": 0.217,
+    "p99_latency_ms": 0.225,
+    "avg_wire_bytes_sent": 344.26,
+    "avg_wire_bytes_received": 344.26,
+    "avg_discovery_ms": 0.224
+  },
+  "discovery": {
+    "avg_latency_ms": 0.224,
+    "sample_count": 5
+  },
+  "file_transfer": [
+    {
+      "file_size_mb": 0.5,
+      "transfer_time_s": 0.1111,
+      "throughput_mbps": 4.71,
+      "chunks_sent": 512,
+      "chunks_completed": 512,
+      "avg_chunk_latency_ms": 0.203,
+      "bytes_transferred": 65426
+    },
+    {
+      "file_size_mb": 1.0,
+      "transfer_time_s": 0.2288,
+      "throughput_mbps": 4.58,
+      "chunks_sent": 1024,
+      "chunks_completed": 1024,
+      "avg_chunk_latency_ms": 0.21,
+      "bytes_transferred": 130986
+    },
+    {
+      "file_size_mb": 1.5,
+      "transfer_time_s": 0.3178,
+      "throughput_mbps": 4.96,
+      "chunks_sent": 1536,
+      "chunks_completed": 1536,
+      "avg_chunk_latency_ms": 0.193,
+      "bytes_transferred": 197034
+    },
+    {
+      "file_size_mb": 2.0,
+      "transfer_time_s": 0.4212,
+      "throughput_mbps": 5.0,
+      "chunks_sent": 2048,
+      "chunks_completed": 2048,
+      "avg_chunk_latency_ms": 0.193,
+      "bytes_transferred": 263082
+    }
+  ]
+}

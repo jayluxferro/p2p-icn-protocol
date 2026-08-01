@@ -1,0 +1,25 @@
+he revised manuscript has been improved a lot, but still needs more explanation about the proposed mac layer protocol as follows:
+
+ 
+
+-       NDN is normally the IP layer protocol, but the proposed one is Mac the layer. As NDN is also well fit to IoT environments, I think that the authors should add other existing NDN related work in the literature. Also, the proposed protocol needs to be compared with the other NDN or decentralized approaches.
+
+-       Section 4.4 explains some operation flow of the proposed protocol, but it lacks other important NDN aspects about how to manage a forwarding table, data cache, pending interest table, and so on. 
+
+-       I am also curious about how the NDN mac layer interacts with the above host based IP layer (or indirectly TCP/UDP transport layer) as the upper layer uses a IP address and the lower Mac layer uses a “name” for targeting a destination node.
+
+-       I recommend to change title to focus on the proposed protocol that is Mac layer NDN protocol.
+
+-       I appreciate that table I shows an additional experimental result comparing with the other centralized protocols. It seems to be different from the other previous experiments (service discovery latency and communication latency) as the measured values have different magnitude (millisecond unit). If so, please add more information about the additional experimental environment.
+
+ 
+
+Followings are some minor comments.
+
+-       In Figure 6, an arrow is missing for the sequence length field.
+
+-       Figure 9 seems to be involved in section 4.4, but the main text does not refer to the figure.
+
+-       In section 4.5, the sentence (line 329-330) is duplicate of the previous one (line 325-326).
+
+ 

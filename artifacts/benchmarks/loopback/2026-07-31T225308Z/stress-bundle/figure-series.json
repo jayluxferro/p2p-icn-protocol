@@ -1,0 +1,84 @@
+{
+  "loss_budget": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "completion_latency_ticks": [
+    2,
+    6,
+    10,
+    null
+  ],
+  "response_latency_ticks": [
+    1,
+    5,
+    9,
+    null
+  ],
+  "packet_count": [
+    3,
+    4,
+    5,
+    4
+  ],
+  "outcome": [
+    "completed",
+    "completed",
+    "completed",
+    "timed_out"
+  ],
+  "json_wire_bytes": [
+    438,
+    593,
+    748,
+    620
+  ],
+  "binary_wire_bytes": [
+    246,
+    336,
+    426,
+    360
+  ],
+  "wire_bytes_saved": [
+    192,
+    257,
+    322,
+    260
+  ],
+  "average_binary_reduction_ratio": 0.4684,
+  "packet_encodings": [
+    {
+      "kind": "discovery",
+      "json_bytes": 119,
+      "binary_bytes": 53,
+      "bytes_saved": 66,
+      "reduction_ratio": 0.5546
+    },
+    {
+      "kind": "request",
+      "json_bytes": 155,
+      "binary_bytes": 90,
+      "bytes_saved": 65,
+      "reduction_ratio": 0.4194
+    },
+    {
+      "kind": "response",
+      "json_bytes": 152,
+      "binary_bytes": 86,
+      "bytes_saved": 66,
+      "reduction_ratio": 0.4342
+    },
+    {
+      "kind": "ack",
+      "json_bytes": 131,
+      "binary_bytes": 70,
+      "bytes_saved": 61,
+      "reduction_ratio": 0.4656
+    }
+  ],
+  "max_consecutive_losses_tolerated": 2,
+  "timeout_steps": 3,
+  "max_retries": 2
+}

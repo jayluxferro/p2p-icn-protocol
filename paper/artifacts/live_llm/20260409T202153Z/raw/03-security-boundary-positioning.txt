@@ -1,0 +1,4 @@
+╭─ ⚕ Hermes ───────────────────────────────────────────────────────────────────╮
+{"case_id":"security-boundary-positioning","claim_label":"bounded_transport_or_security_signal","primary_gap":"authenticated_first_packet_provenance_missing","target_section":"limitations","tighten_limitations":true,"recommended_edit":"Recast the security claim as bounded replay/duplicate-handling behavior and state that authenticated provenance for the first accepted packet requires external DTLS/object-security layers plus broader heterogeneous validation.","rationale":"The packet supports limited prototype security signals: replay, reorder, and duplicate-response rejection in stated bounded scenarios. It explicitly disclaims first-packet authentication and lacks heterogeneous attacker or compromised-device evaluation, so deployment-ready security claims are not evidence-supported.","confidence":0.95}
+
+session_id: 20260409_202357_130b8d

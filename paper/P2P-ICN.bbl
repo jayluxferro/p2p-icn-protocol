@@ -1,0 +1,244 @@
+\begin{thebibliography}{999}
+
+\bibitem[Wang \em{et~al.}(2021)Wang, Lim, Wang, and Tseng]{WANG2021107174}
+Wang, J.; Lim, M.K.; Wang, C.; Tseng, M.L.
+\newblock {The evolution of the Internet of Things (IoT) over the past 20
+  years}.
+\newblock {\em Computers {\&} Industrial Engineering} {\bf 2021}, {\em
+  155},~107174.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/https://doi.org/10.1016/j.cie.2021.107174}{\detokenize{https://doi.org/10.1016/j.cie.2021.107174}}}.
+
+\bibitem[Sicari \em{et~al.}(2015)Sicari, Rizzardi, Grieco, and
+  Coen-Porisini]{sicari}
+Sicari, S.; Rizzardi, A.; Grieco, L.; Coen-Porisini, A.
+\newblock Security, privacy and trust in Internet of Things: The road ahead.
+\newblock {\em Computer Networks} {\bf 2015}, {\em 76},~146--164.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/https://doi.org/10.1016/j.comnet.2014.11.008}{\detokenize{https://doi.org/10.1016/j.comnet.2014.11.008}}}.
+
+\bibitem[Mosenia and Jha(2017)]{mosenia}
+Mosenia, A.; Jha, N.K.
+\newblock A Comprehensive Study of Security of Internet-of-Things.
+\newblock {\em IEEE Transactions on Emerging Topics in Computing} {\bf 2017},
+  {\em 5},~586--602.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1109/TETC.2016.2606384}{\detokenize{10.1109/TETC.2016.2606384}}}.
+
+\bibitem[Khan and Salah(2018)]{KHAN2018395}
+Khan, M.A.; Salah, K.
+\newblock IoT security: Review, blockchain solutions, and open challenges.
+\newblock {\em Future Generation Computer Systems} {\bf 2018}, {\em
+  82},~395--411.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/https://doi.org/10.1016/j.future.2017.11.022}{\detokenize{https://doi.org/10.1016/j.future.2017.11.022}}}.
+
+\bibitem[HaddadPajouh \em{et~al.}(2021)HaddadPajouh, Dehghantanha, {M. Parizi},
+  Aledhari, and Karimipour]{HaddadPajouh}
+HaddadPajouh, H.; Dehghantanha, A.; {M. Parizi}, R.; Aledhari, M.; Karimipour,
+  H.
+\newblock A survey on internet of things security: Requirements, challenges,
+  and solutions.
+\newblock {\em Internet of Things} {\bf 2021}, {\em 14},~100129.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/https://doi.org/10.1016/j.iot.2019.100129}{\detokenize{https://doi.org/10.1016/j.iot.2019.100129}}}.
+
+\bibitem[{Di Martino} \em{et~al.}(2018){Di Martino}, Rak, Ficco, Esposito,
+  Maisto, and Nacchia]{DIMARTINO201899}
+{Di Martino}, B.; Rak, M.; Ficco, M.; Esposito, A.; Maisto, S.; Nacchia, S.
+\newblock Internet of things reference architectures, security and
+  interoperability: A survey.
+\newblock {\em Internet of Things} {\bf 2018}, {\em 1-2},~99--112.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/https://doi.org/10.1016/j.iot.2018.08.008}{\detokenize{https://doi.org/10.1016/j.iot.2018.08.008}}}.
+
+\bibitem[{Radoglou Grammatikis} \em{et~al.}(2019){Radoglou Grammatikis},
+  Sarigiannidis, and Moscholios]{RADOGLOUGRAMMATIKIS201941}
+{Radoglou Grammatikis}, P.I.; Sarigiannidis, P.G.; Moscholios, I.D.
+\newblock Securing the Internet of Things: Challenges, threats and solutions.
+\newblock {\em Internet of Things} {\bf 2019}, {\em 5},~41--70.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/https://doi.org/10.1016/j.iot.2018.11.003}{\detokenize{https://doi.org/10.1016/j.iot.2018.11.003}}}.
+
+\bibitem[binti {Mohamad Noor} and Hassan(2019)]{MOHAMADNOOR2019283}
+binti {Mohamad Noor}, M.; Hassan, W.H.
+\newblock Current research on Internet of Things (IoT) security: A survey.
+\newblock {\em Computer Networks} {\bf 2019}, {\em 148},~283--294.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/https://doi.org/10.1016/j.comnet.2018.11.025}{\detokenize{https://doi.org/10.1016/j.comnet.2018.11.025}}}.
+
+\bibitem[Yousuf and Mir(2019)]{yousuf}
+Yousuf, O.; Mir, R.N.
+\newblock A survey on the Internet of Things security: State-of-art,
+  architecture, issues and countermeasures.
+\newblock {\em Information \& Computer Security} {\bf 2019}, {\em
+  27},~292--323.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1108/ICS-07-2018-0084}{\detokenize{10.1108/ICS-07-2018-0084}}}.
+
+\bibitem[Aly \em{et~al.}(2019)Aly, Khomh, Haoues, Quintero, and
+  Yacout]{mohabAly}
+Aly, M.; Khomh, F.; Haoues, M.; Quintero, A.; Yacout, S.
+\newblock Enforcing security in Internet of Things frameworks: A Systematic
+  Literature Review.
+\newblock {\em Internet of Things} {\bf 2019}, {\em 6},~100050.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/https://doi.org/10.1016/j.iot.2019.100050}{\detokenize{https://doi.org/10.1016/j.iot.2019.100050}}}.
+
+\bibitem[Ogonji \em{et~al.}(2020)Ogonji, Okeyo, and Wafula]{OGONJI}
+Ogonji, M.M.; Okeyo, G.; Wafula, J.M.
+\newblock A survey on privacy and security of Internet of Things.
+\newblock {\em Computer Science Review} {\bf 2020}, {\em 38},~100312.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/https://doi.org/10.1016/j.cosrev.2020.100312}{\detokenize{https://doi.org/10.1016/j.cosrev.2020.100312}}}.
+
+\bibitem[Lombardi \em{et~al.}(2021)Lombardi, Pascale, and
+  Santaniello]{info12020087}
+Lombardi, M.; Pascale, F.; Santaniello, D.
+\newblock {Internet of Things: A General Overview between Architectures,
+  Protocols and Applications}.
+\newblock {\em Information} {\bf 2021}, {\em 12}.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.3390/info12020087}{\detokenize{10.3390/info12020087}}}.
+
+\bibitem[Malhotra \em{et~al.}(2021)Malhotra, Singh, Anand, Bangotra, Singh, and
+  Hong]{s21051809}
+Malhotra, P.; Singh, Y.; Anand, P.; Bangotra, D.K.; Singh, P.K.; Hong, W.C.
+\newblock {Internet of Things: Evolution, Concerns and Security Challenges}.
+\newblock {\em Sensors} {\bf 2021}, {\em 21}.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.3390/s21051809}{\detokenize{10.3390/s21051809}}}.
+
+\bibitem[Lin \em{et~al.}(2017)Lin, Yu, Zhang, Yang, Zhang, and Zhao]{lin}
+Lin, J.; Yu, W.; Zhang, N.; Yang, X.; Zhang, H.; Zhao, W.
+\newblock A Survey on Internet of Things: Architecture, Enabling Technologies,
+  Security and Privacy, and Applications.
+\newblock {\em IEEE Internet of Things Journal} {\bf 2017}, {\em
+  4},~1125--1142.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1109/JIOT.2017.2683200}{\detokenize{10.1109/JIOT.2017.2683200}}}.
+
+\bibitem[Shelby \em{et~al.}(2014)Shelby, Hartke, and Bormann]{rfc7252}
+Shelby, Z.; Hartke, K.; Bormann, C.
+\newblock {The Constrained Application Protocol (CoAP)}.
+\newblock RFC 7252,  2014.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.17487/RFC7252}{\detokenize{10.17487/RFC7252}}}.
+
+\bibitem[rfc(1980)]{rfc768}
+{User Datagram Protocol}.
+\newblock RFC 768,  1980.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.17487/RFC0768}{\detokenize{10.17487/RFC0768}}}.
+
+\bibitem[Melnikov and Fette(2011)]{rfc6455}
+Melnikov, A.; Fette, I.
+\newblock {The WebSocket Protocol}.
+\newblock RFC 6455,  2011.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.17487/RFC6455}{\detokenize{10.17487/RFC6455}}}.
+
+\bibitem[Saint-Andre(2011{\natexlab{a}})]{rfc6120}
+Saint-Andre, P.
+\newblock {Extensible Messaging and Presence Protocol (XMPP): Core}.
+\newblock RFC 6120,  2011.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.17487/RFC6120}{\detokenize{10.17487/RFC6120}}}.
+
+\bibitem[Saint-Andre(2011{\natexlab{b}})]{rfc6122}
+Saint-Andre, P.
+\newblock {Extensible Messaging and Presence Protocol (XMPP): Address Format}.
+\newblock RFC 6122,  2011.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.17487/RFC6122}{\detokenize{10.17487/RFC6122}}}.
+
+\bibitem[Zorgati \em{et~al.}(2019)Zorgati, Djemaa, and Amor]{8913969}
+Zorgati, H.; Djemaa, R.B.; Amor, I.A.B.
+\newblock {Service discovery techniques in Internet of Things: a survey}.
+\newblock  2019 IEEE International Conference on Systems, Man and Cybernetics
+  (SMC),  2019, pp. 1720--1725.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1109/SMC.2019.8913969}{\detokenize{10.1109/SMC.2019.8913969}}}.
+
+\bibitem[Pourghebleh \em{et~al.}(2020)Pourghebleh, Hayyolalam, and {Aghaei
+  Anvigh}]{Pourghebleh2020}
+Pourghebleh, B.; Hayyolalam, V.; {Aghaei Anvigh}, A.
+\newblock {Service discovery in the Internet of Things: review of current
+  trends and research challenges}.
+\newblock {\em Wireless Networks} {\bf 2020}, {\em 26},~5371--5391.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1007/s11276-020-02405-0}{\detokenize{10.1007/s11276-020-02405-0}}}.
+
+\bibitem[Cheshire and Krochmal(2013)]{rfc6762}
+Cheshire, S.; Krochmal, M.
+\newblock {Multicast DNS}.
+\newblock RFC 6762,  2013.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.17487/RFC6762}{\detokenize{10.17487/RFC6762}}}.
+
+\bibitem[Jin and Kim(2019)]{8798622}
+Jin, W.; Kim, D.
+\newblock {Improved Resource Directory Based on DNS Name Self-Registration for
+  Device Transparent Access in Heterogeneous IoT Networks}.
+\newblock {\em IEEE Access} {\bf 2019}, {\em 7},~112859--112869.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1109/ACCESS.2019.2935239}{\detokenize{10.1109/ACCESS.2019.2935239}}}.
+
+\bibitem[Al-Masri \em{et~al.}(2020)Al-Masri, Kalyanam, Batts, Kim, Singh, Vo,
+  and Yan]{9090208}
+Al-Masri, E.; Kalyanam, K.R.; Batts, J.; Kim, J.; Singh, S.; Vo, T.; Yan, C.
+\newblock {Investigating Messaging Protocols for the Internet of Things (IoT)}.
+\newblock {\em IEEE Access} {\bf 2020}, {\em 8},~94880--94911.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1109/ACCESS.2020.2993363}{\detokenize{10.1109/ACCESS.2020.2993363}}}.
+
+\bibitem[Kponyo \em{et~al.}(2020)Kponyo, Agyemang, Klogo, and
+  Boateng]{KPONYO2020100319}
+Kponyo, J.J.; Agyemang, J.O.; Klogo, G.S.; Boateng, J.O.
+\newblock Lightweight and host-based denial of service (DoS) detection and
+  defense mechanism for resource-constrained IoT devices.
+\newblock {\em Internet of Things} {\bf 2020}, {\em 12},~100319.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/https://doi.org/10.1016/j.iot.2020.100319}{\detokenize{https://doi.org/10.1016/j.iot.2020.100319}}}.
+
+\bibitem[Fagan \em{et~al.}(2020)Fagan, Megas, Scarfone, and Smith]{nistir8259a}
+Fagan, M.; Megas, K.; Scarfone, K.; Smith, M.
+\newblock IoT Device Cybersecurity Capability Core Baseline.
+\newblock Technical Report NISTIR 8259A, National Institute of Standards and
+  Technology,  2020.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.6028/NIST.IR.8259A}{\detokenize{10.6028/NIST.IR.8259A}}}.
+
+\bibitem[Selander \em{et~al.}(2019)Selander, Mattsson, Palombini, and
+  Seitz]{rfc8613}
+Selander, G.; Mattsson, J.; Palombini, F.; Seitz, L.
+\newblock Object Security for Constrained RESTful Environments (OSCORE).
+\newblock RFC 8613,  2019.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.17487/RFC8613}{\detokenize{10.17487/RFC8613}}}.
+
+\bibitem[Rescorla \em{et~al.}(2022)Rescorla, Tschofenig, Fossati, McGrew, and
+  Modadugu]{rfc9147}
+Rescorla, E.; Tschofenig, H.; Fossati, T.; McGrew, D.; Modadugu, N.
+\newblock The Datagram Transport Layer Security (DTLS) Protocol Version 1.3.
+\newblock RFC 9147,  2022.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.17487/RFC9147}{\detokenize{10.17487/RFC9147}}}.
+
+\bibitem[Sheffer \em{et~al.}(2022)Sheffer, Holz, and Saint-Andre]{rfc9325}
+Sheffer, Y.; Holz, R.; Saint-Andre, P.
+\newblock Recommendations for Secure Use of Transport Layer Security (TLS) and
+  Datagram Transport Layer Security (DTLS).
+\newblock RFC 9325,  2022.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.17487/RFC9325}{\detokenize{10.17487/RFC9325}}}.
+
+\bibitem[Agyemang \em{et~al.}(2022)Agyemang, Kponyo, Gadze, Nunoo-Mensah, and
+  Yu]{limp}
+Agyemang, J.O.; Kponyo, J.J.; Gadze, J.D.; Nunoo-Mensah, H.; Yu, D.
+\newblock A Lightweight Messaging Protocol for Internet of Things Devices.
+\newblock {\em Technologies} {\bf 2022}, {\em 10}.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.3390/technologies10010021}{\detokenize{10.3390/technologies10010021}}}.
+
+\end{thebibliography}

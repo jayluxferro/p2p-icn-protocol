@@ -1,0 +1,10 @@
+┊ 🔎 find      SOUL.md  0.9s
+  ┊ 🔎 find      USER.md  0.8s
+  ┊ 🔎 find      MEMORY.md  0.8s
+  ┊ 🔎 find      resume_checkpoint.json  0.9s
+
+╭─ ⚕ Hermes ───────────────────────────────────────────────────────────────────╮
+⚠️  Reached maximum iterations (1). Requesting summary...
+{"case_id":"overall-manuscript-positioning","claim_label":"bounded_transport_or_security_signal","primary_gap":"authenticated_first_packet_provenance_missing","target_section":"limitations","tighten_limitations":true,"recommended_edit":"Limit claims to bounded replay/timeout and byte-overhead signals; explicitly state that first-packet provenance is unauthenticated and that heterogeneous deployment and constrained-device measurements remain future work.","rationale":"Deterministic stress cases and localhost benchmarks support limited byte-overhead and replay/timeout behavior claims. They do not establish authenticated provenance for the first valid-looking packet, and the live-network and device-side evidence remains too narrow for deployment-level conclusions.","confidence":0.9}
+
+session_id: 20260409_164933_6f543b

@@ -1,0 +1,9 @@
+payload_size,avg_latency_ms,median_latency_ms,wire_bytes_sent,wire_bytes_received,transport,framing,auth
+0,0.212,0.214,344.0,344.0,tcp,binary,True
+16,0.202,0.201,344.0,344.0,tcp,binary,True
+32,0.201,0.199,344.0,344.0,tcp,binary,True
+64,0.211,0.21,344.0,344.0,tcp,binary,True
+128,0.202,0.204,344.0,344.0,tcp,binary,True
+256,0.201,0.197,344.0,344.0,tcp,binary,True
+512,0.192,0.194,344.0,344.0,tcp,binary,True
+1024,0.198,0.199,346.0,346.0,tcp,binary,True

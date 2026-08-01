@@ -1,0 +1,14 @@
+{
+  "utc_timestamp": "2026-04-09T20:21:53+00:00",
+  "provider": "openai-codex",
+  "model": "gpt-5.4",
+  "baseline_commit": "8bf5021e8472e0c2e4985bcfc82ab60323a21799",
+  "workspace_root": "/home/vector/research/sperix",
+  "lane_root": "/home/vector/research/sperix/research/inbox/P2P-ICN",
+  "artifact_dir": "research/inbox/P2P-ICN/artifacts/live_llm/20260409T202153Z",
+  "harness_script": "research/inbox/P2P-ICN/sim/run_live_llm_claim_boundary_probe.py",
+  "source_inputs": {
+    "manuscript": "research/inbox/P2P-ICN/P2P-ICN.tex"
+  },
+  "command_template": "hermes chat -q <prompt> -Q --provider {provider} -m {model} --max-turns 1 --source tool"
+}

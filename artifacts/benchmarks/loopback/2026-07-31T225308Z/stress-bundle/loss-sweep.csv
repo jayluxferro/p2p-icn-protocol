@@ -1,0 +1,5 @@
+scenario,loss_budget,retry_count,outcome,completion_latency_ticks,response_latency_ticks,packet_count
+loss_budget_0,0,0,completed,2,1,3
+loss_budget_1,1,1,completed,6,5,4
+loss_budget_2,2,2,completed,10,9,5
+loss_budget_3,3,3,timed_out,,,4

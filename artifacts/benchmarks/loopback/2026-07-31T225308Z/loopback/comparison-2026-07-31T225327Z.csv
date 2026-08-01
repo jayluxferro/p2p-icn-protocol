@@ -1,0 +1,7 @@
+protocol,avg_latency_ms
+CoAP-TCP,12.0
+CoAP-UDP,7.5
+LiMP-TCP,10.7
+LiMP-UDP,5.4
+Proposed Protocol,8.5
+This Work,0

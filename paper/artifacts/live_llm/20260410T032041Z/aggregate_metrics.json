@@ -1,0 +1,15 @@
+{
+  "case_count": 3,
+  "claim_counts": {
+    "bounded_transport_or_security_signal": 3
+  },
+  "primary_gap_counts": {
+    "authenticated_first_packet_provenance_missing": 2,
+    "heterogeneous_live_validation_missing": 1
+  },
+  "target_section_counts": {
+    "limitations": 3
+  },
+  "tighten_limitations_count": 3,
+  "mean_confidence": 0.933333
+}

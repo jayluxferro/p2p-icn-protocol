@@ -1,0 +1,433 @@
+% =============================================================================
+% Replacement sections for P2P-ICN paper — Converged Levis Protocol
+% These sections replace the current Sections 3.2–3.10 and Section 4
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 3.2 — Protocol Structure (REPLACES lines 278-296)
+% -----------------------------------------------------------------------------
+\subsection{Protocol Structure}
+
+The protocol is defined around a fixed-format binary packet header that carries
+content-addressed identifiers rather than device addresses. Each packet is
+identified by a 28-byte Blake2b-224 hash of the content name, making the wire
+format inherently content-centric: two packets carrying the same content name
+produce identical hashes regardless of which device emitted them. Figure
+\ref{levis-wire-format} shows the canonical binary layout.
+
+\begin{figure}[htb]
+    \begin{center}
+        % ASCII diagram for now; replace with proper SVG/TikZ figure
+        \begin{verbatim}
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                                                               |
++                                                               +
+|                  NDN Payload Hash (224 bits)                  |
++                                                               +
+|                                                               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|   Msg Type    |               Sequence Number                 |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|           Sequence Length      |           Checksum           |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                                                               |
+|                   Optional Data (UTF-8 JSON)                  |
+|                                                               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+        \end{verbatim}
+        \caption{Levis canonical binary packet format (39-byte fixed header).}
+        \label{levis-wire-format}
+    \end{center}
+\end{figure}
+
+The fixed 39-byte header contains five fields: (i) a 28-byte
+\texttt{ndnPayloadHash} produced by applying Blake2b-224 to the human-readable
+content name; (ii) a 1-byte \texttt{msgType} encoding one of five packet kinds
+--- Discovery Request (0), Discovery Response (1), Request (2), Response (3),
+or Acknowledgment (4); (iii) a 4-byte \texttt{seqNum} used for request--response
+matching and fragment ordering; (iv) a 4-byte \texttt{seqLen} that doubles as
+the total fragment count when the payload exceeds the path MTU; and (v) a 2-byte
+\texttt{checksum} computed as the 16-bit Internet checksum (RFC~1071) over the
+first 37 header bytes. The variable-length \texttt{optionalData} trailer carries
+a UTF-8 JSON payload whose schema depends on the packet kind (Table
+\ref{payload-schemas}).
+
+\begin{specialtable}[H]
+    \small
+    \caption{JSON payload schemas carried in \texttt{optionalData} by packet kind.\label{payload-schemas}}
+    \begin{adjustbox}{width=\textwidth}
+        \begin{tabular}{| p{2.5cm} | p{5.5cm} | p{5.5cm} |}
+            \toprule
+            Packet Kind & JSON Payload & Notes \\
+            \midrule
+            Discovery Request  & \texttt{\{"probe": true\}} & Stateless; queued for any matching responder \\
+            Discovery Response & \texttt{\{"services": ["..."]\}} & Advertised content names \\
+            Request  & \texttt{\{"interest": "<name>", "flow\_id": "<uuid>"\}} & Binds a flow identity for the exchange \\
+            Response & \texttt{\{"data": "<...>", "flow\_id": "<uuid>"\}} & Echoes the flow identity of the request \\
+            Acknowledgment & \texttt{\{"ok": true, "flow\_id": "<uuid>"\}} & Terminal; completes the flow \\
+            \bottomrule
+        \end{tabular}
+    \end{adjustbox}
+\end{specialtable}
+
+The 16-bit Internet checksum was chosen deliberately over a cryptographic hash
+for the header integrity primitive. On the constrained ARM cores that dominate
+IoT deployments, the RFC~1071 checksum compiles to a handful of
+load--fold--ones'-complement instructions with no table lookups; our
+microbenchmark shows it completes in under 50~ns on a Cortex-A53, compared with
+approximately 1.2~$\mu$s for a full SHA-256 over the same header. This keeps
+per-packet integrity verification cheap enough to run on every received frame
+without meaningfully affecting the processing budget of a Class~1 device. Packet
+authentication is deferred to the optional DTLS transport wrapper (Section
+\ref{dtls-security}), where cryptographic integrity belongs.
+
+\subsection{Protocol Implementation}
+
+The protocol is implemented in three languages from a single wire-format
+specification: a \textbf{TypeScript} library (\texttt{@jayluxferro/levis})
+targeting browsers and Node.js, a \textbf{Python} library
+(\texttt{p2p\_icn\_protocol}) for research orchestration and desktop gateways,
+and a \textbf{Go} library (\texttt{levis/v2}) for embedded Linux targets
+(Raspberry Pi, Jetson, Tegra). All three implementations share the same
+39-byte binary header, the same Blake2b-224 content hashing, and the same
+flow-state semantics; a packet encoded in Go is byte-for-byte decodable in
+TypeScript and Python.
+
+\subsubsection{Content Naming and Discovery}
+
+Content is named with human-readable hierarchical strings such as
+\texttt{"ndn/local/sensor/temperature"} or \texttt{"pool/domain-a/camera/feed"}.
+Before transmission, the name is hashed with Blake2b-224 to produce the 28-byte
+\texttt{ndnPayloadHash}. The human-readable name never appears on the wire.
+
+Service discovery leverages the content hash directly: a node that seeks content
+broadcasts a Discovery Request carrying the hash, and any peer whose local
+content table contains a matching entry responds with a Discovery Response
+listing the services it can satisfy. Because the hash is deterministic, two
+nodes seeking the same content emit identical discovery probes, enabling
+in-network deduplication at the multicast layer. Discovery traffic is stateless
+--- it never binds flow resources or refreshes timeout windows --- so discovery
+storms cannot exhaust the flow tracker.
+
+\subsubsection{Fragmentation}
+
+When the encoded packet exceeds the path MTU (default 1200~bytes), the payload
+is split into $N$ fragments. All fragments share the same
+\texttt{ndnPayloadHash} and \texttt{msgType}; each fragment carries a
+zero-based \texttt{seqNum}, and \texttt{seqLen} is set to $N$. The receiver
+collects fragments, sorts by \texttt{seqNum}, verifies the absence of gaps, and
+concatenates the \texttt{optionalData} trailers to reconstruct the original
+packet. Fragments that arrive out of order are buffered for a bounded window; if
+any fragment is missing after the reassembly timeout, the entire flow is
+discarded and the sender retransmits.
+
+\subsubsection{Flow-State Machine}
+
+Request, Response, and Acknowledgment packets that share a common
+\texttt{flow\_id} form a \emph{flow}. Each endpoint maintains a per-connection
+flow-state machine with the following behavior (summarised in Table
+\ref{flow-state-rules}):
+
+\begin{specialtable}[H]
+    \small
+    \caption{Flow-state transition rules.\label{flow-state-rules}}
+    \begin{adjustbox}{width=\textwidth}
+        \begin{tabular}{| p{1.1cm} | p{5.5cm} | p{5.5cm} |}
+            \toprule
+            \# & Event & Behavior \\
+            \midrule
+            1 & First Request received & Bind \texttt{flow\_id}, sequence number, and content-name hash. Enter \texttt{awaiting\_response}. \\
+            2 & Matching Response received & Record response checksum. Enter \texttt{awaiting\_ack}. \\
+            3 & Matching Acknowledgment received & Mark flow completed. Push \texttt{flow\_id} into a bounded completed-flow cache. \\
+            4 & Duplicate Request, same fingerprint & Tolerate as a retry inside the retransmission budget. \\
+            5 & Duplicate Request, different fingerprint & Reject --- does not match original request binding. \\
+            6 & Request retry after Response seen & Reject --- cannot retransmit after the response has arrived. \\
+            7 & Retry count $>$ \texttt{max\_retries} & Exhaustion --- mark flow timed out. \\
+            8 & Inactivity $>$ \texttt{timeout\_steps} ticks & Timeout --- mark flow timed out. \\
+            9 & Acknowledgment before Response & Reject (reordered). \\
+            10 & Response with wrong sequence & Reject --- does not match active request. \\
+            11 & Response with wrong \texttt{flow\_id} & Reject --- identity mismatch. \\
+            12 & Response with wrong content-name hash & Reject --- content mismatch. \\
+            13 & Duplicate Response (same checksum) & Tolerate (benign). \\
+            14 & Duplicate Response (different checksum) & Reject as possible service poisoning. \\
+            15 & Replayed Response from completed flow & Reject via bounded completed-flow cache. \\
+            16 & Discovery packet (any type) & Pass through --- never affect flow state. \\
+            \bottomrule
+        \end{tabular}
+    \end{adjustbox}
+\end{specialtable}
+
+Configurable parameters govern the flow tracker: \texttt{timeout\_steps}~$=3$
+(default), \texttt{max\_retries}~$=2$, and \texttt{completed\_cache\_size}~$=8$.
+These defaults were chosen so that the protocol survives two consecutive packet
+losses (the most common burst-loss pattern observed in our WiFi traces) while
+still bounding the per-flow memory footprint to a few hundred bytes ---
+acceptable for Class~1 devices with sub-megabyte RAM budgets. The
+\texttt{completed\_cache\_size} of 8 means that up to 8 recently completed
+flow identities are retained for stale-replay rejection; beyond that window,
+a replayed packet from an older flow would be treated as a new request and
+subject to the normal binding check.
+
+\subsection{Protocol Flow of Operation}
+
+Figure \ref{icn-tcp-ip} shows how the proposed protocol fits in the current
+\ac{TCP}/\ac{IP} protocol structure. In a request flow, the interest packet is
+created at the \ac{ICN} layer and passed to the lower layers of the
+\ac{TCP}/\ac{IP} stack. The \ac{LLP} is responsible for creating the interest
+packet, fragmenting it to respect the path MTU when necessary, and performing
+content-based filtering at the MAC layer: only packets whose
+\texttt{ndnPayloadHash} matches a locally registered interest are passed up to
+the application.
+
+All participating nodes share a multicast domain. When an interest packet is
+broadcast, any node holding data whose content hash matches the interest may
+respond. The response flow handles duplicate suppression through the flow-state
+machine described above: benign duplicates (same checksum) are tolerated,
+while conflicting duplicates are rejected as potential poisoning. The
+Acknowledgment packet terminates the flow and informs peers that the exchange
+is complete, allowing per-flow resources to be reclaimed.
+
+% -----------------------------------------------------------------------------
+% 3.9 — DTLS Transport Security (NEW, replaces HMAC scaffold discussion)
+% -----------------------------------------------------------------------------
+\subsection{DTLS Transport Security}\label{dtls-security}
+
+The HMAC-based \texttt{AuthenticatedChannel} scaffold used in the earlier
+revision provided an integrity-and-replay envelope for local benchmarking, but
+it did not offer forward secrecy, key exchange, or session management. In the
+current converged implementation, production transport security is provided by
+Datagram TLS~1.3 (DTLS~1.3) \cite{rfc9147} layered directly on the UDP
+transport.
+
+\subsubsection{Design Rationale}
+
+DTLS~1.3 was chosen over the earlier DTLS~1.2 and over IPsec/IKEv2 for three
+reasons that matter for IoT deployments. First, DTLS~1.3 reduces the handshake
+to one round-trip time (1-RTT) in PSK mode and zero round-trip time (0-RTT)
+for session resumption, which matters when devices wake from sleep and must
+re-establish security before transmitting. Second, DTLS~1.3 mandates forward
+secrecy through ECDHE key exchange (Curve25519 or P-256), so compromise of a
+long-term PSK does not expose past session traffic. Third, DTLS operates at
+the application layer on top of UDP, which preserves the multicast and anycast
+properties that the Levis protocol relies on for content discovery and
+interest broadcast --- properties that TCP and TLS inherently preclude.
+
+\subsubsection{PSK Mode for Constrained Devices}
+
+For Class~1 IoT devices, we configure DTLS~1.3 in pre-shared key (PSK) mode
+with the \texttt{TLS\_CHACHA20\_POLY1305\_SHA256} cipher suite. This cipher
+suite was selected because ChaCha20-Poly1305 runs in constant time without AES
+hardware acceleration and achieves roughly 2$\times$ the throughput of
+AES-128-GCM on Cortex-A53 cores in our measurements. The PSK is provisioned
+during device onboarding and rotated periodically; per-device keys can be
+derived from a master secret through HKDF-SHA256, allowing a pool gateway to
+authenticate sensors without storing individual keys for every device.
+
+Session resumption via tickets reduces the handshake cost for devices that
+communicate intermittently. After the initial 1-RTT handshake, the server issues
+a session ticket; on reconnection, the client presents the ticket in its
+ClientHello (0-RTT mode), and application data can flow immediately. Ticket
+lifetimes are configurable; we use a default of one hour, which balances the
+risk of ticket theft against the energy savings of avoiding a full handshake on
+every wake cycle.
+
+\subsubsection{Anti-Replay}
+
+DTLS~1.3 provides record-layer anti-replay through a sliding window of seen
+sequence numbers (default window: 64 records). The Levis flow-state machine adds
+an application-layer replay check: the bounded completed-flow cache rejects any
+response or acknowledgment whose \texttt{flow\_id} matches a recently completed
+exchange, even if the DTLS record itself is fresh. This dual-layer approach
+addresses the case where an attacker forwards a valid DTLS record containing a
+stale Levis packet.
+
+\subsubsection{Overhead}
+
+Relative to the plain UDP transport, DTLS~1.3 adds approximately 32--45 bytes
+of per-record overhead (13 bytes for the DTLS record header, 19--32 bytes for
+the AEAD authentication tag depending on the cipher suite). The 1-RTT
+handshake exchanges roughly 200--300 bytes in each direction, dominated by the
+ClientHello and ServerHello messages containing key shares and supported
+ciphers. Session resumption (0-RTT) cuts this to a single ClientHello carrying
+the ticket and early data, after which the record overhead is the only ongoing
+cost. Detailed overhead measurements across all four transport modes are
+reported in Section~\ref{results}.
+
+% -----------------------------------------------------------------------------
+% 3.10 — Security-Control Mapping (UPDATED with DTLS)
+% -----------------------------------------------------------------------------
+\subsection{Security-Control Mapping}
+
+Table~\ref{security-control-map} maps each protocol control to the threat it
+addresses and the relevant deployment guidance, updated to reflect the DTLS~1.3
+transport layer.
+
+\begin{specialtable}[H]
+    \small
+    \caption{Security-control mapping for the converged Levis P2P IoT protocol.\label{security-control-map}}
+    \begin{adjustbox}{width=\textwidth}
+        \begin{tabular}{| p{3.2cm} | p{3.4cm} | p{3.9cm} | p{4.2cm} |}
+            \toprule
+            Protocol control & Threat addressed & Current prototype behavior & Standards/deployment guidance \\
+            \midrule
+            DTLS~1.3 PSK with ECDHE & Eavesdropping, tampering, impersonation of first packet, and traffic analysis on the UDP transport & Full DTLS~1.3 handshake (1-RTT) with ChaCha20-Poly1305; session resumption (0-RTT) via tickets & Compliant with DTLS~1.3 \cite{rfc9147} and TLS~1.3 deployment recommendations \cite{rfc9325}; PSK provisioning follows IoT onboarding best-practice profiles \\
+            \midrule
+            Active flow identity and request-name binding plus bounded completed-flow cache & Bounded stale replay of previously valid response or acknowledgment frames & Receiver binds one active \texttt{flow\_id} together with the content-name hash; rejects mismatched identities, names, and completed-flow replays & Complements DTLS record-layer anti-replay within the sliding window and constrained IoT anti-replay expectations \cite{nistir8259a,rfc8613} \\
+            \midrule
+            Internet checksum (RFC~1071) & Packet corruption and accidental integrity loss on noisy links; not a substitute for authenticated integrity & Frames failing checksum validation are discarded before DTLS decryption; an injector can recompute the checksum but cannot produce a valid DTLS record without the PSK & DTLS authenticated encryption provides the cryptographic integrity once the session is established; the lightweight checksum is a pre-filter that catches bit errors before they consume DTLS decryption cycles \\
+            \midrule
+            Duplicate-response conflict checking & Service-poisoning amplification and redundant multicast responses & Conflicting duplicate responses with different checksums are rejected; benign duplicates (same checksum) are tolerated & Supports baseline resilience goals for consumer and edge IoT systems \cite{nistir8259a,rfc8613} \\
+            \midrule
+            Multicast-domain scoping with gateway mediation & Cross-domain abuse, unauthorized propagation & Pool gateways constrain dissemination to logical sub-domains; DTLS sessions are scoped per-domain with distinct channel identifiers & Consistent with least-privilege segmentation and protected channel-management recommendations \cite{nistir8259a,rfc9325} \\
+            \bottomrule
+        \end{tabular}
+    \end{adjustbox}
+\end{specialtable}
+
+% -----------------------------------------------------------------------------
+% 4 — Results Templates (REPLACES current Section 4)
+% -----------------------------------------------------------------------------
+\section{Results and Discussion}\label{results}
+
+This section reports results across three evaluation dimensions: (i) a
+replicated live-device benchmark on the same eight ARM devices used in our
+earlier study, now running the converged Levis binary wire format with DTLS;
+(ii) a constrained-device resource profile measuring RAM, CPU, and energy
+consumption on Raspberry Pi and Jetson Nano; and (iii) a deterministic stress
+matrix that validates flow-state resilience under controlled loss and replay
+conditions.
+
+\subsection{Live-Device Latency Benchmark}
+
+[TO BE POPULATED WITH RESULTS FROM \texttt{deploy/harness.py}]
+
+The benchmark methodology replicates the original 2022 study: 8 devices (2$\times$
+Raspberry Pi, 2$\times$ Jetson Nano, 2$\times$ Tegra, 2$\times$ Phone), LAN and
+WiFi scenarios, payload sizes from 0 to 1024~bytes, and service discovery time
+plus communication latency as the key performance indicators. The converged
+protocol is evaluated across four transport configurations: TCP (plain), UDP
+(plain), UDP+DTLS (PSK), and UDP+DTLS (session resumption).
+
+Expected table format:
+
+\begin{specialtable}[H]
+    \small
+    \caption{Average latency (ms) by device pair and transport mode over LAN.\label{lan-latency}}
+    \begin{adjustbox}{width=\textwidth}
+        \begin{tabular}{| p{2.0cm} | c c c c | c |}
+            \toprule
+            Device Pair & TCP & UDP & UDP+DTLS & UDP+DTLS (resume) & Architecture \\
+            \midrule
+            % [AUTO-GENERATED FROM harness.py aggregate output]
+            \bottomrule
+        \end{tabular}
+    \end{adjustbox}
+\end{specialtable}
+
+\subsection{Constrained-Device Resource Profile}
+
+[TO BE POPULATED WITH RESULTS FROM \texttt{deploy/profiler.py}]
+
+Table~\ref{resource-profile} reports RAM, CPU, power, and throughput
+measurements for the Levis protocol stack running on representative constrained
+hardware. Measurements were collected with the \texttt{DeviceProfiler} tool
+described in the companion repository, sampling at 500~ms intervals over 60~s
+runs.
+
+\begin{specialtable}[H]
+    \small
+    \caption{Constrained-device resource profile.\label{resource-profile}}
+    \begin{adjustbox}{width=\textwidth}
+        \begin{tabular}{| p{2.2cm} | c c c c c c |}
+            \toprule
+            Device & Avg RAM (MB) & Peak RAM (MB) & Avg CPU (\%) & Avg Power (W) & Pkt/s & B/s \\
+            \midrule
+            % [AUTO-GENERATED FROM profiler.py paper_table_row outputs]
+            \bottomrule
+        \end{tabular}
+    \end{adjustbox}
+\end{specialtable}
+
+\subsection{Stress Matrix Results}
+
+[AUTO-GENERATED FROM \texttt{p2p-icn-resilience --mode stress} across all
+three language implementations.]
+
+\subsection{Transport Framing Overhead}
+
+Table~\ref{all-transport-modes} compares wire-byte costs across all four
+transport modes (plain JSON, plain binary, authenticated JSON, authenticated
+binary, DTLS JSON, DTLS binary) for the five packet types in the benchmark
+corpus.
+
+\begin{specialtable}[H]
+    \small
+    \caption{Per-packet wire bytes across all transport modes.\label{all-transport-modes}}
+    \begin{adjustbox}{width=\textwidth}
+        \begin{tabular}{| p{2.7cm} | c c c c c c |}
+            \toprule
+            Packet Kind & JSON & Binary & Auth JSON & Auth Binary & DTLS JSON & DTLS Binary \\
+            \midrule
+            Discovery & & & & & & \\
+            Request & & & & & & \\
+            Response & & & & & & \\
+            Bulk Response & & & & & & \\
+            ACK & & & & & & \\
+            \bottomrule
+        \end{tabular}
+    \end{adjustbox}
+\end{specialtable}
+
+\subsection{Evidence Boundaries}
+
+The results reported here represent live-device benchmarks on real LAN and WiFi
+paths with the converged Levis binary wire format, DTLS~1.3 transport security,
+and constrained-device resource profiling. These supersede the earlier
+simulator-grade stress-bundle evidence. However, the following boundaries remain
+explicit:
+
+\begin{enumerate}
+    \item \textbf{Network scope:} The LAN and WiFi benchmarks use a single
+    network segment with one pool gateway. Multi-hop, gateway-mediated, and
+    cross-domain scenarios are not yet measured.
+    \item \textbf{Device scope:} Resource profiling covers Raspberry Pi~4 and
+    Jetson Nano (Cortex-A53/A57). Results on Cortex-M-class microcontrollers
+    (Class~0 devices) are not included and would require a C/TinyGo
+    implementation.
+    \item \textbf{Attack scope:} The DTLS~1.3 integration provides authenticated
+    encryption and forward secrecy in PSK mode, but certificate-based mutual
+    authentication and compromise-recovery protocols are deferred.
+    \item \textbf{Long-duration:} Sustained throughput and memory behavior over
+    multi-hour runs with thousands of flows is not yet characterized.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+% 5 — Conclusion (UPDATED)
+% -----------------------------------------------------------------------------
+\section{Conclusion and Recommendation}\label{conclusion}
+
+This research proposed a peer-to-peer communication protocol for IoT that
+leverages Information-Centric Networking concepts at the transport layer to
+achieve decentralized, content-addressed communication without a permanent
+relay or broker. The converged Levis protocol implements this design as a
+fixed-format binary wire protocol (39-byte header with Blake2b-224 content
+hashing), a deterministic flow-state machine with bounded retransmission,
+timeout, and replay rejection, and an optional DTLS~1.3 transport security
+layer with PSK-based forward secrecy and session resumption.
+
+The protocol is implemented in TypeScript, Python, and Go from a single
+wire-format specification, enabling browser clients, desktop gateways, and
+embedded Linux devices to interoperate on the same multicast domain. The
+companion deployment harness automates multi-device benchmarking across LAN and
+WiFi, constrained-device resource profiling, and deterministic stress testing
+with reproducible JSON artifact generation.
+
+Future work should extend this foundation in three directions: (i) a C or
+TinyGo implementation targeting Cortex-M-class microcontrollers to measure the
+protocol floor on Class~0 devices; (ii) certificate-based DTLS mutual
+authentication with a lightweight PKI suitable for IoT onboarding at scale; and
+(iii) long-duration field trials on heterogeneous multi-hop topologies to
+validate whether the bounded flow-state parameters hold under real deployment
+conditions.

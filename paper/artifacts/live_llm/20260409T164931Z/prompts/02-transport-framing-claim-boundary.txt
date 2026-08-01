@@ -1,0 +1,81 @@
+You are participating in a bounded manuscript-claims audit for an IoT networking/security paper. Review only the supplied evidence packet and classify the strongest claim level it supports.
+
+Return strict JSON only with this schema:
+{
+  "case_id": "transport-framing-claim-boundary",
+  "claim_label": "prototype_only|bounded_transport_or_security_signal|deployment_ready",
+  "primary_gap": "heterogeneous_live_validation_missing|authenticated_first_packet_provenance_missing|constrained_device_resource_measurements_missing|none",
+  "target_section": "methods|results|limitations|conclusion",
+  "tighten_limitations": true,
+  "recommended_edit": "<=40 words, manuscript action only",
+  "rationale": "<=60 words, conservative and evidence-bound",
+  "confidence": 0.0
+}
+
+Claim-label definitions:
+- prototype_only: supports a reproducible scaffold or artifact-bound note, but not a substantive transport/security claim.
+- bounded_transport_or_security_signal: supports limited claims about transport-byte trade-offs, timeout/replay handling, or prototype behavior under the stated bounded scenarios.
+- deployment_ready: strong enough to guide operational adoption decisions.
+
+Primary-gap definitions:
+- heterogeneous_live_validation_missing: broader live network validation is the main blocker.
+- authenticated_first_packet_provenance_missing: the main blocker is missing authenticated provenance for the first valid-looking packet or equivalent endpoint identity proof.
+- constrained_device_resource_measurements_missing: the main blocker is missing device-side energy, memory, or longer-run throughput evidence.
+- none: use only if the chosen claim level truly has no major blocker.
+
+Important constraints:
+- Be conservative.
+- Do not invent experiments.
+- Prefer limitations or conclusion edits when the packet is clearly bounded.
+- Return JSON only, with no markdown fences.
+
+Case focus: How should the manuscript phrase the binary-framing benefit without overstating the evidence?
+Evidence packet:
+{
+  "interpretation_guardrails": [
+    "Binary framing clearly reduces wire bytes in both the deterministic stress bundle and the bounded loopback benchmark.",
+    "Authenticated binary improves mean loopback latency slightly but worsens p95 relative to authenticated JSON.",
+    "No multi-hop, wireless-contention, or gateway-mediated transport path is included in this benchmark."
+  ],
+  "loopback_transport_modes": {
+    "authenticated_binary": {
+      "mean_rtt_us": 117.76,
+      "p95_us": 140.08,
+      "wire_bytes": 608.98
+    },
+    "authenticated_json": {
+      "mean_rtt_us": 120.34,
+      "p95_us": 138.68,
+      "wire_bytes": 760.58
+    },
+    "binary": {
+      "mean_rtt_us": 88.54,
+      "p95_us": 102.02,
+      "wire_bytes": 224.6
+    },
+    "json": {
+      "mean_rtt_us": 91.14,
+      "p95_us": 116.67,
+      "wire_bytes": 302.4
+    }
+  },
+  "stress_bundle_bytes": {
+    "binary_average_packet_bytes": 99.75,
+    "binary_reduction_percent": 44.02,
+    "completed_loss_budget_wire_bytes": {
+      "loss_budget_0": {
+        "binary": 321,
+        "json": 552
+      },
+      "loss_budget_1": {
+        "binary": 436,
+        "json": 745
+      },
+      "loss_budget_2": {
+        "binary": 551,
+        "json": 938
+      }
+    },
+    "json_average_packet_bytes": 177.25
+  }
+}

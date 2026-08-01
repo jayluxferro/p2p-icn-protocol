@@ -1,0 +1,52 @@
+You are participating in a bounded manuscript-claims audit for an IoT networking/security paper. Review only the supplied evidence packet and classify the strongest claim level it supports.
+
+Return strict JSON only with this schema:
+{
+  "case_id": "security-boundary-positioning",
+  "claim_label": "prototype_only|bounded_transport_or_security_signal|deployment_ready",
+  "primary_gap": "heterogeneous_live_validation_missing|authenticated_first_packet_provenance_missing|constrained_device_resource_measurements_missing|none",
+  "target_section": "methods|results|limitations|conclusion",
+  "tighten_limitations": true,
+  "recommended_edit": "<=40 words, manuscript action only",
+  "rationale": "<=60 words, conservative and evidence-bound",
+  "confidence": 0.0
+}
+
+Claim-label definitions:
+- prototype_only: supports a reproducible scaffold or artifact-bound note, but not a substantive transport/security claim.
+- bounded_transport_or_security_signal: supports limited claims about transport-byte trade-offs, timeout/replay handling, or prototype behavior under the stated bounded scenarios.
+- deployment_ready: strong enough to guide operational adoption decisions.
+
+Primary-gap definitions:
+- heterogeneous_live_validation_missing: broader live network validation is the main blocker.
+- authenticated_first_packet_provenance_missing: the main blocker is missing authenticated provenance for the first valid-looking packet or equivalent endpoint identity proof.
+- constrained_device_resource_measurements_missing: the main blocker is missing device-side energy, memory, or longer-run throughput evidence.
+- none: use only if the chosen claim level truly has no major blocker.
+
+Important constraints:
+- Be conservative.
+- Do not invent experiments.
+- Prefer limitations or conclusion edits when the packet is clearly bounded.
+- Return JSON only, with no markdown fences.
+
+Case focus: How should the manuscript position its current security claim boundary?
+Evidence packet:
+{
+  "explicit_non_claims": [
+    "The current scaffold does not authenticate the first valid-looking packet on its own.",
+    "Production deployment still depends on layered DTLS/object-security style protections for authenticated provenance.",
+    "The artifact set does not include a heterogeneous attacker testbed or compromised-device evaluation."
+  ],
+  "provided_controls": [
+    "explicit flow-identity and request-name binding for active request/response/ack exchanges",
+    "bounded cache of recently completed flow identities for stale replay rejection",
+    "checksum verification for payload mismatches or corruption",
+    "conflicting duplicate-response rejection"
+  ],
+  "validated_behaviors": [
+    "reordered acknowledgment rejection after retry",
+    "conflicting duplicate-response rejection after retry succeeds",
+    "stale replay rejection after flow completion",
+    "stale response rejection under sequence reuse with a distinct flow identity"
+  ]
+}

@@ -1,0 +1,11 @@
+┊ 💻 $         date +%F && pwd  0.2s
+  ┊ 🔎 find      SOUL.md  0.6s
+  ┊ 🔎 find      USER.md  0.4s
+  ┊ 🔎 find      AGENTS.md  0.4s
+  ┊ 📚 skill     ml-paper-writing  0.0s
+
+╭─ ⚕ Hermes ───────────────────────────────────────────────────────────────────╮
+⚠️  Reached maximum iterations (1). Requesting summary...
+{"case_id":"transport-framing-claim-boundary","claim_label":"bounded_transport_or_security_signal","primary_gap":"heterogeneous_live_validation_missing","target_section":"conclusion","tighten_limitations":true,"recommended_edit":"State that binary framing reduced wire bytes in loopback and stress-bundle tests, with mixed authenticated-latency effects, and remove any implication of validated gains on multi-hop, wireless, or gateway-mediated deployments.","rationale":"Evidence supports only a bounded transport claim: binary framing consistently lowers wire bytes in the reported scenarios, while authenticated latency changes are slight and mixed, and no heterogeneous live path validation is provided.","confidence":0.95}
+
+session_id: 20260409_165035_6159f8

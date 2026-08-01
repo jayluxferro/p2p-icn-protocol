@@ -1,0 +1,3 @@
+mode,label,sample_count,average_wire_bytes,corpus_wire_bytes,average_encode_ns,average_decode_ns,average_round_trip_ns,encode_messages_per_second,decode_messages_per_second,round_trip_messages_per_second
+levis,Levis binary,5,198.4,992.0,2721.75,2623.2,5344.94,367411.21,381214.08,187092.77
+authenticated_levis,Authenticated Levis,5,534.58,2672.9,7619.06,7065.52,14684.57,131249.82,141532.44,68098.67

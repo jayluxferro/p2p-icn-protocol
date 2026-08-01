@@ -1,0 +1,4 @@
+╭─ ⚕ Hermes ───────────────────────────────────────────────────────────────────╮
+{"case_id":"transport-framing-claim-boundary","claim_label":"bounded_transport_or_security_signal","primary_gap":"heterogeneous_live_validation_missing","target_section":"limitations","tighten_limitations":true,"recommended_edit":"Limit the claim to wire-byte reductions observed in loopback and deterministic stress scenarios, and remove any implication of general latency gains or deployment readiness on real IoT network paths.","rationale":"The evidence consistently supports lower wire-byte usage for binary framing in bounded loopback and stress tests. It does not justify broader transport-performance or deployment claims, because authenticated p95 latency is worse than JSON and no multi-hop, wireless-contention, or gateway-mediated validation is included.","confidence":0.95}
+
+session_id: 20260410_032144_8893df

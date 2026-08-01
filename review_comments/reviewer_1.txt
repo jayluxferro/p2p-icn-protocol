@@ -1,0 +1,16 @@
+This manuscript proposes a method for decentralized P2P communication with a multicast protocol based on ICN and pub-sub model at the MAC layer.
+
+The research motivation is significant in the aspect of two communication architectures: centralized and p2p models. However, authors do not explain the details of the proposed protocol. They presented only one MAC layer frame (or packet) format in the protocol structure. I cannot figure out how the proposed protocol works with only broad abstraction of network layer. They must add detailed explanation of every packet format (with the role of each field), when it is transmitted, what happens when it is received, what happens if multiple responses with the same interest are received, overall protocol usage scenarios, and so on.
+
+In section 4.3 (protocol implementation), how are Scapy and Polymorph tools applied to implement the proposed protocol?
+
+The experiments lacks any comparison analysis with the other existing approaches (e.g centralized protocols). The experimental environment needs to be improved with the hardware and software organizations (how many devices, multicast senders, receivers…).
+
+ 
+
+Some minor typos:
+
+(page 6, Figure 3.) Pool Gateway is “PS” but I think it must be “PG”.
+
+(page 10, Section 5, line 298) The “… and well as…” sentence should be elaborated.
+

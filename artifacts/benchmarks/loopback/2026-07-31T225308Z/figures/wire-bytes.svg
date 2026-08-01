@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-labelledby="title desc">
+<title>P2P-ICN JSON vs binary wire bytes</title>
+<desc>Estimated total wire bytes for deterministic loss-budget scenarios, comparing canonical JSON and compact binary framing; average binary reduction ratio=46.84%.</desc>
+<rect width="100%" height="100%" fill="#ffffff" />
+<text x="380.0" y="22" text-anchor="middle" font-size="20" font-family="Arial, sans-serif" fill="#0f172a">P2P-ICN JSON vs binary wire bytes</text>
+<text x="380.0" y="44" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" fill="#475569">Deterministic loss-budget totals; binary framing averages 46.84% fewer bytes on representative packets.</text>
+<line x1="84" y1="36" x2="84" y2="356" stroke="#0f172a" stroke-width="2" />
+<line x1="84" y1="356" x2="728" y2="356" stroke="#0f172a" stroke-width="2" />
+<line x1="84" y1="356.00" x2="728" y2="356.00" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />
+<text x="74" y="360.00" text-anchor="end" font-size="12" font-family="Arial, sans-serif" fill="#334155">0.0</text>
+<line x1="84" y1="276.00" x2="728" y2="276.00" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />
+<text x="74" y="280.00" text-anchor="end" font-size="12" font-family="Arial, sans-serif" fill="#334155">187.0</text>
+<line x1="84" y1="196.00" x2="728" y2="196.00" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />
+<text x="74" y="200.00" text-anchor="end" font-size="12" font-family="Arial, sans-serif" fill="#334155">374.0</text>
+<line x1="84" y1="116.00" x2="728" y2="116.00" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />
+<text x="74" y="120.00" text-anchor="end" font-size="12" font-family="Arial, sans-serif" fill="#334155">561.0</text>
+<line x1="84" y1="36.00" x2="728" y2="36.00" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />
+<text x="74" y="40.00" text-anchor="end" font-size="12" font-family="Arial, sans-serif" fill="#334155">748.0</text>
+<line x1="84.00" y1="36" x2="84.00" y2="356" stroke="#e2e8f0" stroke-width="1" />
+<text x="84.00" y="378" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" fill="#334155">0</text>
+<circle cx="84.00" cy="168.62" r="5" fill="#2563eb" stroke="#0f172a" stroke-width="1" />
+<text x="84.00" y="156.62" text-anchor="middle" font-size="11" font-family="Arial, sans-serif" fill="#1e3a8a">438</text>
+<rect x="80.00" y="246.76" width="8" height="8" fill="#0f766e" stroke="#0f172a" stroke-width="1" />
+<text x="84.00" y="266.76" text-anchor="middle" font-size="11" font-family="Arial, sans-serif" fill="#0f766e">246</text>
+<line x1="298.67" y1="36" x2="298.67" y2="356" stroke="#e2e8f0" stroke-width="1" />
+<text x="298.67" y="378" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" fill="#334155">1</text>
+<circle cx="298.67" cy="102.31" r="5" fill="#2563eb" stroke="#0f172a" stroke-width="1" />
+<text x="298.67" y="90.31" text-anchor="middle" font-size="11" font-family="Arial, sans-serif" fill="#1e3a8a">593</text>
+<rect x="294.67" y="208.26" width="8" height="8" fill="#0f766e" stroke="#0f172a" stroke-width="1" />
+<text x="298.67" y="228.26" text-anchor="middle" font-size="11" font-family="Arial, sans-serif" fill="#0f766e">336</text>
+<line x1="513.33" y1="36" x2="513.33" y2="356" stroke="#e2e8f0" stroke-width="1" />
+<text x="513.33" y="378" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" fill="#334155">2</text>
+<circle cx="513.33" cy="36.00" r="5" fill="#2563eb" stroke="#0f172a" stroke-width="1" />
+<text x="513.33" y="24.00" text-anchor="middle" font-size="11" font-family="Arial, sans-serif" fill="#1e3a8a">748</text>
+<rect x="509.33" y="169.75" width="8" height="8" fill="#0f766e" stroke="#0f172a" stroke-width="1" />
+<text x="513.33" y="189.75" text-anchor="middle" font-size="11" font-family="Arial, sans-serif" fill="#0f766e">426</text>
+<line x1="728.00" y1="36" x2="728.00" y2="356" stroke="#e2e8f0" stroke-width="1" />
+<text x="728.00" y="378" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" fill="#334155">3</text>
+<circle cx="728.00" cy="90.76" r="5" fill="#2563eb" stroke="#0f172a" stroke-width="1" />
+<text x="728.00" y="78.76" text-anchor="middle" font-size="11" font-family="Arial, sans-serif" fill="#1e3a8a">620</text>
+<rect x="724.00" y="197.99" width="8" height="8" fill="#0f766e" stroke="#0f172a" stroke-width="1" />
+<text x="728.00" y="217.99" text-anchor="middle" font-size="11" font-family="Arial, sans-serif" fill="#0f766e">360</text>
+<line x1="513.33" y1="36" x2="513.33" y2="356" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7 5" />
+<text x="521.33" y="52.00" font-size="11" font-family="Arial, sans-serif" fill="#6d28d9">tolerated loss ceiling</text>
+<polyline points="84.00,168.62 298.67,102.31 513.33,36.00 728.00,90.76" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="84.00,250.76 298.67,212.26 513.33,173.75 728.00,201.99" fill="none" stroke="#0f766e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="380.0" y="402" text-anchor="middle" font-size="13" font-family="Arial, sans-serif" fill="#0f172a">Consecutive response losses before recovery attempt</text>
+<text x="22" y="210.0" text-anchor="middle" font-size="13" font-family="Arial, sans-serif" fill="#0f172a" transform="rotate(-90 22 210.0)">Estimated wire bytes</text>
+<circle cx="84.00" cy="380.00" r="5" fill="#2563eb" stroke="#0f172a" stroke-width="1" />
+<text x="94.00" y="384.00" font-size="11" font-family="Arial, sans-serif" fill="#334155">JSON bytes</text>
+<rect x="228.00" y="376.00" width="8" height="8" fill="#0f766e" stroke="#0f172a" stroke-width="1" />
+<text x="242.00" y="384.00" font-size="11" font-family="Arial, sans-serif" fill="#334155">binary bytes</text>
+<line x1="374.00" y1="380.00" x2="386.00" y2="380.00" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7 5" />
+<text x="390.00" y="384.00" font-size="11" font-family="Arial, sans-serif" fill="#334155">loss ceiling</text>
+</svg>

@@ -1,0 +1,325 @@
+{
+  "generated_at": "2026-07-31T22:59:17.512062+00:00",
+  "scenario_count": 8,
+  "scenarios": [
+    {
+      "scenario": "loss_budget_0",
+      "description": "Deterministic stress case with 0 consecutive response losses before recovery or timeout.",
+      "outcome": "completed",
+      "status": "completed",
+      "error": null,
+      "metrics": {
+        "packet_count": 3,
+        "first_tick": 1,
+        "last_tick": 3,
+        "elapsed_ticks": 2,
+        "first_request_tick": 1,
+        "first_response_tick": 2,
+        "ack_tick": 3,
+        "response_latency_ticks": 1,
+        "completion_latency_ticks": 2,
+        "terminal_status": "completed"
+      },
+      "retry_count": 0
+    },
+    {
+      "scenario": "loss_budget_1",
+      "description": "Deterministic stress case with 1 consecutive response losses before recovery or timeout.",
+      "outcome": "completed",
+      "status": "completed",
+      "error": null,
+      "metrics": {
+        "packet_count": 4,
+        "first_tick": 1,
+        "last_tick": 7,
+        "elapsed_ticks": 6,
+        "first_request_tick": 1,
+        "first_response_tick": 6,
+        "ack_tick": 7,
+        "response_latency_ticks": 5,
+        "completion_latency_ticks": 6,
+        "terminal_status": "completed"
+      },
+      "retry_count": 1
+    },
+    {
+      "scenario": "loss_budget_2",
+      "description": "Deterministic stress case with 2 consecutive response losses before recovery or timeout.",
+      "outcome": "completed",
+      "status": "completed",
+      "error": null,
+      "metrics": {
+        "packet_count": 5,
+        "first_tick": 1,
+        "last_tick": 11,
+        "elapsed_ticks": 10,
+        "first_request_tick": 1,
+        "first_response_tick": 10,
+        "ack_tick": 11,
+        "response_latency_ticks": 9,
+        "completion_latency_ticks": 10,
+        "terminal_status": "completed"
+      },
+      "retry_count": 2
+    },
+    {
+      "scenario": "loss_budget_3",
+      "description": "Deterministic stress case with 3 consecutive response losses before recovery or timeout.",
+      "outcome": "timed_out",
+      "status": "timed_out",
+      "error": "Retransmission budget exhausted for active request",
+      "metrics": {
+        "packet_count": 4,
+        "first_tick": 1,
+        "last_tick": 13,
+        "elapsed_ticks": 12,
+        "first_request_tick": 1,
+        "first_response_tick": null,
+        "ack_tick": null,
+        "response_latency_ticks": null,
+        "completion_latency_ticks": null,
+        "terminal_status": "timed_out"
+      },
+      "retry_count": 3
+    },
+    {
+      "scenario": "reordered_ack_after_retry",
+      "description": "After one retry, an ACK arriving before the response is rejected.",
+      "outcome": "rejected",
+      "status": "awaiting_response",
+      "error": "Ack arrived before the active response",
+      "metrics": {
+        "packet_count": 3,
+        "first_tick": 1,
+        "last_tick": 6,
+        "elapsed_ticks": 5,
+        "first_request_tick": 1,
+        "first_response_tick": null,
+        "ack_tick": 6,
+        "response_latency_ticks": null,
+        "completion_latency_ticks": null,
+        "terminal_status": "awaiting_response"
+      },
+      "retry_count": 1
+    },
+    {
+      "scenario": "conflicting_duplicate_after_retry",
+      "description": "After a retry succeeds, a conflicting duplicate response is rejected as poisoning.",
+      "outcome": "rejected",
+      "status": "awaiting_ack",
+      "error": "Conflicting duplicate response does not match the active payload",
+      "metrics": {
+        "packet_count": 4,
+        "first_tick": 1,
+        "last_tick": 7,
+        "elapsed_ticks": 6,
+        "first_request_tick": 1,
+        "first_response_tick": 6,
+        "ack_tick": null,
+        "response_latency_ticks": 5,
+        "completion_latency_ticks": null,
+        "terminal_status": "awaiting_ack"
+      },
+      "retry_count": 1
+    },
+    {
+      "scenario": "stale_replayed_response_after_completion",
+      "description": "A response replayed after the flow completed is rejected from the bounded completed-flow cache.",
+      "outcome": "rejected",
+      "status": "completed",
+      "error": "Packet matches a completed flow identity replay",
+      "metrics": {
+        "packet_count": 4,
+        "first_tick": 1,
+        "last_tick": 4,
+        "elapsed_ticks": 3,
+        "first_request_tick": 1,
+        "first_response_tick": 2,
+        "ack_tick": 3,
+        "response_latency_ticks": 1,
+        "completion_latency_ticks": null,
+        "terminal_status": "completed"
+      },
+      "retry_count": 0
+    },
+    {
+      "scenario": "stale_response_old_flow_against_seq_reuse",
+      "description": "A stale response from an older completed flow is rejected even when a new flow reuses the same sequence with a distinct identity.",
+      "outcome": "rejected",
+      "status": "awaiting_response",
+      "error": "Packet matches a completed flow identity replay",
+      "metrics": {
+        "packet_count": 5,
+        "first_tick": 1,
+        "last_tick": 5,
+        "elapsed_ticks": 4,
+        "first_request_tick": 1,
+        "first_response_tick": 2,
+        "ack_tick": 3,
+        "response_latency_ticks": 1,
+        "completion_latency_ticks": null,
+        "terminal_status": "awaiting_response"
+      },
+      "retry_count": 0
+    }
+  ],
+  "summary": {
+    "completed": 3,
+    "rejected": 4,
+    "timed_out": 1
+  },
+  "loss_sweep": {
+    "max_consecutive_losses_tolerated": 2,
+    "timeout_steps": 3,
+    "max_retries": 2,
+    "latency_trace": [
+      {
+        "scenario": "loss_budget_0",
+        "loss_budget": 0,
+        "retry_count": 0,
+        "outcome": "completed",
+        "completion_latency_ticks": 2,
+        "response_latency_ticks": 1,
+        "packet_count": 3
+      },
+      {
+        "scenario": "loss_budget_1",
+        "loss_budget": 1,
+        "retry_count": 1,
+        "outcome": "completed",
+        "completion_latency_ticks": 6,
+        "response_latency_ticks": 5,
+        "packet_count": 4
+      },
+      {
+        "scenario": "loss_budget_2",
+        "loss_budget": 2,
+        "retry_count": 2,
+        "outcome": "completed",
+        "completion_latency_ticks": 10,
+        "response_latency_ticks": 9,
+        "packet_count": 5
+      },
+      {
+        "scenario": "loss_budget_3",
+        "loss_budget": 3,
+        "retry_count": 3,
+        "outcome": "timed_out",
+        "completion_latency_ticks": null,
+        "response_latency_ticks": null,
+        "packet_count": 4
+      }
+    ],
+    "manuscript_table": [
+      {
+        "loss_budget": 0,
+        "outcome": "completed",
+        "completion_latency_ticks": 2,
+        "response_latency_ticks": 1,
+        "packet_count": 3
+      },
+      {
+        "loss_budget": 1,
+        "outcome": "completed",
+        "completion_latency_ticks": 6,
+        "response_latency_ticks": 5,
+        "packet_count": 4
+      },
+      {
+        "loss_budget": 2,
+        "outcome": "completed",
+        "completion_latency_ticks": 10,
+        "response_latency_ticks": 9,
+        "packet_count": 5
+      },
+      {
+        "loss_budget": 3,
+        "outcome": "timed_out",
+        "completion_latency_ticks": null,
+        "response_latency_ticks": null,
+        "packet_count": 4
+      }
+    ]
+  },
+  "transport_profile": {
+    "packet_encodings": [
+      {
+        "kind": "discovery",
+        "json_bytes": 119,
+        "binary_bytes": 53,
+        "bytes_saved": 66,
+        "reduction_ratio": 0.5546
+      },
+      {
+        "kind": "request",
+        "json_bytes": 155,
+        "binary_bytes": 90,
+        "bytes_saved": 65,
+        "reduction_ratio": 0.4194
+      },
+      {
+        "kind": "response",
+        "json_bytes": 152,
+        "binary_bytes": 86,
+        "bytes_saved": 66,
+        "reduction_ratio": 0.4342
+      },
+      {
+        "kind": "ack",
+        "json_bytes": 131,
+        "binary_bytes": 70,
+        "bytes_saved": 61,
+        "reduction_ratio": 0.4656
+      }
+    ],
+    "loss_budget_wire_trace": [
+      {
+        "scenario": "loss_budget_0",
+        "loss_budget": 0,
+        "outcome": "completed",
+        "json_wire_bytes": 438,
+        "binary_wire_bytes": 246,
+        "bytes_saved": 192,
+        "reduction_ratio": 0.4384
+      },
+      {
+        "scenario": "loss_budget_1",
+        "loss_budget": 1,
+        "outcome": "completed",
+        "json_wire_bytes": 593,
+        "binary_wire_bytes": 336,
+        "bytes_saved": 257,
+        "reduction_ratio": 0.4334
+      },
+      {
+        "scenario": "loss_budget_2",
+        "loss_budget": 2,
+        "outcome": "completed",
+        "json_wire_bytes": 748,
+        "binary_wire_bytes": 426,
+        "bytes_saved": 322,
+        "reduction_ratio": 0.4305
+      },
+      {
+        "scenario": "loss_budget_3",
+        "loss_budget": 3,
+        "outcome": "timed_out",
+        "json_wire_bytes": 620,
+        "binary_wire_bytes": 360,
+        "bytes_saved": 260,
+        "reduction_ratio": 0.4194
+      }
+    ],
+    "average_json_packet_bytes": 139.25,
+    "average_binary_packet_bytes": 74.75,
+    "average_binary_reduction_ratio": 0.4684
+  },
+  "manuscript_summary": {
+    "completed_scenarios": 3,
+    "timed_out_scenarios": 1,
+    "rejected_scenarios": 4,
+    "average_completed_latency_ticks": 6.0,
+    "max_completed_latency_ticks": 10,
+    "average_completed_packet_count": 4.0
+  }
+}

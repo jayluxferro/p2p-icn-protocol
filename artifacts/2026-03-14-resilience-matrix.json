@@ -1,0 +1,44 @@
+{
+  "scenarios": [
+    {
+      "scenario": "in_order",
+      "description": "Nominal request-response-ack exchange completes.",
+      "outcome": "completed",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "scenario": "duplicate_request_retry",
+      "description": "Retransmitted request with the same sequence is tolerated.",
+      "outcome": "completed",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "scenario": "ack_before_response",
+      "description": "Out-of-order ACK is rejected before completion.",
+      "outcome": "rejected",
+      "status": "awaiting_response",
+      "error": "Ack arrived before the active response"
+    },
+    {
+      "scenario": "wrong_sequence_response",
+      "description": "Injected response on the wrong sequence is rejected.",
+      "outcome": "rejected",
+      "status": "awaiting_response",
+      "error": "Response does not match an active request sequence"
+    },
+    {
+      "scenario": "missing_ack",
+      "description": "Loss of the terminal ACK leaves the flow incomplete rather than falsely complete.",
+      "outcome": "incomplete",
+      "status": "awaiting_ack",
+      "error": null
+    }
+  ],
+  "summary": {
+    "completed": 2,
+    "rejected": 2,
+    "incomplete": 1
+  }
+}

@@ -1,0 +1,6 @@
+sample,levis_throughput_bytes_per_second,authenticated_levis_throughput_bytes_per_second
+ack,2370773.38,8341481.34
+bulk_response,13243835.84,42534780.58
+discovery,663969.86,3564702.63
+request,1583507.31,5496272.17
+response,1591706.25,5477938.69

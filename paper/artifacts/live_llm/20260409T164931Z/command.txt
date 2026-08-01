@@ -1,0 +1,1 @@
+/home/vector/.hermes/hermes-agent/venv/bin/python research/inbox/P2P-ICN/sim/run_live_llm_claim_boundary_probe.py --provider openai-codex --model gpt-5.4 --output-dir research/inbox/P2P-ICN/artifacts/live_llm/20260409T164931Z

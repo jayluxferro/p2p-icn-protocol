@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-04-10T03:20:41+00:00",
+  "artifact_dir": "research/inbox/P2P-ICN/artifacts/live_llm/20260410T032041Z",
+  "provider": "openai-codex",
+  "model": "gpt-5.4",
+  "baseline_commit": "a8879e8cc5df5de9e5f0120b09f49779b9d52d55",
+  "harness_script": "research/inbox/P2P-ICN/sim/run_live_llm_claim_boundary_probe.py",
+  "command_template": "hermes chat -q <prompt> -Q --provider {provider} -m {model} --max-turns 1 --source tool",
+  "source_inputs": {
+    "manuscript": "research/inbox/P2P-ICN/P2P-ICN.tex"
+  },
+  "aggregate": {
+    "case_count": 3,
+    "claim_counts": {
+      "bounded_transport_or_security_signal": 3
+    },
+    "primary_gap_counts": {
+      "authenticated_first_packet_provenance_missing": 2,
+      "heterogeneous_live_validation_missing": 1
+    },
+    "target_section_counts": {
+      "limitations": 3
+    },
+    "tighten_limitations_count": 3,
+    "mean_confidence": 0.933333
+  },
+  "case_summaries": [
+    {
+      "case_id": "overall-manuscript-positioning",
+      "case_label": "overall manuscript positioning",
+      "focus": "What is the strongest defensible paper position given the current P2P-ICN artifact set?",
+      "claim_label": "bounded_transport_or_security_signal",
+      "primary_gap": "authenticated_first_packet_provenance_missing",
+      "primary_gap_text": "authenticated first-packet provenance missing",
+      "target_section": "limitations",
+      "tighten_limitations": true,
+      "recommended_edit": "State that the artifact demonstrates bounded timeout/replay rejection and byte-overhead signals only, and explicitly defer deployment/security claims pending authenticated first-packet provenance, heterogeneous live validation, and constrained-device measurements.",
+      "confidence": 0.91,
+      "rationale": "Deterministic stress cases support bounded replay/timeout handling and byte trade-offs, while loopback metrics quantify implementation overhead. But the evidence remains simulator/localhost bounded, does not authenticate the first valid-looking packet, and lacks constrained-device measurements, so deployment-ready positioning is not supported."
+    },
+    {
+      "case_id": "transport-framing-claim-boundary",
+      "case_label": "transport framing interpretation",
+      "focus": "How should the manuscript phrase the binary-framing benefit without overstating the evidence?",
+      "claim_label": "bounded_transport_or_security_signal",
+      "primary_gap": "heterogeneous_live_validation_missing",
+      "primary_gap_text": "heterogeneous live validation missing",
+      "target_section": "limitations",
+      "tighten_limitations": true,
+      "recommended_edit": "Limit the claim to wire-byte reductions observed in loopback and deterministic stress scenarios, and remove any implication of general latency gains or deployment readiness on real IoT network paths.",
+      "confidence": 0.95,
+      "rationale": "The evidence consistently supports lower wire-byte usage for binary framing in bounded loopback and stress tests. It does not justify broader transport-performance or deployment claims, because authenticated p95 latency is worse than JSON and no multi-hop, wireless-contention, or gateway-mediated validation is included."
+    },
+    {
+      "case_id": "security-boundary-positioning",
+      "case_label": "security-boundary positioning",
+      "focus": "How should the manuscript position its current security claim boundary?",
+      "claim_label": "bounded_transport_or_security_signal",
+      "primary_gap": "authenticated_first_packet_provenance_missing",
+      "primary_gap_text": "authenticated first-packet provenance missing",
+      "target_section": "limitations",
+      "tighten_limitations": true,
+      "recommended_edit": "Recast security claims as bounded replay/duplicate-handling results, add a limitations sentence that first-packet authenticity is out of scope, and state deployment requires layered DTLS/object-security plus broader heterogeneous validation.",
+      "confidence": 0.94,
+      "rationale": "The packet demonstrates bounded flow-binding, stale replay rejection, checksum checks, and duplicate-response handling in specified retry/reorder scenarios. It also explicitly disclaims authenticating the first valid-looking packet and lacks heterogeneous attacker or compromised-device validation, so only a bounded security signal is supported."
+    }
+  ]
+}

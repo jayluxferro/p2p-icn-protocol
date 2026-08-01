@@ -1,0 +1,10 @@
+┊ 🔎 find      SOUL.md  0.7s
+  ┊ 🔎 find      USER.md  0.7s
+  ┊ 🔎 find      MEMORY.md  0.7s
+  ┊ 🔎 find      AGENTS.md  0.7s
+
+╭─ ⚕ Hermes ───────────────────────────────────────────────────────────────────╮
+⚠️  Reached maximum iterations (1). Requesting summary...
+{"case_id":"overall-manuscript-positioning","claim_label":"bounded_transport_or_security_signal","primary_gap":"authenticated_first_packet_provenance_missing","target_section":"limitations","tighten_limitations":true,"recommended_edit":"Recast the paper as bounded prototype evidence, limiting claims to byte/RTT trade-offs and replay/timeout rejection under stated scenarios, and explicitly defer broader security claims until authenticated first-packet provenance is added.","rationale":"The packet supports reproducible bounded signals: deterministic rejection of several replay/stale-response cases plus loopback byte and RTT comparisons. It does not justify deployment guidance because the first acceptable packet lacks authenticated provenance, and broader live heterogeneous and constrained-device validation remain absent.","confidence":0.9}
+
+session_id: 20260409_110943_72d925

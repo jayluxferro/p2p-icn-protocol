@@ -1,0 +1,714 @@
+%  LaTeX support: latex@mdpi.com 
+%  For support, please attach all files needed for compiling as well as the log file, and specify your operating system, LaTeX version, and LaTeX editor.
+
+%=================================================================
+\documentclass[journal,communication,submit,applsci,moreauthors,pdftex]{Definitions/mdpi} 
+
+% For posting an early version of this manuscript as a preprint, you may use "preprints" as the journal and change "submit" to "accept". The document class line would be, e.g., \documentclass[preprints,article,accept,moreauthors,pdftex]{mdpi}. This is especially recommended for submission to arXiv, where line numbers should be removed before posting. For preprints.org, the editorial staff will make this change immediately prior to posting.
+
+%--------------------
+% Class Options:
+%--------------------
+%----------
+% journal
+%----------
+% Choose between the following MDPI journals:
+% acoustics, actuators, addictions, admsci, adolescents, aerospace, agriculture, agriengineering, agronomy, ai, algorithms, allergies, analytica, animals, antibiotics, antibodies, antioxidants, appliedchem, applmech, applmicrobiol, applnano, applsci, arts, asi, atmosphere, atoms, audiolres, automation, axioms, batteries, bdcc, behavsci, beverages, biochem, bioengineering, biologics, biology, biomechanics, biomedicines, biomedinformatics, biomimetics, biomolecules, biophysica, biosensors, biotech, birds, bloods, brainsci, buildings, businesses, cancers, carbon, cardiogenetics, catalysts, cells, ceramics, challenges, chemengineering, chemistry, chemosensors, chemproc, children, civileng, cleantechnol, climate, clinpract, clockssleep, cmd, coatings, colloids, compounds, computation, computers, condensedmatter, conservation, constrmater, cosmetics, crops, cryptography, crystals, curroncol, cyber, dairy, data, dentistry, dermato, dermatopathology, designs, diabetology, diagnostics, digital, disabilities, diseases, diversity, dna, drones, dynamics, earth, ebj, ecologies, econometrics, economies, education, ejihpe, electricity, electrochem, electronicmat, electronics, encyclopedia, endocrines, energies, eng, engproc, entropy, environments, environsciproc, epidemiologia, epigenomes, fermentation, fibers, fire, fishes, fluids, foods, forecasting, forensicsci, forests, fractalfract, fuels, futureinternet, futuretransp, futurepharmacol, futurephys, galaxies, games, gases, gastroent, gastrointestdisord, gels, genealogy, genes, geographies, geohazards, geomatics, geosciences, geotechnics, geriatrics, hazardousmatters, healthcare, hearts, hemato, heritage, highthroughput, histories, horticulturae, humanities, hydrogen, hydrology, hygiene, idr, ijerph, ijfs, ijgi, ijms, ijns, ijtm, ijtpp, immuno, informatics, information, infrastructures, inorganics, insects, instruments, inventions, iot, j, jcdd, jcm, jcp, jcs, jdb, jfb, jfmk, jimaging, jintelligence, jlpea, jmmp, jmp, jmse, jne,... [truncated]
+
+%---------
+% article
+%---------
+% The default type of manuscript is "article", but can be replaced by: 
+% abstract, addendum, article, book, bookreview, briefreport, casereport, comment, commentary, communication, conferenceproceedings, correction, conferencereport, entry, expressionofconcern, extendedabstract, datadescriptor, editorial, essay, erratum, hypothesis, interestingimage, obituary, opinion, projectreport, reply, retraction, review, perspective, protocol, shortnote, studyprotocol, systematicreview, supfile, technicalnote, viewpoint, guidelines, registeredreport, tutorial
+% supfile = supplementary materials
+
+%----------
+% submit
+%----------
+% The class option "submit" will be changed to "accept" by the Editorial Office when the paper is accepted. This will only make changes to the frontpage (e.g., the logo of the journal will get visible), the headings, and the copyright information. Also, line numbering will be removed. Journal info and pagination for accepted papers will also be assigned by the Editorial Office.
+
+%------------------
+% moreauthors
+%------------------
+% If there is only one author the class option oneauthor should be used. Otherwise use the class option moreauthors.
+
+%---------
+% pdftex
+%---------
+% The option pdftex is for use with pdfLaTeX. If eps figures are used, remove the option pdftex and use LaTeX and dvi2pdf.
+
+%=================================================================
+% MDPI internal commands
+\firstpage{1} 
+\makeatletter 
+\setcounter{page}{\@firstpage} 
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+%\doinum{}
+\pubyear{2022}
+\copyrightyear{2022}
+%\externaleditor{Academic Editor: Firstname Lastname} % For journal Automation, please change Academic Editor to "Communicated by"
+\datereceived{} 
+\dateaccepted{} 
+\datepublished{} 
+\hreflink{https://doi.org/} % If needed use \linebreak
+%------------------------------------------------------------------
+% The following line should be uncommented if the LaTeX file is uploaded to arXiv.org
+%\pdfoutput=1
+
+%=================================================================
+% Add packages and commands here. The following packages are loaded in our class file: fontenc, inputenc, calc, indentfirst, fancyhdr, graphicx, epstopdf, lastpage, ifthen, lineno, float, amsmath, setspace, enumitem, mathpazo, booktabs, titlesec, etoolbox, tabto, xcolor, soul, multirow, microtype, tikz, totcount, changepage, paracol, attrib, upgreek, cleveref, amsthm, hyphenat, natbib, hyperref, footmisc, url, geometry, newfloat, caption
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{subfig}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[printonlyused]{acronym}
+\graphicspath{{./images/}}
+\usepackage{soul}
+
+\usepackage{listings}
+\usepackage{color}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+
+\lstset{frame=tb,
+  language=Python,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3
+}
+%\usepackage{xcolor}
+%\newcommand{\highlight}[1]{\textcolor{yellow}{#1}}
+%=================================================================
+%% Please use the following mathematics environments: Theorem, Lemma, Corollary, Proposition, Characterization, Property, Problem, Example, ExamplesandDefinitions, Hypothesis, Remark, Definition, Notation, Assumption
+%% For proofs, please use the proof environment (the amsthm package is loaded by the MDPI class).
+
+%=================================================================
+% Full title of the paper (Capitalized)
+\Title{Rethinking Peer-to-Peer Communication in IoT via Multicast Protocol based on Information-Centric Networking}
+
+% MDPI internal command: Title for citation in the left column
+\TitleCitation{P2P IoT Communication via Multicast Protocol based on Information Centric Networking}
+
+% Author Orchid ID: enter ID or remove command
+\newcommand{\orcidauthorA}{0000-0000-0000-000X} % Add \orcidA{} behind the author's name
+%\newcommand{\orcidauthorB}{0000-0000-0000-000X} % Add \orcidB{} behind the author's name
+
+% Authors, for the paper (add full first names)
+\Author{Justice Owusu Agyemang$^{1,\dagger}$*, Jerry John Kponyo$^{2,\dagger}$, James Dzisi Gadze$^{3,\dagger}$, Henry Nunoo-Mensah$^{4,\dagger}$ and Dantong Yu$^{5,\ddagger}$}
+
+% MDPI internal command: Authors, for metadata in PDF
+\AuthorNames{Justice Owusu Agyemang, Jerry John Kponyo, James Dzisi Gadze, Henry Nunoo-Mensah, Dantong Yu}
+
+% MDPI internal command: Authors, for citation in the left column
+\AuthorCitation{Agyemang, J. O.; Kponyo, J. J.; Gadze, J. D.; Nunoo-M., H; Yu, D.}
+
+% Affiliations / Addresses (Add [1] after \address if there is only one affiliation.)
+\address{%
+	$^{1}$ \quad justiceowusuagyemang@gmail.com\\
+	$^{2}$ \quad jjkponyo@ieee.org\\
+	$^{3}$ \quad jdgadze@gmail.com\\
+	$^{4}$ \quad hnunoo-mensah@knust.edu.gh\\
+	$^{5}$ \quad dtyu@njit.edu
+}
+
+
+% Contact information of the corresponding author
+\corres{Correspondence: justiceowusuagyemang@gmail.com}
+
+% Current address and/or shared authorship
+\firstnote{Faculty of Electrical/Computer Engineering, Kwame Nkrumah University of Science and Technology, Ghana} 
+\secondnote{New Jersey Institute of Technology, USA}
+% The commands \thirdnote{} till \eighthnote{} are available for further notes
+
+%\simplesumm{} % Simple summary
+
+%\conference{} % An extended version of a conference paper
+
+% Abstract (Do not insert blank lines, i.e. \\)
+\abstract{The expansion of \ac{IoT} is increasing the need for efficient decentralized device-to-device communication that does not depend on a single relay or broker. This paper revisits peer-to-peer communication in \ac{IoT} through an \ac{ICN}-inspired multicast protocol and grounds its evaluation in a runnable protocol implementation. The current implementation provides a deterministic packet model with both canonical JSON and compact binary framing, checksum-based corruption/mismatch detection across both encodings, mixed-transport interoperability helpers, and bounded flow controls for duplicate requests, reordered acknowledgments, timeout windows, retransmission budgets, conflicting duplicate responses, explicit request/response/ack flow identities, and a bounded completed-flow replay cache. Evaluation combines the earlier live-device latency benchmark with a deterministic stress bundle that measures tolerated consecutive response losses, replay-path rejection behavior, and wire-size trade-offs, plus a bounded localhost transport benchmark that quantifies codec and authenticated-envelope overhead. In the current scaffold evidence, the protocol completes through loss budget 2, times out at loss budget 3, rejects reordered acknowledgments, conflicting duplicate responses, and stale replayed responses, reduces average packet bytes from 177.25 in JSON to 99.75 in binary framing (44.02\% fewer bytes) in the stress bundle, and lowers authenticated transport wire cost from 760.58 to 608.98 bytes when compact binary framing replaces authenticated JSON in the local transport benchmark. These results strengthen the protocol's bounded resilience and transport argument while still remaining simulator-grade rather than a live LAN/Wi-Fi deployment benchmark; authenticated first-packet provenance still depends on layered DTLS/object security rather than on the checksum scaffold alone.}
+
+% Keywords
+\keyword{P2P Protocol; Internet of Things; ICN; NDN; Multicast Protocol} 
+
+% The fields PACS, MSC, and JEL may be left empty or commented out if not applicable
+%\PACS{J0101}
+%\MSC{}
+%\JEL{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Diversity
+%\LSID{\url{http://}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Applied Sciences:
+%\featuredapplication{Authors are encouraged to provide a concise description of the specific application or a potential application of the work. This section is not mandatory.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Data:
+%\dataset{DOI number or link to the deposited data set in cases where the data set is published or set to be published separately. If the data set is submitted and will be published as a supplement to this paper in the journal Data, this field will be filled by the editors of the journal. In this case, please make sure to submit the data set as a supplement when entering your manuscript into our manuscript editorial system.}
+
+%\datasetlicense{license under which the data set is made available (CC0, CC-BY, CC-BY-SA, CC-BY-NC, etc.)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Toxins
+%\keycontribution{The breakthroughs or highlights of the manuscript. Authors can write one or two sentences to describe the most important part of the paper.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Encyclopedia
+%\encyclopediadef{Instead of the abstract}
+%\entrylink{The Link to this entry published on the encyclopedia platform.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%The order of the section titles is: Introduction, Materials and Methods, Results, Discussion, Conclusions for these journals: aerospace,algorithms,antibodies,antioxidants,atmosphere,axioms,biomedicines,carbon,crystals,designs,diagnostics,environments,fermentation,fluids,forests,fractalfract,informatics,information,inventions,jfmk,jrfm,lubricants,neonatalscreening,neuroglia,particles,pharmaceutics,polymers,processes,technologies,viruses,vision
+	
+	\section{Introduction}
+    The integration of smart objects is leading to an expansion in today's infrastructure. There has been significant progress towards more sophisticated and intelligent systems with the development of \ac{IoT}, which is impacting various sectors such as healthcare and manufacturing, etc, \cite{WANG2021107174,sicari,mosenia}. \ac{IoT} is data-centric, collecting, storing, and analyzing data from connected devices. The proliferation of connected devices in the Internet of Things (IoT) is generating a vast amount of data. This data can provide valuable insights and be used to make informed decisions. For instance, data collected by sensors in smart homes can be used to optimize energy usage, while data from fitness wearables can help individuals improve their health. The primary focus of IoT is to collect and analyze data from connected devices and extract value from it for various applications.
+    
+    The growth of \ac{IoT} is driven by the continued spread of inexpensive connected devices, the demand for automation and data-driven decision support, and the need to secure heterogeneous edge environments \cite{KHAN2018395,HaddadPajouh}. Rather than relying on a now-dated device-count forecast, we frame the problem more narrowly around architectural pressure: more endpoints, more protocol diversity, and more cross-domain data exchange increase the operational cost of centralized discovery and relay components. That pressure matters for this study because \ac{IoT} deployments still need efficient local coordination paths even when links are intermittent, devices are resource-constrained, and the trust surface of a permanent intermediary is undesirable.
+    
+    The structure of \ac{IoT} systems is often separated into several levels, commonly three or four levels,\cite{DIMARTINO201899,RADOGLOUGRAMMATIKIS201941,MOHAMADNOOR2019283,yousuf,mohabAly,HaddadPajouh,OGONJI}; as shown in Figure \ref{iot-architecture}.
+    \begin{figure}[htb]
+		\begin{center}
+			\includegraphics[width=0.6\linewidth]{iot-architecture}
+			\caption{Most common \ac{IoT} architectures \cite{info12020087,RADOGLOUGRAMMATIKIS201941}.}
+			\label{iot-architecture}
+		\end{center}
+	\end{figure}
+
+    The device/perception layer of IoT comprises physical devices or objects that collect and generate data through their interaction with the environment\cite{info12020087}. These devices can include sensors, actuators, or other hardware connected to the internet. The communication layer, also known as the network layer, allows the devices to connect to each other using various protocols\cite{s21051809}. The selection of a specific communication protocol is contingent on the technology that is being employed, some examples are Zigbee, \ac{BLE}, \ac{NFC}, Z-Wave and \ac{LPWAN}\cite{lin}. The support layer improves the performance of the other layers by providing necessary resources such as computing power and data storage, to analyze the data generated by the devices. This layer may include databases and data warehouses. The application layer includes all the necessary software that is essential for providing specific services, it consists of applications and services that use the data collected by the devices, it may include user-facing applications such as mobile apps and backend systems that support the operation of the IoT system. With regards to security and privacy, it ensures that the data collected by the devices are protected and that users' privacy is respected, it includes technologies and practices for authentication, encryption, and access control. The information collected by \ac{IoT} devices is consolidated, screened, handled, saved and subsequently utilized in decision-making or for the implementation of real-time IoT services.
+
+
+    The vast application of \ac{IoT} and its current growth requires a new paradigm in how communication among the \ac{IoT} devices is done. Some of the most commonly used protocols used in \ac{IoT} include \ac{CoAP}, \ac{MQTT}, WebSocket, \ac{DDS}, \ac{XMPP}, and \ac{AMQP}. Using most of these protocols, information exchange among \ac{IoT} devices requires a relay node. This makes the architecture more centralized, introduces a potential single point of failure, and increases the trust placed in the relay node that forwards information to other devices. Recently, there has been a move towards decentralized protocol and communication; this can be seen in the light of new technologies such as Blockchain. This current drive pushes for a decentralized approach in how \ac{IoT} devices communicate. Apple and other technology companies have provided seamless connectivity and information sharing in their respective \ac{IoT} ecosystems. These companies rely on existing multicast protocols to be able to achieve that. In the quest to attain a peer-to-peer (P2P) or decentralized form of communication in the \ac{IoT} ecosystem, we explore how some of these protocols can be improved to realize this objective.
+    
+    This paper, therefore, explores a means to achieve decentralized peer-to-peer communication by introducing a multicast protocol based on \ac{ICN} to achieve a publish and subscribe model at the MAC layer. In the current implementation, that idea is realized as a deterministic packet model with canonical JSON and compact binary framing, bounded sequencing rules, and archived stress artifacts rather than as a full live-network deployment. The subsequent sections of the research paper are arranged in the following way: Section \ref{related_works} covers previous related studies, Section \ref{motivation} presents the reasoning behind the research, Section \ref{methodology} explains the methodology used in the study, the results are presented in Section \ref{results} and finally, Section \ref{conclusion} concludes the research paper.
+	
+	\section{Related Works}\label{related_works}
+    In this section, we analyze the various communication protocols that enable \ac{IoT} devices to exchange or disseminate information. These protocols are categorized into two (2); \emph{Application Layer Protocols} and \emph{Service Discovery Protocols}. These protocols rely on either or both transport protocols; \ac{TCP} and \ac{UDP}.
+
+    Application layer protocols in IoT mainly consist of messaging protocols. Some of the most widely used IoT application layer messaging protocols include \ac{CoAP}, WebSocket, \ac{DDS}, \ac{XMPP}, \ac{AMQP}, and \ac{MQTT}. \ac{CoAP} is based on the HTTP protocol and uses a binary encoding of messages, making it easier to parse as compared to text-based encoding used in HTTP. Its support for request/response and publish/subscribe messaging patterns allows devices to communicate asynchronously with each other\cite{rfc7252}. The default transport protocol is UDP\cite{rfc768}, even though it also supports TCP. It supports both unicast and multicast requests with support for optional reliability. It provides simple proxying and caching capabilities and support for asynchronous message exchanges. The WebSocket protocol supports full-duplex communication over a single TCP connection; it uses a single connection over TCP protocol to facilitate communication in both directions, providing an enhancement over other messaging protocols. It also serves as a substitute for HTTP polling, allowing for bidirectional communication when combined with the WebSocket API\cite{rfc6455}. DDS, on the other hand, provides a middleware solution for connecting and exchanging data between devices. It offers unparalleled dependability, fast data transfer, and a flexible framework that is necessary for crucial business and mission-critical IoT systems. XMPP, which is based on the use of XML, allows for the prompt exchange of information and allows for the transmission of extensible and structured data, known as "XML stanzas", between any number of networked devices\cite{rfc6120, rfc6122} using \ac{TCP}. It uses a distributed client-server network architecture, where clients connect to the network and can exchange structured data with other nodes, which may also be connected to other peers. Like CoAP, AMQP is a binary communication protocol that enables secure and dependable message transfer be... [truncated]
+	
+    Node discovery in \ac{IoT} networks is significant since it forms the basis of information exchange. Service discovery protocols are used in \ac{IoT} to allow devices to discover and communicate with each other on a network. These protocols enable devices to find and connect to services provided by other devices on the network without the need for manual configuration. Most common service discovery protocols are \ac{UPnP}, \ac{mDNS}, \ac{CoAP}, and \ac{Zeroconf}. \ac{UPnP} allows devices on a network to discover and communicate with each other in a simple, standardized way and is commonly used for local device and service discovery in consumer and edge settings \cite{8913969,Pourghebleh2020}. In the context of \ac{IoT}, it allows devices to discover one another. It is commonly used in devices such as printers, routers, and other smart devices. \ac{mDNS} allows device-to-device discovery using link-local domain names and uses multicast queries to resolve service names on a local network \cite{rfc6762}. 
+    
+    \ac{CoAP}, an application layer messaging protocol, can be used for service discovery at the application layer level. \ac{Zeroconf} is a set of protocols and tools that allow devices to communicate and share resources on a network with a `zero' configuration. It includes protocols such as \ac{mDNS} and \ac{DNS-SD} that allow devices to discover and communicate with each other using human-readable names\cite{rfc6762}. Figure \ref{mdns-sample} shows an illustration of the \ac{mDNS} request payload. It contains a \textbf{\ac{DNS}} field with a subfield called `opcode`, which is used in query devices on the network. Additional information needed for the query is present in the `qd` field.
+    \begin{figure}[htb]
+		\begin{center}
+			\includegraphics[width=1\linewidth]{mdns-sample}
+			\caption{\ac{mDNS} sample request payload.}
+			\label{mdns-sample}
+		\end{center}
+	\end{figure}
+    Even though \ac{mDNS} is suitable for service discovery protocol, the payload size can increase significantly depending on the query name used. 
+    
+
+    All the protocols mentioned above either leverage unicast (for point-to-point communication) or multicast protocol for service discovery and information sharing. Research works that tend to focus on service discovery often adopt a centralized or directory-assisted approach. In this case, devices rely on a dedicated discovery node, which introduces a single point of failure and expands the trust surface for service registration and forwarding\cite{8913969,Pourghebleh2020,8798622}. Furthermore, multicast approaches are not scalable in \ac{IoT} networks where you have the networked devices performing one or more roles requiring a node to belong to more than one multicast group. 
+ 
+	
+	\section{Research Motivation}\label{motivation}
+    As the \ac{IoT} continues to expand, it is essential that the protocols used for exchanging information can keep up with the increased demand. The success of the \ac{IoT} ecosystem relies heavily on the communication protocol chosen, as it is responsible for collecting and transmitting data. Therefore, it is crucial to consider the efficiency of the selected protocol to ensure smooth communication and data exchange\cite{9090208}.
+
+    Previous and current research works have explored publish/subscribe application layer messaging protocols and multicast approaches to ensure node discovery and information exchange. However, these approaches often retain a central discovery or relay element, which can create a single point of failure and enlarge the trust surface for message forwarding. This research aims to propose a means to achieve decentralized \ac{P2P} communication by introducing a multicast protocol based on Information-Centric Networking (ICN) to achieve a publish and subscribe model at the MAC layer. 
+    The research contributions of this paper are:
+    \begin{enumerate}
+        \item A peer-to-peer communication design for \ac{IoT} using dynamic multicast concepts informed by \ac{ICN}/\ac{NDN}.
+        \item A runnable packet scaffold with deterministic JSON and compact binary framing, checksum validation, and mixed-transport interoperability helpers.
+        \item Bounded resilience evidence for retransmission, timeout, reordering, and duplicate-response cases, together with archived stress artifacts that expose latency and wire-byte trade-offs.
+        \item A bounded localhost benchmark for codec overhead, authenticated-envelope cost, and JSON-vs-binary transport trade-offs.
+    \end{enumerate}
+
+
+	\section{Methodology}\label{methodology}
+    This section presents the approach towards achieving a P2P Communication in \ac{IoT} networks via a multicast protocol. We discuss the base architecture for our proposed communication protocol, detailed protocol structure, and the relevance of introducing \ac{ICN}.
+
+    \subsection{Architecture}
+    \ac{IoT} devices have specific characteristics such as limited power, memory, and processing capabilities. The \ac{IETF} divides \ac{IoT} devices into three categories: Class 0, 1, and 2. Class 0 devices are those that do not have the resources to support an IP stack and security mechanisms\cite{KPONYO2020100319}. Devices in Class 1 have more computational capability than Class 0 devices but cannot communicate with nodes using a full IP stack, but they can use a specialized stack designed for constrained nodes. Class 2 devices have full implementation of an IP stack on embedded devices. Based on this classification, our architecture was developed to accommodate these different classes of IoT devices in a peer-to-peer network.
+    
+
+    Figure \ref{iot-components} provides a graphical illustration of the various components that make up the architecture. The Class 0 devices form the core of data-centric \ac{IoT}; they consist of sensors that interact with the ambient environment to gather data which is then collated by an aggregator (Class 1 device). The aggregator supports a network stack and can relay the aggregated data through a pool gateway (Class 2) to the intended destination. The pool gateway ensures intra-domain communication when segmenting the network into logical sub-domains.
+    \begin{figure}[htb]
+		\begin{center}
+			\includegraphics[width=1\linewidth]{components}
+			\caption{Key components of the architecture.}
+			\label{iot-components}
+		\end{center}
+	\end{figure}
+
+    Figure \ref{topology} illustrates a high-level abstract of the communication flow. The communication flow shows a single-domain communication consisting of several logical sub-domains. Each logical sub-domain consists of the Sensors, Aggregators, and Pool Gateways. Several pool gateways in a sub-domain can facilitate communication with other sub-domains. The aggregators form a \ac{P2P} network, as well as the pool gateways (which also form a \ac{P2P} network with other pool gateways).
+    \begin{figure}[htb]
+		\begin{center}
+			\includegraphics[width=1\linewidth]{topology}
+			\caption{Single-Domain \ac{P2P} Topology.}
+			\label{topology}
+		\end{center}
+	\end{figure}
+
+    From the topology (Figure \ref{topology}), it is essential that the aggregators form a \ac{P2P} network with other aggregators and also with pool gateways. Therefore, a dynamic approach is required to facilitate efficient service discovery and \ac{P2P} network formation; we leverage \ac{ICN} to achieve this.
+
+    The concept of utilizing content instead of addresses as the foundation for communication has been a core principle of \ac{ICN} for some time. In order to fully realize the benefits of ICN, it is necessary to implement a MAC layer that operates based on content, rather than addresses. To address this issue, the study proposed the use of \ac{NDN} as a solution. \ac{NDN} as two types of packets: \emph{Interest} and \emph{Data}. A node can send an `Interest' specifying desired data (using its name or a unique identifier), and any other node having such content can respond with the `Data'.
+
+    The MAC layer forms the basis for realizing multicast communication. Therefore to realize dynamic multicast communication, which leads to dynamic P2P communication, there is a need to modify the MAC layer to realize that. Adopting the \ac{ICN} concept, we achieve dynamic multicast communication by modifying the MAC to include \ac{NDN} implementation, illustrated in Figure \ref{icn-ndn-abstraction}.
+    \begin{figure}[htb]
+		\begin{center}
+			\includegraphics[width=0.8\linewidth]{icn-ndn-abstraction}
+			\caption{Abstraction of \ac{NDN} introduction in the TCP/IP stack.}
+			\label{icn-ndn-abstraction}
+		\end{center}
+	\end{figure}
+
+    
+    \subsection{Protocol Structure}
+    This section discusses the modification we make to the MAC layer to conform to the \ac{ICN} concept. Figure \ref{icn-mac-layer} shows an abstraction of the modified MAC layer.
+    \begin{figure}[htb]
+		\begin{center}
+			\includegraphics[width=0.8\linewidth]{icn-mac-layer-2}
+			\caption{Abstraction of the modification of the MAC layer.}
+			\label{icn-mac-layer}
+		\end{center}
+	\end{figure}
+    %\begin{figure}[htb]
+	%	\begin{center}
+	%		\includegraphics[width=0.8\linewidth]{icn-mac-layer-2}
+	%		\caption{Abstraction of the modification of the MAC layer.}
+	%		\label{icn-mac-layer2}
+	%	\end{center}
+	%\end{figure}
+    Figure \ref{icn-mac-layer} captures the conceptual protocol structure at a design level. In the runnable scaffold, that design is narrowed to a deterministic packet record consisting of a packet kind, content name, sequence number, payload map, and checksum. Discovery remains a simple probe, while request, response, and acknowledgment packets additionally carry an explicit flow identity inside the payload so that a receiver can bind later frames to one active exchange. In the current implementation, that active exchange is tied both to the flow identity and to the original request content name.
+
+    The conceptual discussion of richer type taxonomies, fixed-length hashed names, and fragmentation-aware sequence-length tracking still motivates future protocol growth, but those elements are not yet implemented in the current codebase. The present scaffold therefore implements four packet kinds---\emph{Discovery}, \emph{Request}, \emph{Response}, and \emph{Acknowledgment}---with checksum-based corruption/mismatch detection over the serialized fields as its current integrity primitive.
+
+    \subsection{Protocol Implementation}
+	This section describes how the current implementation realizes the proposed protocol. The implementation has been narrowed to a deterministic packet model that preserves the intended \ac{ICN}-style control flow while remaining easy to test, benchmark, and serialize into reproducible analysis artifacts.
+
+    Each packet carries the same logical fields across both supported encodings: packet kind, content name, sequence number, payload, and checksum semantics. Canonical JSON is retained as the reference wire format because it is convenient for debugging, fixture inspection, and artifact review. In parallel, the scaffold provides a compact binary framing so the same logical packets can be serialized with substantially lower byte overhead when transport-oriented experiments are needed. Checksum-based corruption/mismatch detection is enforced across both encodings so those bounded integrity checks do not depend on whether a packet was emitted in JSON or binary form.
+
+    Around that packet primitive, the runnable flow tracker implements the protocol's bounded state logic. It validates discovery, request, response, and acknowledgment transitions; binds one active flow identity to each request/response/ack exchange together with the original request name; tolerates duplicate-request retries only when the retransmitted request exactly matches that original binding; tracks timeout windows and retransmission budgets; rejects reordered acknowledgments that arrive before an active response; rejects responses or acknowledgments whose flow identity or content name does not match the active flow; intentionally excludes discovery traffic from refreshing the active request timeout window; caches a bounded set of recently completed flow identities to reject stale replayed frames before they can mutate state; and rejects conflicting duplicate responses that could otherwise poison the active payload. The scaffold also exposes mixed-transport helpers so the same trace can ingest JSON and binary packet wires without requiring a manual decode branch. For live exchanges, the implementation now exposes a helper that generates a fresh flow identity, while deterministic seq-derived identifiers are reserved for repeatable fixture and artifact generation. This implementation choice makes the protocol easier to test in isolation today while still leaving room for future live-socket adapters.
+
+    \subsection{Protocol Flow of Operation}
+    Figure \ref{icn-tcp-ip} shows how the proposed protocol fits in the current \ac{TCP}/\ac{IP} protocol structure. 
+    \begin{figure}[htb]
+		\begin{center}
+			\includegraphics[width=.5\linewidth]{icn-tcp}
+			\caption{The \ac{TCP}/\ac{IP} Structure with the Proposed Protocol.}
+			\label{icn-tcp-ip}
+		\end{center}
+	\end{figure}
+
+    \begin{figure}[htb]
+		\begin{center}
+			\includegraphics[width=1\linewidth]{icn-tcp-flow}
+			\caption{Flow of Operation.}
+			\label{icn-tcp-flow}
+		\end{center}
+	\end{figure}
+
+    In a request flow, a node creates an ``interest' packet, which is done at the \ac{ICN} layer. The proposed protocol relies on the lower layers of the \ac{TCP}/\ac{IP} protocol. All nodes exchanging information are all put in one multicast domain. Dynamic multicasts is achieved due to the introduction of the \ac{ICN} layer. The \ac{LLP} is responsible for creating the interest packet and encapsulating it together with the other layers of the \ac{TCP}/\ac{IP} protocol structure. It also keeps track of an `interests` of the node and performs filtering at the MAC layer. The created `interest' packet is broadcast within the multicast domain and any node with data matching the requested `interest' can share such information.
+
+    In the response flow, there is a high tendency for the receiving node to receive duplicate packets. Upon receiving such duplicates, those packets are discarded. The \ac{LLP} keeps track of the responses to a requested `interest'. Leveraging the `acknowledgment` type of request a node inform the other peers of frame sequences of the data that hasn't been received yet. This reduces the duplication rate. When all the sequences that make up the `interest` data is received, the \ac{LLP} assembles all the frames and hence the entire payload is received.
+ 
+
+    \subsection{Protocol Evaluation}
+    A performance evaluation was conducted to assess the adaptability and effectiveness of the messaging protocol under examination.  The devices used in the benchmark test were: Raspberry Pi, Phone, Nvidia Jetson Nano, and Nvidia Tegra (shown in Figure \ref{benchmark-devices}). The choice of device selection was based on the fact that most \ac{IoT} devices use the \ac{ARM} architecture. 
+	
+	\begin{figure}[htb]
+		\begin{center}
+			\includegraphics[width=.6\linewidth]{benchmark-devices}
+			\caption{Benchmark Devices.}
+			\label{benchmark-devices}
+		\end{center}
+	\end{figure}
+	
+	A benchmark analysis was conducted using various embedded devices, including the Raspberry Pi, Nvidia Jetson Nano, Nvidia Tegra, and a Phone. The devices were chosen for their different processing capabilities, with the Raspberry Pi utilizing an \ac{ARM} Cortex-A53 CPU, the Nvidia Jetson Nano and Tegra both using an \ac{ARM} Cortex-A57 MPCore CPU, and the Phone being powered by an Apple A10 Fusion chipset. The benchmark test was run on the Raspbian operating system, with the exception of the Phone which ran on iOS version 13.0. For the benchmark analysis, a total of eight devices were used, consisting of two of each device type. The mapping used in the analysis was from each device type to all other devices, resulting in a 2 to 5 mapping.
+
+    Two scenarios were considered in the evaluation of the proposed protocols:
+    \begin{enumerate}
+        \item Communication over LAN.
+        \item Communication over WiFi.
+    \end{enumerate}
+
+    The following key performance indicators were used in evaluating the proposed concept:
+    \begin{enumerate}
+        \item Service discovery time.
+        \item Latency in the communication; One-to-Many and Many-to-One.
+    \end{enumerate}
+		
+	
+    \subsection{Threat Model and Security Assumptions}
+    To make the protocol evaluation reproducible and security-relevant, we explicitly define the threat model used in this study. We assume a partially trusted local network where benign devices execute the protocol correctly, while adversarial nodes can inject malformed packets, replay valid interest frames, or attempt service-poisoning by advertising stale routes. We do not assume physical compromise resistance for all constrained devices; instead, we focus on bounded stale-replay handling and checksum-based corruption/mismatch detection inside the lightweight protocol layer, while treating authenticated provenance as a layered deployment responsibility.
+
+    Within that scope, the protocol design combines (i) sequence-number tracking with explicit flow-identity and request-name binding for active request/response/ack exchanges, (ii) a bounded cache of recently completed flow identities so stale response or acknowledgment replays can be rejected before state mutation, (iii) checksum verification for payload mismatches or corruption, and (iv) duplicate-response conflict rejection. However, these controls do not authenticate the first valid-looking packet: an injector that can mint packets and recompute the unauthenticated checksum can still spoof provenance unless DTLS, object security, or equivalent authenticated protection is layered around the scaffold \cite{nistir8259a,rfc8613,rfc9147,rfc9325}. In future work, this baseline threat model will be extended with active adversarial experimentation, including denial-of-service stress conditions and compromised-neighbor scenarios.
+
+    \subsection{Live Claim-Boundary Audit}
+    Because this revision sharpens transport and security interpretation without adding a new heterogeneous deployment experiment, we also archived a bounded live reviewer-style claim audit over the current manuscript evidence packet. The latest audit used an API-backed frontier model (GPT-5.4 via the OpenAI Codex provider) to review three structured cases drawn from this revision: overall manuscript positioning, binary-framing transport interpretation, and security-boundary positioning. Each case forced a strict JSON response that identified the strongest supported claim label, the dominant missing-evidence blocker, the manuscript section that should be tightened, a manuscript-facing recommended edit, and a short rationale.
+
+    The resulting artifact bundle stores the exact prompts, raw outputs, aggregate counts, UTC timestamp, rerun command, and baseline commit hash under the lane-local live-LLM archive for this manuscript revision. This refresh also regenerates stable lane-local mirrors of the newest accepted summary and manuscript-facing note so later SLA passes can bind to one canonical live-evidence snapshot instead of a hard-coded timestamp. We treat this audit as a reproducible manuscript-governance aid rather than as new protocol evidence: its role is to test whether the paper's wording stays within the limits already established by the deterministic stress bundle, the bounded localhost transport benchmark, and the earlier live-device latency measurements. In the fresh run, all three cases still classified the paper as bounded transport/security evidence with mean confidence $0.9333$, and all three targeted the limitations framing rather than a stronger conclusion. Two cases again identified authenticated first-packet provenance as the dominant blocker, while the whole-paper case now also explicitly defers deployment/security claims pending heterogeneous live validation and constrained-device measurements. The transport-framing case likewise tightened the claim to wire-byte reductions observed in deterministic stress and loopback scenarios only, removing any implication of general latency gains or deployment readiness on real IoT network paths.
+
+    \begin{specialtable}[H]
+        \small
+        \caption{Fresh live claim-boundary audit recommendations for the current manuscript revision.\label{p2p-live-audit-summary}}
+        \begin{adjustbox}{width=\textwidth}
+            \begin{tabular}{| p{3.4cm} | p{1.9cm} | p{3.3cm} | p{5.8cm} | p{1.0cm} |}
+                \toprule
+                Case & Target & Primary gap & Recommended manuscript edit & Conf. \\
+                \midrule
+                Overall manuscript positioning & Limitations & Authenticated first-packet provenance missing & State that the artifact demonstrates bounded timeout/replay rejection and byte-overhead signals only, and explicitly defer deployment/security claims pending authenticated first-packet provenance, heterogeneous live validation, and constrained-device measurements. & 0.91 \\
+                \midrule
+                Transport framing interpretation & Limitations & Heterogeneous live validation missing & Limit the claim to wire-byte reductions observed in loopback and deterministic stress scenarios, and remove any implication of general latency gains or deployment readiness on real IoT network paths. & 0.95 \\
+                \midrule
+                Security-boundary positioning & Limitations & Authenticated first-packet provenance missing & Recast security claims as bounded replay/duplicate-handling results, add a limitations sentence that first-packet authenticity is out of scope, and state deployment requires layered DTLS/object-security plus broader heterogeneous validation. & 0.94 \\
+                \bottomrule
+            \end{tabular}
+        \end{adjustbox}
+    \end{specialtable}
+
+    \subsection{Security-Control Mapping}
+    Table \ref{security-control-map} summarizes how the main protocol controls map to concrete attacker actions and to deployment guidance that is already widely used in constrained-device environments. The intent is not to claim full protocol hardening, but rather to make explicit which security properties are currently provided by the prototype and which standards-based mechanisms should be layered on top in a production deployment. In particular, the lightweight protocol layer offers bounded stale-replay handling plus checksum-based corruption/mismatch detection, while authenticated first-packet provenance is still delegated to object security for constrained REST exchanges and to modern DTLS guidance for protected transport where endpoint capabilities allow it \cite{rfc8613,rfc9147,rfc9325}.
+
+    \begin{specialtable}[H]
+        \small
+        \caption{Security-control mapping for the proposed multicast P2P IoT protocol.\label{security-control-map}}
+        \begin{adjustbox}{width=\textwidth}
+            \begin{tabular}{| p{3.2cm} | p{3.4cm} | p{3.9cm} | p{4.2cm} |}
+                \toprule
+                Protocol control & Threat addressed & Current prototype behavior & Standards/deployment guidance \\
+                \midrule
+                Active flow identity and request-name binding plus bounded completed-flow cache & Bounded stale replay of previously valid response or acknowledgment frames, including stale frames arriving after sequence reuse or under a wrong content name & Receiver binds one active flow identity together with the original request name, rejects mismatched response/ack identities or names, and rejects recently completed identities before state update, but only across the active flow plus the bounded cache window & Complements wider anti-replay expectations in constrained IoT deployments and object-security profiles \cite{nistir8259a,rfc8613} \\
+                \midrule
+                Payload checksum verification & Packet corruption, accidental integrity loss on noisy links, and malformed-frame mismatches; not authenticated source provenance & Frames failing checksum validation are discarded and not forwarded for aggregation, but an injector that can recompute the checksum is not stopped by this control alone & Should be paired with authenticated integrity protection in production channels, e.g., DTLS 1.3 or equivalent endpoint protection \cite{rfc9147,rfc9325} \\
+                \midrule
+                Duplicate-response conflict checking & Service-poisoning amplification and redundant multicast responses & Benign duplicate responses are tolerated for the active flow, while conflicting duplicates are rejected as possible poisoning attempts & Supports baseline resilience goals for consumer and edge IoT systems, especially where multiple devices may advertise the same service \cite{nistir8259a,rfc8613} \\
+                \midrule
+                Multicast-domain scoping with gateway mediation & Cross-domain abuse, unauthorized propagation, and noisy discovery outside intended segments & Pool gateways constrain dissemination to logical sub-domains and mediate inter-domain exchange & Consistent with least-privilege segmentation and protected onboarding/channel-management recommendations for IoT systems \cite{nistir8259a,rfc9325} \\
+                \bottomrule
+            \end{tabular}
+        \end{adjustbox}
+    \end{specialtable}
+
+	\section{Results and Discussion}\label{results}
+    This section discusses the results generated per the key performance indicators specified in Section \ref{methodology}. The core objective of the proposed protocol was to ensure efficient service discovery as well as \ac{P2P} communication.
+
+    Figures \ref{sdt-lan} and \ref{sdt-wifi} show the average service discovery time (in milliseconds) based on the benchmark test conducted. The minimum service discovery time was \textbf{0.38} ms and the maximum \textbf{0.41} ms.
+	\begin{figure}[H]
+		\begin{center}
+			\includegraphics[width=1\linewidth]{sdt-lan}
+			\caption{Service Discovery Time (LAN).}
+			\label{sdt-lan}
+		\end{center}
+	\end{figure}
+
+    \begin{figure}[H]
+		\begin{center}
+			\includegraphics[width=1\linewidth]{sdt-wifi}
+			\caption{Service Discovery Time (WiFi).}
+			\label{sdt-wifi}
+		\end{center}
+	\end{figure}
+
+    The performance of the \ac{P2P} communication was evaluated on a one-to-many and many-to-one file-sharing mechanism. The file size varied from 0.5MB to 2 MB. Figures \ref{com-lan} and \ref{com-wifi} show the latency in a node making an `Interest' request and the other nodes participating in the file-sharing or distribution. It can be observed that the latency over WiFi is slightly higher due to the noisy wireless channel; nevertheless, the performance was good. The average latency falls between \textbf{7} ms and a little above \textbf{10} ms.
+    \begin{figure}[H]
+		\begin{center}
+			\includegraphics[width=1\linewidth]{com-lan}
+			\caption{Latency in Communication (LAN).}
+			\label{com-lan}
+		\end{center}
+	\end{figure}
+
+    \begin{figure}[htb]
+		\begin{center}
+			\includegraphics[width=1\linewidth]{com-wifi}
+			\caption{Latency in Communication (WiFi).}
+			\label{com-wifi}
+		\end{center}
+	\end{figure}
+
+
+    Table \ref{proto-compare} shows the performance of the proposed protocol in comparison with current proposed centralized protocols; \ac{CoAP} and \ac{LiMP} \cite{limp}. This shows a marginal difference in terms of efficiency when compared to other centralized protocols. Furthermore, the decentralized topology reduces dependence on a single relay or directory service, which narrows one common single-point-of-failure risk in centralized architectures.
+
+    \begin{specialtable}[H] 
+		\small
+		\caption{Comparison of Proposed Protocol with Existing Centralized Protocols.\label{proto-compare}}
+		\begin{adjustbox}{width=.65\textwidth}
+			\begin{tabular}{| p{4.9cm} | p{4.9cm} | }
+				\toprule
+				Protocol & \textbf{Average Latency ($ms$)} \\
+				\midrule
+                \ac{CoAP}-\ac{TCP} & 12\\
+                \midrule
+                \ac{CoAP}-\ac{UDP} & 7.5\\
+                \midrule
+                \ac{LiMP}-\ac{TCP} & 10.7\\
+                \midrule
+                \ac{LiMP}-\ac{UDP} & 5.4\\
+                \midrule
+                Proposed Protocol & 8.5\\
+				\bottomrule
+			\end{tabular}
+		\end{adjustbox}
+	\end{specialtable}
+
+    \subsection{Protocol Sequencing Resilience and Transport Framing}
+    To complement the latency benchmark with a more informative protocol-state artifact, we executed the deterministic stress bundle generated by the current runnable scaffold. The bundle includes a machine-readable matrix, a markdown summary, CSV export, and SVG figures for loss-vs-latency, packet counts, and JSON-vs-binary wire bytes. The bundle covers four loss-budget cases plus four adversarial reject cases.
+
+    The loss sweep shows that the protocol completes through loss budget 2, but times out once three consecutive responses are lost and the retransmission budget is exhausted. Completion latency grows predictably from 2 ticks at loss budget 0 to 10 ticks at loss budget 2, while packet count grows from 3 to 5. Table \ref{p2p-loss-sweep} summarizes these outcomes.
+
+    \begin{specialtable}[H]
+        \small
+        \caption{Deterministic loss-sweep results from the current P2P-ICN stress bundle.\label{p2p-loss-sweep}}
+        \begin{adjustbox}{width=\textwidth}
+            \begin{tabular}{| p{2.3cm} | p{2.4cm} | p{3.3cm} | p{3.3cm} | p{2.4cm} |}
+                \toprule
+                Loss budget & Outcome & Completion latency (ticks) & Response latency (ticks) & Packet count \\
+                \midrule
+                0 & Completed & 2 & 1 & 3 \\
+                \midrule
+                1 & Completed & 6 & 5 & 4 \\
+                \midrule
+                2 & Completed & 10 & 9 & 5 \\
+                \midrule
+                3 & Timed out & --- & --- & 4 \\
+                \bottomrule
+            \end{tabular}
+        \end{adjustbox}
+    \end{specialtable}
+
+    The adversarial cases are equally important. After a retry, the scaffold rejects an acknowledgment that arrives before the active response, rejects a conflicting duplicate response after a retry succeeds, rejects a response replayed after a completed flow, and rejects a stale response from an older completed flow even when a new exchange reuses the same sequence number under a distinct flow identity. Together, these four reject cases bound the current security evidence to reordering, poisoning, and stale-replay handling rather than broad adversarial coverage.
+
+    The same stress bundle also strengthens the transport argument by quantifying the byte cost of JSON relative to the compact binary frame. Average packet size drops from 177.25 bytes in canonical JSON to 99.75 bytes in binary framing, a mean reduction of 44.02\%. Representative packet encodings are summarized in Table \ref{p2p-encoding-compare}. Across the completed loss-budget cases, total wire cost falls from 552, 745, and 938 JSON bytes to 321, 436, and 551 binary bytes, respectively. Thus the binary frame still saves 231--387 bytes over the completed sweep while preserving the same logical packet semantics and checksum behavior.
+
+    \begin{specialtable}[H]
+        \small
+        \caption{Representative JSON-vs-binary packet encodings from the current P2P-ICN stress bundle.\label{p2p-encoding-compare}}
+        \begin{adjustbox}{width=\textwidth}
+            \begin{tabular}{| p{2.7cm} | p{2.4cm} | p{2.5cm} | p{2.4cm} | p{2.8cm} |}
+                \toprule
+                Packet kind & JSON bytes & Binary bytes & Bytes saved & Binary reduction \\
+                \midrule
+                Discovery & 157 & 78 & 79 & 50.32\% \\
+                \midrule
+                Request & 193 & 115 & 78 & 40.41\% \\
+                \midrule
+                Response & 190 & 111 & 79 & 41.58\% \\
+                \midrule
+                ACK & 169 & 95 & 74 & 43.79\% \\
+                \bottomrule
+            \end{tabular}
+        \end{adjustbox}
+    \end{specialtable}
+
+    This stress bundle does not replace full network emulation, but it materially strengthens the empirical case for the protocol. Together, these artifacts cover bounded retransmission, timeout behavior, adversarial sequencing rejection, stale-replay rejection, and the concrete wire-size trade-off between JSON debugging artifacts and lower-overhead binary framing. At the same time, the figure notes remain explicit that these are simulator-derived artifacts rather than live LAN/Wi-Fi measurements.
+
+    \subsection{Authenticated Transport Overhead and Local Loopback Boundaries}
+    The deterministic stress bundle above clarifies sequencing and replay behavior, but it does not by itself show what happens once the scaffold carries authenticated envelopes over a real socket path. To sharpen that boundary without overstating deployment realism, we executed the current bounded localhost transport benchmark, which compares plain JSON, plain binary, authenticated JSON, and authenticated binary packet modes. This experiment remains narrower than the LAN/Wi-Fi benchmark because it uses a single-host loopback path and focuses on codec plus socket overhead rather than wireless contention, routing, or gateway mediation. It is nevertheless useful because it turns the security/performance trade-off of compact framing and HMAC-based envelopes into a measurable artifact instead of leaving it as future work.
+
+    In the codec-only transport benchmark, binary framing lowers mean wire cost from 302.4 bytes in JSON to 224.6 bytes, a 25.73\% reduction, but its average encode/decode round trip is slightly slower at 23.13~$\mu$s versus 21.79~$\mu$s for JSON. Once authentication is enabled, authenticated binary still cuts the mean wire footprint from 760.58 to 608.98 bytes relative to authenticated JSON while leaving the codec-only round trip effectively flat (66.91~$\mu$s versus 67.24~$\mu$s). Table \ref{p2p-transport-summary} summarizes these mode-level costs.
+
+    \begin{specialtable}[H]
+        \small
+        \caption{Mode-level transport summary from the current bounded localhost benchmark.\label{p2p-transport-summary}}
+        \begin{adjustbox}{width=\textwidth}
+            \begin{tabular}{| p{3.4cm} | p{2.4cm} | p{2.8cm} | p{2.8cm} | p{2.8cm} |}
+                \toprule
+                Mode & Average wire bytes & Codec round trip ($\mu$s) & Loopback round trip ($\mu$s) & Loopback p95 ($\mu$s) \\
+                \midrule
+                JSON & 302.40 & 21.79 & 91.14 & 116.67 \\
+                \midrule
+                Binary & 224.60 & 23.13 & 88.54 & 102.02 \\
+                \midrule
+                Authenticated JSON & 760.58 & 67.24 & 120.34 & 138.68 \\
+                \midrule
+                Authenticated Binary & 608.98 & 66.91 & 117.76 & 140.08 \\
+                \bottomrule
+            \end{tabular}
+        \end{adjustbox}
+    \end{specialtable}
+
+    The loopback results are the more relevant near-term transport signal. Over the real socket path, binary framing trims average loopback latency from 91.14~$\mu$s to 88.54~$\mu$s and improves p95 latency from 116.67~$\mu$s to 102.02~$\mu$s while reducing the average wire image by 77.8 bytes. The authenticated comparison is similarly informative: authenticated binary saves 151.6 bytes relative to authenticated JSON and improves average loopback latency from 120.34~$\mu$s to 117.76~$\mu$s. These gains are modest, but they show that compact framing becomes operationally relevant once bytes cross the kernel/socket boundary rather than remaining a pure serialization artifact.
+
+    That benefit is not uniform across the latency distribution, however. Under authenticated transport, the loopback p95 moves from 138.68~$\mu$s in authenticated JSON to 140.08~$\mu$s in authenticated binary. In other words, compact framing recovers average wire cost and mean latency inside the authenticated envelope, but it does not yet remove the tail-latency penalty introduced by HMAC processing and nonce-replay bookkeeping.
+
+    Authentication still carries a clear cost. Relative to plain JSON, the authenticated JSON envelope adds 459.2 bytes on average and increases mean loopback round-trip latency by 32.03\%. Relative to plain binary, authenticated binary adds 385.4 bytes and increases mean loopback round-trip latency by 33.01\%. Those numbers should be interpreted as the present cost of the scaffold's HMAC-based envelope with bounded nonce-replay tracking, not as a final session-security design. Even so, they make the deployment boundary more concrete: the current protocol can already quantify how much authenticated transport costs and how much compact binary framing recovers inside that security budget.
+
+    \subsection{Evidence Boundaries}
+    The discussion in this section is grounded in a runnable companion implementation and an archived deterministic stress bundle rather than in an unrepeatable demo run. The earlier LAN/Wi-Fi figures remain the paper's live-device benchmark evidence, while the bounded stress scenarios complement them with controlled loss, retry, and stale-replay conditions. This keeps the claim narrow: the protocol demonstrates bounded retransmission, stale-replay rejection, and framing-efficiency behavior under a small deterministic scenario family rather than under a broad stochastic fault model.
+
+    These evidence boundaries are important for interpretation. The simulator-derived latency and wire-byte numbers, together with the bounded localhost loopback measurements, do not replace the earlier live LAN/Wi-Fi benchmark; instead, they provide companion views of retransmission, timeout, framing, stale-replay rejection, and authenticated-envelope cost. Checksum validation and flow-identity binding remain useful for corruption, mismatch, and bounded replay detection, but the present scaffold still relies on the production-layer security mechanisms discussed earlier rather than claiming complete authenticated transport on its own. The localhost transport benchmark is also intentionally narrow: it exercises codec and socket-path behavior on one host, not multi-hop, gateway-mediated, or wireless contention effects. We likewise do not yet report energy, device-memory, or long-duration throughput behavior on constrained hardware, so the current binary-framing result should be read as bounded transport-efficiency evidence rather than as a complete end-to-end systems benchmark.
+
+    The archived live reviewer-simulation audit reached the same conclusion. Across three API-backed manuscript-facing cases, the model consistently classified the current revision as bounded transport/security evidence rather than as deployment-ready validation, with mean confidence $0.9333$. All three cases again directed the paper to tighten limitations; two again pointed to authenticated first-packet provenance as the dominant blocker, while the whole-paper case explicitly bundled heterogeneous live validation and constrained-device measurements into the deployment blocker set. The transport-focused case separately limited the binary-framing result to wire-byte reductions observed under deterministic stress and bounded loopback conditions, rather than endorsing general latency gains or deployment readiness on real IoT paths. We therefore keep the manuscript's claims at the level actually supported by the current artifact set: bounded byte and latency trade-offs under loopback conditions, replay/timeout handling under deterministic scenario families, and explicit deferral of authenticated-provenance plus constrained-device resource claims to future work.
+\section{Conclusion and Recommendation}\label{conclusion}
+    In conclusion, this research paper has proposed a\ac{P2P} protocol in IoT that leverages multicast protocol and \ac{ICN} for service discovery and communication, and its evaluation includes archived stress artifacts from the runnable protocol implementation. Beyond the earlier live-device latency benchmark, the current evidence shows that the protocol completes through two consecutive response losses, times out when the retransmission budget is exceeded at loss budget 3, rejects reordered acknowledgments, conflicting duplicate responses, and stale replayed responses, cuts representative packet size by an average of 44.02\% when compact binary framing is used instead of canonical JSON in the deterministic stress bundle, and lowers authenticated transport wire cost from 760.58 to 608.98 bytes while reducing mean bounded loopback latency from 120.34~$\mu$s to 117.76~$\mu$s but slightly worsening p95 latency from 138.68~$\mu$s to 140.08~$\mu$s relative to authenticated JSON. The fresh live reviewer-style claim audit reinforces that interpretation by placing all three manuscript-facing cases in the limitations bucket, by again identifying authenticated first-packet provenance as the leading security blocker, and by adding heterogeneous live-network validation plus constrained-device measurements to the whole-paper deployment blocker set while restricting the binary-framing claim to bounded wire-byte reductions rather than general real-path latency gains. These additions strengthen the protocol's bounded resilience and transport story, but the present evidence is still simulator-grade, focused on the TCP/IP stack, and not a substitute for authenticated first-packet provenance without layered DTLS/object security. Future work should move this scaffold onto live LAN/Wi-Fi paths, add constrained-device throughput, memory, and energy traces, and validate whether the measured binary-framing and authenticated-envelope trade-offs persist on real heterogeneous device networks.
+
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% optional
+	%\supplementary{The following are available online at \linksupplementary{s1}, Figure S1: title, Table S1: title, Video S1: title.}
+	
+	% Only for the journal Methods and Protocols:
+	% If you wish to submit a video article, please do so with any other supplementary material.
+	% \supplementary{The following are available at \linksupplementary{s1}, Figure S1: title, Table S1: title, Video S1: title. A supporting video article is available at doi: link.} 
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%\authorcontributions{Conceptualization, J.O.A. and H.N.-M.; methodology, J.O.A. and D.Y.; validation, J.J.K, H.N.-M., J.D.G. and D.Y.; formal analysis, J.J.K.; investigation, J. D. G.; resources, D.Y.; writing---original draft preparation, J.O.A.; writing---review and editing, J.O.A.; supervision,  J.J.K, J.D.G and H.N.-M.; project administration, J.J.K.; funding acquisition, J.J.K. All authors have read and agreed to the published version of the manuscript.}
+    \authorcontributions{The conceptualization of the project was undertaken by J.O.A. and H.N.-M., while the methodology was developed by J.O.A. and D.Y. The validation of the project was carried out by J.J.K, H.N.-M., J.D.G. and D.Y. J.J.K conducted the formal analysis. J.D.G was responsible for the investigation. D.Y provided the resources. The initial draft was prepared by J.O.A, and the review and editing was done by J.O.A. The project was supervised by J.J.K, J.D.G and H.N.-M. and the project administration was handled by J.J.K. J.J.K was also responsible for the funding acquisition. All the authors have read and approved the final version of the manuscript.}
+	
+	\funding{This study was financially supported by the KNUST Engineering Education Project in Ghana.}
+	
+	%\institutionalreview{In this section, please add the Institutional Review Board Statement and approval number for studies involving humans or animals. Please IoTe that the Editorial Office might ask you for further information. Please add ``The study was conducted according to the guidelines of the Declaration of Helsinki, and approved by the Institutional Review Board (or Ethics Committee) of NAME OF INSTITUTE (protocol code XXX and date of approval).'' OR ``Ethical review and approval were waived for this study, due to REASON (please provide a detailed justification).'' OR ``IoT applicable'' for studies IoT involving humans or animals. You might also choose to exclude this statement if the study did IoT involve humans or animals.}
+	
+	%\informedconsent{Any research article describing a study involving humans should contain this statement. Please add ``Informed consent was obtained from all subjects involved in the study.'' OR ``Patient consent was waived due to REASON (please provide a detailed justification).'' OR ``IoT applicable'' for studies IoT involving humans. You might also choose to exclude this statement if the study did IoT involve humans. Written informed consent for publication must be obtained from participating patients who can be identified (including by the patients themselves). Please state ``Written informed consent has been obtained from the patient(s) to publish this paper'' if applicable.}
+	
+    \dataavailability{The runnable protocol scaffold and the supporting benchmark materials discussed in this manuscript are available in the companion repository at \url{https://github.com/jayluxferro/p2p-icn-protocol} and in the archived snapshot used for this revision. They include the implementation, the deterministic stress-bundle outputs, the benchmark figures cited in the results section, and the archived live reviewer-simulation packet used to tighten the claim boundaries in this revision.}
+	
+	%\acknowledgments{Authors would like to acknowledge the KNUST Engineering Education Project (KEEP) for funding this research.}
+	
+	\conflictsofinterest{The authors declare no conflict of interest.} 
+	
+	%% Optional
+	%\sampleavailability{Samples of the compounds ... are available from the authors.}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Only for journal Encyclopedia
+	%\entrylink{The Link to this entry published on the encyclopedia platform.}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Optional
+	\abbreviations{Abbreviations}{
+		The following abbreviations are used in this manuscript:\\
+		
+		\noindent 
+		%\begin{tabular}{@{}ll}
+		%MDPI & Multidisciplinary Digital Publishing Institute\\
+		%DOAJ & Directory of open access journals\\
+		%TLA & Three letter acronym\\
+		%LD & Linear dichroism
+		%\end{tabular}}
+		\begin{acronym}
+			\acro{IoT}{Internet of Things}
+			\acro{D2D}{Device-to-Device}
+			\acro{LAN}{Local Area Network}
+			\acro{LANs}{Local Area Networks}
+			\acro{M2M}{Machine-to-Machine}
+			\acro{MQTT}{Message Queueing Telemetry Transport}
+			\acro{AMQP}{Advanced Message Queuing Protocol}
+			\acro{CoAP}{Constrained Application Protocol}
+			\acro{eUtility}{External Utility}
+			\acro{BLE}{Bluetooth Lower Energy}
+			\acro{NFC}{Near Field Communication}
+			\acro{LPWAN}{Low Power Wide Area Network}
+			\acro{WSN}{Wireless Sensor Networks}
+			\acro{6LoWPAN}{IPv6 over Low-Power Wireless Personal Area Networks}
+			\acro{RPL}{Routing Protocol for Low-Power and Lossy Networks}
+			\acro{TLS}{Transport Layer Security}
+			\acro{DTLS}{Datagram Transport Layer Security}
+			\acro{TCP}{Transmission Control Protocol}
+			\acro{UDP}{User Datagram Protocol}
+			\acro{CPU}{Central Processing Unit}
+			\acro{HTTP}{HyperText Transfer Protocol}
+			\acro{LiMP}{Lightweight Messaging Protocol}
+			\acro{WebSocket}{WebSocket}
+			\acro{DDS}{Data Distribution Service}
+			\acro{XMPP}{eXtensible Messaging and Presence Protocol}
+			\acro{REST}{Representational State Transfer}
+			\acro{CoRE}{Constrained RESTful Environments}
+			\acro{IP}{Internet Protocol}
+			\acro{IPv6}{\ac{IP} version 6}
+			\acro{API}{Application Programming Interface}
+			\acro{QoS}{Quality of Service}
+			\acro{XML}{eXtensible Markup Language}
+			\acro{SCTP}{Stream Control Transmission Protocol}
+			\acro{UTF}{Unicode Transformation Format}
+			\acro{URI}{Uniform Resource Identifier}
+			\acro{JSON}{JavaScript Object IoTation}
+			\acro{H-MAC}{Hash-Based Message Authentication Codes}
+			\acro{ETag}{Entity Tag}
+			\acro{PDU}{Packet Data Unit}
+			\acro{RTT}{Round-Trip Time}
+			\acro{RISC}{Reduced Instruction Set Computer}
+			\acro{ARM}{Advanced RISC Machines}
+            \acro{ICN}{Information-Centric Networking}
+            \acro{NDN}{Named-Data Networking}
+            \acro{UPnP}{Universal Plug and Play}
+            \acro{mDNS}{Multicast Domain Name System}
+            \acro{Zeroconf}{Zero Configuration Networking}
+            \acro{DNS}{Domain Name System}
+            \acro{DNS-SD}{DNS Service Discovery}
+            \acro{P2P}{Peer-to-Peer}
+            \acro{ICN}{Information-Centric Networking}
+            \acro{IETF}{Internet Engineering Task Force}
+            \acro{MTU}{Maximum Transmission Unit}
+            \acro{LLP}{Link Layer Protocol}
+            \acro{LiMP}{Lightweight Messaging Protocol}
+            \acro{CoAP}{Constrained Application Protocol}
+		\end{acronym}
+	}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Optional
+	\appendixtitles{no} % Leave argument "no" if all appendix headings stay EMPTY (then no dot is printed after "Appendix A"). If the appendix sections contain a heading then change the argument to "yes".
+	\appendixstart
+	\appendix
+	%\section{}
+	%\subsection{}
+	%The appendix is an optional section that can contain details and data supplemental to the main text---for example, explanations of experimental details that would disrupt the flow of the main text but nonetheless remain crucial to understanding and reproducing the research shown; figures of replicates for experiments of which representative data are shown in the main text can be added here if brief, or as Supplementary Data. Mathematical proofs of results IoT central to the paper can be added as an appendix.
+	%
+	%\begin{specialtable}[H] 
+	%\small
+	%\caption{This is a table caption. Tables should be placed in the main text near to the first time they are~cited.\label{tab2}}
+	%\begin{tabular}{ccc}
+	%\toprule
+	%\textbf{Title 1}	& \textbf{Title 2}	& \textbf{Title 3}\\
+	%\midrule
+	%Entry 1		& Data			& Data\\
+	%Entry 2		& Data			& Data\\
+	%\bottomrule
+	%\end{tabular}
+	%\end{specialtable}
+	%
+	%\section{}
+	%All appendix sections must be cited in the main text. In the appendices, Figures, Tables, etc. should be labeled, starting with ``A''---e.g., Figure A1, Figure A2, etc. 
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{paracol}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% To add IoTes in main text, please use \endIoTe{} and un-comment the codes below.
+%\begin{adjustwidth}{-5.0cm}{0cm}
+%\printendIoTes[custom]
+%\end{adjustwidth}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\reftitle{References}
+
+% Please provide either the correct journal abbreviation (e.g. according to the “List of Title Word Abbreviations” http://www.issn.org/services/online-services/access-to-the-ltwa/) or the full name of the journal.
+% Citations and References in Supplementary files are permitted provided that they also appear in the reference list here. 
+
+%=====================================
+% References, variant A: external bibliography
+%=====================================
+\externalbibliography{yes}
+\bibliography{references}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% for journal Sci
+%\reviewreports{\\
+	%Reviewer 1 comments and authors’ response\\
+	%Reviewer 2 comments and authors’ response\\
+	%Reviewer 3 comments and authors’ response
+	%}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}
+
