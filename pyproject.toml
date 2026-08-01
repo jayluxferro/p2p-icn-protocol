@@ -1,0 +1,28 @@
+[project]
+name = "p2p-icn-protocol"
+version = "0.1.0"
+description = "Runnable scaffold for a P2P ICN/NDN-style protocol lane"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "psutil>=5.9",   # deploy/profiler.py — constrained-device resource sampling
+    "pyyaml>=6.0",   # deploy/harness.py — device inventory parsing
+]
+
+[project.scripts]
+p2p-icn-demo = "p2p_icn_protocol.demo:main"
+p2p-icn-manuscript = "p2p_icn_protocol.manuscript:main"
+p2p-icn-resilience = "p2p_icn_protocol.resilience:main"
+p2p-icn-transport-benchmark = "p2p_icn_protocol.transport:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

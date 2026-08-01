@@ -1,0 +1,26 @@
+# LAN benchmark profile
+# All devices connected via wired Ethernet to the same switch/subnet
+
+network:
+  type: lan
+  interface: eth0
+  mtu: 1500
+  subnet: 192.168.1.0/24
+
+# Benchmark parameters for LAN (lower latency, higher throughput).
+# Loaded by deploy/harness.py (apply_profile); profile values override
+# the device inventory's fallback defaults.
+benchmark:
+  iterations: 200           # more samples on stable link
+  warmup: 20
+  payload_sizes: [0, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096]
+  file_sizes_mb: [0.5, 1.0, 1.5, 2.0, 5.0, 10.0]
+  timeout_seconds: 15
+  transport_modes: [tcp, udp, udp-dtls]
+  pcap_enabled: true
+
+# Expected baseline latencies (from original 2022 paper)
+baselines:
+  avg_latency_ms: 8.5
+  discovery_ms_min: 0.38
+  discovery_ms_max: 0.41

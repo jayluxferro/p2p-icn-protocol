@@ -1,0 +1,27 @@
+# WiFi benchmark profile
+# Devices connected via 802.11ac WiFi (5 GHz preferred, 2.4 GHz fallback)
+
+network:
+  type: wifi
+  interface: wlan0
+  mtu: 1500
+  ssid: p2p-icn-benchmark
+  band: 5ghz                # 5 GHz preferred to avoid BLE/Zigbee interference
+
+# Benchmark parameters for WiFi (higher variability, need more samples).
+# Loaded by deploy/harness.py (apply_profile); profile values override
+# the device inventory's fallback defaults.
+benchmark:
+  iterations: 500           # more samples to capture WiFi jitter
+  warmup: 50
+  payload_sizes: [0, 16, 32, 64, 128, 256, 512, 1024]
+  file_sizes_mb: [0.5, 1.0, 1.5, 2.0]
+  timeout_seconds: 30       # WiFi can have bursts of latency
+  transport_modes: [tcp, udp, udp-dtls]
+  pcap_enabled: true
+
+# Expected baseline latencies (from original 2022 paper — slightly higher on WiFi)
+baselines:
+  avg_latency_ms: 10.1
+  discovery_ms_min: 0.40
+  discovery_ms_max: 0.45
