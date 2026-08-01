@@ -110,9 +110,18 @@ assert flow.completed
 | Single binary wire format | Cross-language interop guaranteed by frozen spec |
 | Separable layers | Wire → flow → auth → transport; each testable in isolation |
 
+## Sister Repositories
+
+| Language | Repository | Description |
+|----------|-----------|-------------|
+| **TypeScript** | [`jayluxferro/levis-ts-client`](https://github.com/jayluxferro/levis-ts-client) | Browser & Node.js client library |
+| **Go** | [`jayluxferro/levis`](https://github.com/jayluxferro/levis) | Embedded Linux targets (Raspberry Pi, Jetson, Tegra) |
+
+All three share the same wire format, FlowState semantics, and pass the same stress matrix scenarios.
+
 ## Next Milestones
 
-- Live LAN/WiFi benchmarks → populate paper results
-- Constrained-device profiles → Pi/Jetson RAM/CPU data
+- Live LAN/WiFi benchmarks → populate paper results tables
+- Constrained-device profiles → Pi/Jetson RAM/CPU/power data
 - DTLS integration → handshake + session resumption benchmarks
-- Paper submission → final PDF with all results
+- Paper revision → address reviewer comments, submit final PDF
