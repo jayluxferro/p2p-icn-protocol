@@ -46,10 +46,13 @@ src/p2p_icn_protocol/
 ├── tcp_transport.py     # TCP client + server
 firmware/lopy4/
 ├── levis_mpy.py         # Zero-dependency ESP32 MicroPython Levis codec + Blake2b-224 + SI7006A20
-└── node_app.py          # Event-driven IEEE 802.11n Levis + CoAP + MQTT QoS 1 sensor node
+├── node_app.py          # Event-driven IEEE 802.11n Levis + CoAP + MQTT QoS 1 sensor node
+└── flash_and_run.py     # Reusable Pycom LoPy4 uploader, microbenchmark, and Wi-Fi controller
 scripts/
 ├── verify_interop.py    # Automated 3-language golden fixture + stress matrix verifier
-└── eval_physical_wifi.py# Live IEEE 802.11n Wi-Fi benchmark + tcpdump airtime capture
+├── setup_wifi_ap.sh     # One-command TP-Link AR9271 IEEE 802.11n AP + DHCP + Mosquitto helper
+├── eval_physical_wifi.py# Live IEEE 802.11n Wi-Fi benchmark + tcpdump airtime capture
+└── eval_physical_jetson.py # Physical Jetson Nano B01 cross-compile, AEAD & Pion DTLS runner
 tests/
 ├── test_protocol.py     # Core protocol, AEAD, gateway, and transport tests
 └── test_lopy4_firmware.py # ESP32 MicroPython codec golden-fixture regression tests
@@ -139,7 +142,9 @@ All three share the same wire format, FlowState semantics, and pass the same 8-s
 - **IEEE 802.11n Wireless Sensor Testbed (`artifacts/physical-wifi-eval-2026-12-19.json`):** Pycom LoPy4 + Pysense (ESP32, MicroPython `1.20.2.r0`, live `SI7006A20` temp/humidity sensor) ↔ TP-Link AR9271 AP (`ath9k_htc`, 2.4 GHz Ch 6, `65 MBit/s MCS 7`, `-6 dBm`, `100%` delivery across 1,400+ exchanges). Levis UDP 3-Way completes in `22.05–26.13 ms` (**9.5×–11.1× faster** than MQTT 3.1.1 QoS 1 at `244.95–247.42 ms` with `TCP_NODELAY=1`), and Pool Gateway Content Store caching (`69.5%` hit ratio) reduces mean RTT by `64.6%` (`23.25 → 8.23 ms`) while cutting ESP32 wireless frames/bytes by `69.5%` (`600 → 183` frames).
 - **NVIDIA Jetson Nano B01 Edge Node (`artifacts/physical-jetson-eval-2026-12-19.json`):** Quad-core ARM Cortex-A57 (4 GB RAM, `MAXN` mode) passes all 8 golden `.bin` fixtures bit-for-bit, achieves a **10.05×** on-device AEAD speedup (`6.56 µs` vs. `65.94 µs` JSON HMAC), and sustains `2.52–5.96 ms` cross-host encrypted RTTs across `BinarySecureChannel` TCP and native Pion DTLS 1.2 PSK (`12.81–13.37 ms` handshakes).
 
-## Next Milestones
+## Future Work (Post-Publication Roadmap)
+
+The converged v2 protocol, multi-VM evaluations, and physical IEEE 802.11n + Jetson Nano B01 testbed are complete. Follow-on research directions requiring additional instrumentation or scale include:
 
 - Multi-STA wireless contention, sub-GHz IEEE 802.15.4 / LoRaWAN links, and inline DC power metering (mJ/KB)
 - Bare-metal C port for sub-64 KB Class-0 MCUs, DTLS 1.3 session resumption across all language bindings, and >100-node multi-subnet mesh churn
