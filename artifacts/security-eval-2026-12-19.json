@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-19T10:48:00Z",
+  "environment": {
+    "platform": "2 hardware-isolated Linux 6.12.28 aarch64 VMs (Alpine 3.22, 1 vCPU, 256 MB RAM each) on virtual L2 bridge",
+    "nodes": {
+      "server": {"ip": "192.168.64.29", "runtime": "Go 1.25.12 static ARM64 binary (cmd/levis-secbench)"},
+      "client": {"ip": "192.168.64.31", "runtime": "Go 1.25.12 static ARM64 binary (cmd/levis-secbench)"}
+    },
+    "dtls_library": "github.com/pion/dtls/v3 v3.1.16 (native RFC 6347 DTLS 1.2 PSK, pure Go)"
+  },
+  "aead_vs_hmac_json_microbench": {
+    "iterations": 100000,
+    "plain_wire_bytes": 137,
+    "aead_wire_bytes": 170,
+    "aead_overhead_bytes": 33,
+    "hmac_json_wire_bytes": 402,
+    "hmac_json_overhead_bytes": 265,
+    "aead_roundtrip_ns": 1040.25,
+    "hmac_json_roundtrip_ns": 4664.31,
+    "speedup_aead_vs_hmac": 4.48,
+    "overhead_reduction_pct": 87.55,
+    "rss_mb": 10.14,
+    "peak_mb": 10.25
+  },
+  "cross_vm_binary_aead_tcp": {
+    "mode": "go_binary_aead_tcp",
+    "overhead_bytes": 33,
+    "replay_window_bits": 64,
+    "rss_mb": 6.88,
+    "peak_mb": 6.88,
+    "results": [
+      {"payload_bytes": 64, "wire_bytes": 173, "iterations": 200, "mean_ms": 0.1829, "p50_ms": 0.173, "p95_ms": 0.297, "p99_ms": 0.343},
+      {"payload_bytes": 256, "wire_bytes": 365, "iterations": 200, "mean_ms": 0.127, "p50_ms": 0.124, "p95_ms": 0.152, "p99_ms": 0.213},
+      {"payload_bytes": 512, "wire_bytes": 621, "iterations": 200, "mean_ms": 0.1097, "p50_ms": 0.106, "p95_ms": 0.133, "p99_ms": 0.198},
+      {"payload_bytes": 1024, "wire_bytes": 1133, "iterations": 200, "mean_ms": 0.1132, "p50_ms": 0.112, "p95_ms": 0.136, "p99_ms": 0.176}
+    ]
+  },
+  "cross_vm_native_dtls_gcm": {
+    "cipher_suite": "TLS_PSK_WITH_AES_128_GCM_SHA256",
+    "record_overhead_bytes": 37,
+    "handshake_ms": {"iterations": 50, "mean_ms": 0.9544, "p50_ms": 0.979, "p95_ms": 1.314, "p99_ms": 1.422},
+    "rss_mb": 9.66,
+    "peak_mb": 9.66,
+    "rtt_results": [
+      {"payload_bytes": 64, "wire_bytes": 177, "iterations": 200, "mean_ms": 0.1106, "p50_ms": 0.108, "p95_ms": 0.135, "p99_ms": 0.169},
+      {"payload_bytes": 256, "wire_bytes": 369, "iterations": 200, "mean_ms": 0.1038, "p50_ms": 0.097, "p95_ms": 0.153, "p99_ms": 0.221},
+      {"payload_bytes": 512, "wire_bytes": 625, "iterations": 200, "mean_ms": 0.1106, "p50_ms": 0.102, "p95_ms": 0.177, "p99_ms": 0.226},
+      {"payload_bytes": 1024, "wire_bytes": 1137, "iterations": 200, "mean_ms": 0.1048, "p50_ms": 0.094, "p95_ms": 0.164, "p99_ms": 0.235}
+    ]
+  },
+  "cross_vm_native_dtls_ccm8": {
+    "cipher_suite": "TLS_PSK_WITH_AES_128_CCM_8",
+    "record_overhead_bytes": 29,
+    "handshake_ms": {"iterations": 50, "mean_ms": 0.9155, "p50_ms": 0.842, "p95_ms": 1.306, "p99_ms": 1.658},
+    "rss_mb": 10.01,
+    "peak_mb": 10.01,
+    "rtt_results": [
+      {"payload_bytes": 64, "wire_bytes": 169, "iterations": 200, "mean_ms": 0.1296, "p50_ms": 0.125, "p95_ms": 0.165, "p99_ms": 0.187},
+      {"payload_bytes": 256, "wire_bytes": 361, "iterations": 200, "mean_ms": 0.12, "p50_ms": 0.115, "p95_ms": 0.15, "p99_ms": 0.24},
+      {"payload_bytes": 512, "wire_bytes": 617, "iterations": 200, "mean_ms": 0.1161, "p50_ms": 0.115, "p95_ms": 0.128, "p99_ms": 0.147},
+      {"payload_bytes": 1024, "wire_bytes": 1129, "iterations": 200, "mean_ms": 0.1219, "p50_ms": 0.118, "p95_ms": 0.147, "p99_ms": 0.233}
+    ]
+  }
+}

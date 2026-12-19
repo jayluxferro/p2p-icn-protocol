@@ -5,6 +5,7 @@ description = "Runnable scaffold for a P2P ICN/NDN-style protocol lane"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "cryptography>=42.0",
     "psutil>=5.9",   # deploy/profiler.py — constrained-device resource sampling
     "pyyaml>=6.0",   # deploy/harness.py — device inventory parsing
 ]

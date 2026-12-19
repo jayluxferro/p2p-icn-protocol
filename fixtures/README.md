@@ -15,6 +15,7 @@ These binary files are the canonical wire-format references for the 39-byte Levi
 | `packet-fragmented-0.bin` | Fragment 0 of 2 for a fragmented Response |
 | `packet-fragmented-1.bin` | Fragment 1 of 2 for a fragmented Response |
 | `envelope-auth.bin` | `AuthenticatedChannel` HMAC-SHA256 envelope (`channel_id = "lan-a"`, test secret `"levis-golden-fixture-key"`) |
+| `envelope-aead.bin` | `BinarySecureChannel` +33 B ChaCha20-Poly1305 AEAD envelope (`channel_id = "lan-a"`, `salt = 0x11223344`, `counter = 1`, test secret `"levis-golden-fixture-key"`) |
 
 ## Cross-Language Verification
 

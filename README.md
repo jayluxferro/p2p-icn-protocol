@@ -13,16 +13,17 @@ Content names are **never** sent on the wire — only their 28-byte Blake2b-224 
 - **Levis wire format** — `encode_levis()` / `decode_levis()` with RFC 1071 internet checksum
 - **5 message types** — DiscoveryRequest (0), DiscoveryResponse (1), Request (2), Response (3), Acknowledgment (4)
 - **FlowState** — 18-rule state machine with timeout tracking, retry budget, completed-flow replay cache
-- **AuthenticatedChannel** — HMAC-SHA256 envelope with nonce replay protection (sliding window)
+- **AuthenticatedChannel & BinarySecureChannel** — Reference HMAC-SHA256 JSON envelope + production +33 B ChaCha20-Poly1305 AEAD envelope with 64-bit RFC 6479 sliding-window anti-replay across Python, TypeScript, and Go
+- **PoolGateway (`FIBTable` + `ContentStore`)** — Bounded LRU FIB with TTL/lowest-RTT selection and LRU Content Store caching for multi-hop forwarding
 - **Fragmentation** — MTU-aware split/reassemble matching the TS implementation
 - **UDP multicast transport** — `UdpTransport` for discovery and broadcast
 - **TCP unicast transport** — `TcpTransport` / `TcpServer` with length-prefixed framing
 - **Stress matrix** — 8 deterministic scenarios (4 loss budgets + 4 fault/poisoning rejections) with bit-identical JSON output across Python, TypeScript, and Go
-- **Transport & protocol benchmarks** — Local codec/loopback benchmarks, 3-VM cross-language interop (`artifacts/container-eval-2026-12-18.json`), and head-to-head Levis vs. CoAP (RFC 7252) vs. MQTT 3.1.1 (Mosquitto) baselines (`artifacts/ieee-access-baselines-2026-12-19.json`)
+- **Transport & protocol benchmarks** — Local codec/loopback benchmarks, 3-VM cross-language interop (`artifacts/container-eval-2026-12-18.json`), head-to-head Levis vs. CoAP (RFC 7252) vs. MQTT 3.1.1 (Mosquitto) baselines (`artifacts/ieee-access-baselines-2026-12-19.json`), Binary AEAD & native Pion DTLS 1.2 PSK benchmarks (`artifacts/security-eval-2026-12-19.json`), and multi-hop FIB convergence & Zipf Content Store caching (`artifacts/multihop-cs-eval-2026-12-19.json`)
 - **SVG figure generation** — Dependency-free benchmark charts via `p2p_icn_protocol.manuscript`
-- **Golden fixtures** — 7 binary `.bin` files for cross-language interop verification
-- **67 pytest tests** — Full coverage of packet, flow, auth, fragmentation, resilience, and transport (187 leaf tests combined with Go `v2` and TypeScript)
-- **Automated 3-language interop verifier** — `scripts/verify_interop.py` verifies all 7 golden `.bin` fixtures and 8 stress scenarios match identically across Python, TypeScript, and Go
+- **Golden fixtures** — 8 binary `.bin` files (including binary AEAD) for cross-language interop verification
+- **72 pytest tests** — Full coverage of packet, flow, auth, binary AEAD, fragmentation, gateway FIB/CS, resilience, and transport (197 leaf tests combined with Go `v2` and TypeScript)
+- **Automated 3-language interop verifier** — `scripts/verify_interop.py` verifies all 8 golden `.bin` fixtures and 8 stress scenarios match identically across Python, TypeScript, and Go
 - **Plain-English Concept Guide** — [docs/CONCEPT-GUIDE.md](docs/CONCEPT-GUIDE.md) explains Levis end to end in under 5 minutes
 
 ## Layout
@@ -122,9 +123,7 @@ assert flow.completed
 
 All three share the same wire format, FlowState semantics, and pass the same 8-scenario stress matrix and 7 golden binary fixtures.
 
-## Next Milestones (Post-Submission / Future Work)
+## Next Milestones (Physical Hardware Validation)
 
-- Compact binary MAC/AEAD trailer to replace the reference hex-in-JSON `AuthenticatedChannel` (+336 B overhead)
-- Native DTLS 1.3 transport integration (`pion/dtls` in Go, OpenSSL 3 bindings in Python)
-- Physical IEEE 802.11 / IEEE 802.15.4 hardware testbed (Raspberry Pi + ESP32/nRF52 airtime & energy profiling)
-- Multi-hop Pool Gateway FIB convergence and Content Store hit-ratio evaluation at scale
+- Physical IEEE 802.11 / IEEE 802.15.4 hardware testbed (Raspberry Pi Zero 2 W / 4 aggregators + ESP32-C6 sensor nodes + inline power meter for real mJ/KB energy profiling vs. CoAP and MQTT)
+- DTLS 1.3 session resumption and >100-node multi-subnet mesh churn evaluation

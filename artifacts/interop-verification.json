@@ -1,7 +1,7 @@
 {
-  "verified_at": "2026-12-19T09:07:39.682726+00:00",
+  "verified_at": "2026-12-19T10:59:20.096368+00:00",
   "fixture_count": 7,
-  "decoded_checks": 6,
+  "decoded_checks": 7,
   "fixtures_python_equals_typescript": true,
   "fixtures_python_equals_go": true,
   "fixtures_all_equal": true,
@@ -84,6 +84,19 @@
       "payload": {
         "flow_id": "flow-1",
         "interest": "test"
+      }
+    },
+    {
+      "file": "envelope-aead.bin",
+      "hash_hex": "0020e222d17b5c5605531650fc0c88dea4f0bb32d8314aab8c9122dc",
+      "msg_type": 2,
+      "seq_num": 7,
+      "seq_len": 1,
+      "checksum": 4846,
+      "wire_bytes": 144,
+      "payload": {
+        "flow_id": "flow-golden-aead",
+        "interest": "ndn/local/sensor/temperature"
       }
     }
   ],

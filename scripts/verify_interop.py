@@ -54,6 +54,7 @@ def decode_fixtures_python() -> list[dict[str, Any]]:
     sys.path.insert(0, str(ROOT / "src"))
     from p2p_icn_protocol.fragmentation import reassemble_fragments
     from p2p_icn_protocol.protocol import AuthenticatedChannel, Packet
+    from p2p_icn_protocol.secure_channel import BinarySecureChannel
 
     singles = [
         "packet-discovery.bin",
@@ -120,6 +121,23 @@ def decode_fixtures_python() -> list[dict[str, Any]]:
             "payload": env_pkt.payload,
         }
     )
+
+    aead_raw = (FIXTURES_DIR / "envelope-aead.bin").read_bytes()
+    aead_ch = BinarySecureChannel(secret=AUTH_FIXTURE_SECRET, channel_id=AUTH_FIXTURE_CHANNEL)
+    aead_pkt = aead_ch.decode(aead_raw)
+    aead_inner = aead_pkt.encode_levis()
+    records.append(
+        {
+            "file": "envelope-aead.bin",
+            "hash_hex": aead_pkt.name.hex(),
+            "msg_type": aead_inner[28] & 0x07,
+            "seq_num": aead_pkt.seq,
+            "seq_len": struct.unpack_from(">I", aead_inner, 33)[0],
+            "checksum": aead_pkt.checksum,
+            "wire_bytes": len(aead_raw),
+            "payload": aead_pkt.payload,
+        }
+    )
     return records
 
 
@@ -130,6 +148,7 @@ import { join } from "node:path";
 import { decodePacket, encodePacket } from "./dist/codec.js";
 import { reassembleFragments } from "./dist/fragmentation.js";
 import { AuthenticatedChannel } from "./dist/auth.js";
+import { BinarySecureChannel } from "./dist/secure-channel.js";
 
 const dir = process.argv[1];
 const secret = process.argv[2];
@@ -171,6 +190,11 @@ const envRaw = new Uint8Array(readFileSync(join(dir, "envelope-auth.bin")));
 const ch = new AuthenticatedChannel({ secret, channelId });
 const envPkt = ch.decode(envRaw);
 out.push(toRecord("envelope-auth.bin", envRaw.length, envPkt));
+
+const aeadRaw = new Uint8Array(readFileSync(join(dir, "envelope-aead.bin")));
+const aeadCh = new BinarySecureChannel({ secret, channelId });
+const aeadPkt = aeadCh.decode(aeadRaw);
+out.push(toRecord("envelope-aead.bin", aeadRaw.length, aeadPkt));
 
 process.stdout.write(JSON.stringify(out, null, 2));
 """
@@ -288,7 +312,7 @@ def main() -> int:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
-    print(f"Fixtures 3-way match (7 .bin files): {fixtures_all_equal}")
+    print(f"Fixtures 3-way match (8 .bin files): {fixtures_all_equal}")
     print(f"Stress matrix 3-way match (8 scenarios): {stress_all_equal}")
     print(f"Report written to: {args.output}")
 

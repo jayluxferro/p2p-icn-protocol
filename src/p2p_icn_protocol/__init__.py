@@ -16,6 +16,11 @@ from .protocol import (
     Packet,
     build_discovery_response,
 )
+from .secure_channel import (
+    AEAD_OVERHEAD_BYTES,
+    AEAD_REPLAY_WINDOW,
+    BinarySecureChannel,
+)
 from .resilience import (
     build_stress_bundle,
     run_matrix,
@@ -36,6 +41,7 @@ from .fragmentation import (
     fragment_packet,
     reassemble_fragments,
 )
+from .gateway import CacheEntry, ContentStore, FIBRoute, FIBTable, PoolGateway
 from .tcp_transport import TcpServer, TcpTransport
 from .udp_transport import UdpTransport
 
@@ -53,9 +59,17 @@ def save_figure_pack(payload: dict, output_dir: Path) -> list[Path]:
 
 
 __all__ = [
+    "AEAD_OVERHEAD_BYTES",
+    "AEAD_REPLAY_WINDOW",
     "AuthenticatedChannel",
+    "BinarySecureChannel",
+    "CacheEntry",
+    "ContentStore",
+    "FIBRoute",
+    "FIBTable",
     "FlowState",
     "Packet",
+    "PoolGateway",
     "blake2b224",
     "content_hash",
     "internet_checksum16",

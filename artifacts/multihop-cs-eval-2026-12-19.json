@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-19T10:48:00Z",
+  "environment": {
+    "platform": "3 hardware-isolated Linux 6.12.28 aarch64 VMs (Alpine 3.22, 1 vCPU, 256 MB RAM each) on virtual L2 bridge",
+    "nodes": {
+      "aggregator": {"ip": "192.168.64.29", "role": "Class-1 Aggregator hosting 64 named resources (2.0 ms sensor-read delay)"},
+      "gateway": {"ip": "192.168.64.30", "role": "Class-2 Pool Gateway with bounded LRU FIBTable + ContentStore"},
+      "consumer": {"ip": "192.168.64.31", "role": "Consumer issuing Zipf-distributed queries"}
+    },
+    "script": "scripts/eval_multihop_cs.py"
+  },
+  "catalog_size": 64,
+  "queries_per_point": 200,
+  "fib_discovery_convergence": [
+    {"n_services": 5, "discovered": 5, "total_convergence_ms": 5.052, "per_service_ms": 1.01, "tx_bytes": 265, "rx_bytes": 650, "total_bytes": 915},
+    {"n_services": 10, "discovered": 10, "total_convergence_ms": 7.785, "per_service_ms": 0.778, "tx_bytes": 530, "rx_bytes": 1300, "total_bytes": 1830},
+    {"n_services": 20, "discovered": 20, "total_convergence_ms": 14.826, "per_service_ms": 0.741, "tx_bytes": 1060, "rx_bytes": 2600, "total_bytes": 3660},
+    {"n_services": 50, "discovered": 50, "total_convergence_ms": 34.907, "per_service_ms": 0.698, "tx_bytes": 2650, "rx_bytes": 6500, "total_bytes": 9150}
+  ],
+  "zipf_cs_caching": [
+    {"zipf_alpha": 0.6, "cs_capacity": 0, "hit_ratio_pct": 0.0, "upstream_fetches": 200, "upstream_reduction_pct": 0.0, "mean_rtt_ms": 3.755, "p50_rtt_ms": 3.664, "p95_rtt_ms": 4.21},
+    {"zipf_alpha": 0.6, "cs_capacity": 4, "hit_ratio_pct": 10.0, "upstream_fetches": 180, "upstream_reduction_pct": 10.0, "mean_rtt_ms": 3.482, "p50_rtt_ms": 3.703, "p95_rtt_ms": 4.302},
+    {"zipf_alpha": 0.6, "cs_capacity": 8, "hit_ratio_pct": 21.0, "upstream_fetches": 158, "upstream_reduction_pct": 21.0, "mean_rtt_ms": 3.085, "p50_rtt_ms": 3.634, "p95_rtt_ms": 4.251},
+    {"zipf_alpha": 0.6, "cs_capacity": 16, "hit_ratio_pct": 38.0, "upstream_fetches": 124, "upstream_reduction_pct": 38.0, "mean_rtt_ms": 2.559, "p50_rtt_ms": 3.471, "p95_rtt_ms": 4.205},
+    {"zipf_alpha": 0.6, "cs_capacity": 32, "hit_ratio_pct": 57.0, "upstream_fetches": 86, "upstream_reduction_pct": 57.0, "mean_rtt_ms": 1.949, "p50_rtt_ms": 0.742, "p95_rtt_ms": 4.226},
+    {"zipf_alpha": 0.8, "cs_capacity": 0, "hit_ratio_pct": 0.0, "upstream_fetches": 200, "upstream_reduction_pct": 0.0, "mean_rtt_ms": 3.797, "p50_rtt_ms": 3.847, "p95_rtt_ms": 4.219},
+    {"zipf_alpha": 0.8, "cs_capacity": 4, "hit_ratio_pct": 16.0, "upstream_fetches": 168, "upstream_reduction_pct": 16.0, "mean_rtt_ms": 3.233, "p50_rtt_ms": 3.633, "p95_rtt_ms": 4.223},
+    {"zipf_alpha": 0.8, "cs_capacity": 8, "hit_ratio_pct": 25.5, "upstream_fetches": 149, "upstream_reduction_pct": 25.5, "mean_rtt_ms": 2.95, "p50_rtt_ms": 3.589, "p95_rtt_ms": 4.201},
+    {"zipf_alpha": 0.8, "cs_capacity": 16, "hit_ratio_pct": 46.5, "upstream_fetches": 107, "upstream_reduction_pct": 46.5, "mean_rtt_ms": 2.208, "p50_rtt_ms": 3.126, "p95_rtt_ms": 4.01},
+    {"zipf_alpha": 0.8, "cs_capacity": 32, "hit_ratio_pct": 65.0, "upstream_fetches": 70, "upstream_reduction_pct": 65.0, "mean_rtt_ms": 1.666, "p50_rtt_ms": 0.629, "p95_rtt_ms": 4.078},
+    {"zipf_alpha": 1.0, "cs_capacity": 0, "hit_ratio_pct": 0.0, "upstream_fetches": 200, "upstream_reduction_pct": 0.0, "mean_rtt_ms": 3.743, "p50_rtt_ms": 3.753, "p95_rtt_ms": 4.083},
+    {"zipf_alpha": 1.0, "cs_capacity": 4, "hit_ratio_pct": 26.5, "upstream_fetches": 147, "upstream_reduction_pct": 26.5, "mean_rtt_ms": 3.009, "p50_rtt_ms": 3.623, "p95_rtt_ms": 4.56},
+    {"zipf_alpha": 1.0, "cs_capacity": 8, "hit_ratio_pct": 40.0, "upstream_fetches": 120, "upstream_reduction_pct": 40.0, "mean_rtt_ms": 2.434, "p50_rtt_ms": 3.38, "p95_rtt_ms": 4.104},
+    {"zipf_alpha": 1.0, "cs_capacity": 16, "hit_ratio_pct": 57.5, "upstream_fetches": 85, "upstream_reduction_pct": 57.5, "mean_rtt_ms": 1.897, "p50_rtt_ms": 0.674, "p95_rtt_ms": 4.134},
+    {"zipf_alpha": 1.0, "cs_capacity": 32, "hit_ratio_pct": 73.5, "upstream_fetches": 53, "upstream_reduction_pct": 73.5, "mean_rtt_ms": 1.245, "p50_rtt_ms": 0.455, "p95_rtt_ms": 3.944},
+    {"zipf_alpha": 1.2, "cs_capacity": 0, "hit_ratio_pct": 0.0, "upstream_fetches": 200, "upstream_reduction_pct": 0.0, "mean_rtt_ms": 3.712, "p50_rtt_ms": 3.689, "p95_rtt_ms": 4.168},
+    {"zipf_alpha": 1.2, "cs_capacity": 4, "hit_ratio_pct": 33.0, "upstream_fetches": 134, "upstream_reduction_pct": 33.0, "mean_rtt_ms": 2.71, "p50_rtt_ms": 3.564, "p95_rtt_ms": 4.18},
+    {"zipf_alpha": 1.2, "cs_capacity": 8, "hit_ratio_pct": 51.0, "upstream_fetches": 98, "upstream_reduction_pct": 51.0, "mean_rtt_ms": 2.104, "p50_rtt_ms": 0.779, "p95_rtt_ms": 4.113},
+    {"zipf_alpha": 1.2, "cs_capacity": 16, "hit_ratio_pct": 66.5, "upstream_fetches": 67, "upstream_reduction_pct": 66.5, "mean_rtt_ms": 1.71, "p50_rtt_ms": 0.652, "p95_rtt_ms": 4.143},
+    {"zipf_alpha": 1.2, "cs_capacity": 32, "hit_ratio_pct": 75.5, "upstream_fetches": 49, "upstream_reduction_pct": 75.5, "mean_rtt_ms": 1.28, "p50_rtt_ms": 0.581, "p95_rtt_ms": 4.067}
+  ]
+}
