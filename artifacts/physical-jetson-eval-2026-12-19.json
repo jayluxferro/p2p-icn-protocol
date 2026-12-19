@@ -1,0 +1,264 @@
+{
+  "timestamp_utc": "2026-12-19T12:56:37Z",
+  "hardware": {
+    "edge_node": "NVIDIA Jetson Nano B01 (4x ARM Cortex-A57, 4 GB LPDDR4, MAXN mode, L4T R32.7.3, Linux 4.9.299-tegra aarch64)",
+    "gateway_peer": "CBE-Playground (Linux aarch64, Go 1.25.12 static binary, Pion DTLS v3.1.16)",
+    "link": "USB-Ethernet (192.168.55.1 <-> 10.211.55.18 via host bridge)"
+  },
+  "fixtures_verified_count": 7,
+  "fixtures": [
+    {
+      "file": "packet-discovery.bin",
+      "hash_hex": "80d4a1e561d8d373f0ca9f48bfa0274bfa43c69e155ea201ca5f04d1",
+      "msg_type": 0,
+      "seq_num": 0,
+      "seq_len": 1,
+      "checksum": 59526,
+      "wire_bytes": 53,
+      "payload": {
+        "probe": true
+      }
+    },
+    {
+      "file": "packet-request.bin",
+      "hash_hex": "80d4a1e561d8d373f0ca9f48bfa0274bfa43c69e155ea201ca5f04d1",
+      "msg_type": 2,
+      "seq_num": 1,
+      "seq_len": 1,
+      "checksum": 58758,
+      "wire_bytes": 89,
+      "payload": {
+        "flow_id": "flow-1",
+        "interest": "telemetry/latest"
+      }
+    },
+    {
+      "file": "packet-response.bin",
+      "hash_hex": "80d4a1e561d8d373f0ca9f48bfa0274bfa43c69e155ea201ca5f04d1",
+      "msg_type": 3,
+      "seq_num": 1,
+      "seq_len": 1,
+      "checksum": 58502,
+      "wire_bytes": 85,
+      "payload": {
+        "data": "temperature=25.0",
+        "flow_id": "flow-1"
+      }
+    },
+    {
+      "file": "packet-ack.bin",
+      "hash_hex": "80d4a1e561d8d373f0ca9f48bfa0274bfa43c69e155ea201ca5f04d1",
+      "msg_type": 4,
+      "seq_num": 1,
+      "seq_len": 1,
+      "checksum": 58246,
+      "wire_bytes": 69,
+      "payload": {
+        "flow_id": "flow-1",
+        "ok": true
+      }
+    },
+    {
+      "file": "packet-fragmented-reassembled",
+      "hash_hex": "80d4a1e561d8d373f0ca9f48bfa0274bfa43c69e155ea201ca5f04d1",
+      "msg_type": 3,
+      "seq_num": 0,
+      "seq_len": 2,
+      "checksum": 58502,
+      "wire_bytes": 224,
+      "payload": {
+        "data": "sensor-01=temperature:20.0;humidity:45|sensor-02=temperature:20.3;humidity:46|sensor-03=temperature:20.6;humidity:47",
+        "flow_id": "flow-1"
+      }
+    },
+    {
+      "file": "envelope-auth.bin",
+      "hash_hex": "80d4a1e561d8d373f0ca9f48bfa0274bfa43c69e155ea201ca5f04d1",
+      "msg_type": 2,
+      "seq_num": 1,
+      "seq_len": 1,
+      "checksum": 58758,
+      "wire_bytes": 289,
+      "payload": {
+        "flow_id": "flow-1",
+        "interest": "test"
+      }
+    },
+    {
+      "file": "envelope-aead.bin",
+      "hash_hex": "0020e222d17b5c5605531650fc0c88dea4f0bb32d8314aab8c9122dc",
+      "msg_type": 2,
+      "seq_num": 7,
+      "seq_len": 1,
+      "checksum": 4846,
+      "wire_bytes": 144,
+      "payload": {
+        "flow_id": "flow-golden-aead",
+        "interest": "ndn/local/sensor/temperature"
+      }
+    }
+  ],
+  "jetson_aead_microbench": {
+    "aead_overhead_bytes": 33,
+    "aead_roundtrip_ns": 6561.7185,
+    "aead_wire_bytes": 170,
+    "hmac_json_overhead_bytes": 264,
+    "hmac_json_roundtrip_ns": 65942.005,
+    "hmac_json_wire_bytes": 401,
+    "iterations": 2000,
+    "overhead_reduction_pct": 87.5,
+    "peak_mb": 10.99609375,
+    "plain_wire_bytes": 137,
+    "rss_mb": 10.15625,
+    "speedup_aead_vs_hmac": 10.049502275966274
+  },
+  "cross_host_aead_tcp": {
+    "mode": "go_binary_aead_tcp",
+    "peak_mb": 8.1015625,
+    "results": [
+      {
+        "payload_bytes": 64,
+        "wire_bytes": 173,
+        "iterations": 200,
+        "mean_ms": 2.78043,
+        "p50_ms": 2.525,
+        "p95_ms": 4.223,
+        "p99_ms": 4.654
+      },
+      {
+        "payload_bytes": 256,
+        "wire_bytes": 365,
+        "iterations": 200,
+        "mean_ms": 2.9758399999999994,
+        "p50_ms": 2.937,
+        "p95_ms": 3.475,
+        "p99_ms": 4.388
+      },
+      {
+        "payload_bytes": 512,
+        "wire_bytes": 621,
+        "iterations": 200,
+        "mean_ms": 3.9842249999999995,
+        "p50_ms": 3.774,
+        "p95_ms": 5.137,
+        "p99_ms": 7.28
+      },
+      {
+        "payload_bytes": 1024,
+        "wire_bytes": 1133,
+        "iterations": 200,
+        "mean_ms": 5.959674999999995,
+        "p50_ms": 5.954,
+        "p95_ms": 7.084,
+        "p99_ms": 8.562
+      }
+    ],
+    "rss_mb": 8.1015625
+  },
+  "cross_host_dtls_gcm": {
+    "cipher_suite": "TLS_PSK_WITH_AES_128_GCM_SHA256",
+    "handshake_ms": {
+      "payload_bytes": 0,
+      "wire_bytes": 0,
+      "iterations": 50,
+      "mean_ms": 12.8099,
+      "p50_ms": 12.273,
+      "p95_ms": 15.292,
+      "p99_ms": 17.603
+    },
+    "mode": "native_pion_dtls_1_2_psk",
+    "peak_mb": 11.33984375,
+    "rss_mb": 11.33984375,
+    "rtt_results": [
+      {
+        "payload_bytes": 64,
+        "wire_bytes": 177,
+        "iterations": 200,
+        "mean_ms": 2.5161799999999994,
+        "p50_ms": 2.417,
+        "p95_ms": 3.262,
+        "p99_ms": 3.621
+      },
+      {
+        "payload_bytes": 256,
+        "wire_bytes": 369,
+        "iterations": 200,
+        "mean_ms": 2.9136900000000003,
+        "p50_ms": 2.845,
+        "p95_ms": 3.613,
+        "p99_ms": 4.908
+      },
+      {
+        "payload_bytes": 512,
+        "wire_bytes": 625,
+        "iterations": 200,
+        "mean_ms": 3.656970000000001,
+        "p50_ms": 3.547,
+        "p95_ms": 4.696,
+        "p99_ms": 5.282
+      },
+      {
+        "payload_bytes": 1024,
+        "wire_bytes": 1137,
+        "iterations": 200,
+        "mean_ms": 5.648595,
+        "p50_ms": 5.581,
+        "p95_ms": 6.919,
+        "p99_ms": 8.216
+      }
+    ]
+  },
+  "cross_host_dtls_ccm8": {
+    "cipher_suite": "TLS_PSK_WITH_AES_128_CCM_8",
+    "handshake_ms": {
+      "payload_bytes": 0,
+      "wire_bytes": 0,
+      "iterations": 50,
+      "mean_ms": 13.372919999999997,
+      "p50_ms": 13.152,
+      "p95_ms": 16.351,
+      "p99_ms": 17.354
+    },
+    "mode": "native_pion_dtls_1_2_psk",
+    "peak_mb": 11.61328125,
+    "rss_mb": 11.61328125,
+    "rtt_results": [
+      {
+        "payload_bytes": 64,
+        "wire_bytes": 169,
+        "iterations": 200,
+        "mean_ms": 2.748390000000002,
+        "p50_ms": 2.654,
+        "p95_ms": 3.73,
+        "p99_ms": 5.544
+      },
+      {
+        "payload_bytes": 256,
+        "wire_bytes": 361,
+        "iterations": 200,
+        "mean_ms": 3.1495149999999996,
+        "p50_ms": 2.99,
+        "p95_ms": 3.944,
+        "p99_ms": 5.747
+      },
+      {
+        "payload_bytes": 512,
+        "wire_bytes": 617,
+        "iterations": 200,
+        "mean_ms": 4.525344999999998,
+        "p50_ms": 4.256,
+        "p95_ms": 5.906,
+        "p99_ms": 7.029
+      },
+      {
+        "payload_bytes": 1024,
+        "wire_bytes": 1129,
+        "iterations": 200,
+        "mean_ms": 5.881369999999999,
+        "p50_ms": 5.979,
+        "p95_ms": 7.142,
+        "p99_ms": 8.389
+      }
+    ]
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "timestamp_utc": "2026-12-19T12:50:03Z",
+  "testbed": {
+    "ap_host": "CBE-Playground (Linux aarch64, TP-Link AR9271 ath9k_htc)",
+    "sensor_node": "Pycom LoPy4 + Pysense (ESP32 Xtensa LX6, MicroPython 1.20.2.r0, SI7006A20)",
+    "iface": "wlan0",
+    "ap_ip": "10.99.0.1",
+    "sensor_ip": "10.99.0.21"
+  },
+  "radio_before": {
+    "info_raw": "Interface wlan0\n\tifindex 6\n\twdev 0x300000001\n\taddr c4:e9:84:df:a9:bc\n\tssid Levis-Testbed\n\ttype AP\n\twiphy 3\n\tchannel 6 (2437 MHz), width: 20 MHz, center1: 2437 MHz\n\ttxpower 20.00 dBm\n\tmulticast TXQ:\n\t\tqsz-byt\tqsz-pkt\tflows\tdrops\tmarks\toverlmt\thashcol\ttx-bytes\ttx-packets\n\t\t0\t0\t75\t0\t0\t0\t0\t8914\t\t75",
+    "channel": 6,
+    "freq_mhz": 2437,
+    "width": "20 MHz",
+    "txpower_dbm": 20.0,
+    "station_raw": "Station f0:08:d1:cb:d0:78 (on wlan0)\n\tauthorized:\tyes\n\tauthenticated:\tyes\n\tassociated:\tyes\n\tpreamble:\tshort\n\tWMM/WME:\tyes\n\tMFP:\t\tno\n\tTDLS peer:\tno\n\tinactive time:\t1292 ms\n\trx bytes:\t1724\n\trx packets:\t20\n\ttx bytes:\t1471\n\ttx packets:\t15\n\ttx retries:\t0\n\ttx failed:\t0\n\trx drop misc:\t8\n\tsignal:  \t0 [0] dBm\n\tsignal avg:\t-7 [-9] dBm\n\ttx bitrate:\t65.0 MBit/s MCS 7\n\ttx duration:\t0 us\n\trx bitrate:\t1.0 MBit/s\n\trx duration:\t0 us\n\tDTIM period:\t2\n\tbeacon interval:100\n\tshort slot time:yes\n\tconnected time:\t2 seconds\n\tassociated at [boottime]:\t5769.664s\n\tassociated at:\t1797684601348 ms\n\tcurrent time:\t1797684603154 ms",
+    "station_mac": "f0:08:d1:cb:d0:78",
+    "signal_dbm": 0,
+    "signal_avg_dbm": -7,
+    "tx_bitrate": "65.0 MBit/s MCS 7",
+    "rx_bitrate": "1.0 MBit/s",
+    "rx_bytes": 1724,
+    "rx_packets": 20,
+    "tx_bytes": 1471,
+    "tx_packets": 15,
+    "tx_retries": 0,
+    "tx_failed": 0
+  },
+  "discovery": {
+    "broadcast": {
+      "mode": "broadcast",
+      "sent": 50,
+      "received": 50,
+      "delivery_ratio": 1.0,
+      "tx_app_bytes_per_op": 39.0,
+      "rx_app_bytes_per_op": 113.0,
+      "wlan_frames_per_op": 0.74,
+      "wlan_l2_bytes_per_op": 114.7,
+      "sample_response": "{\"endpoint\":\"10.99.0.21:5684\",\"services\":[\"ndn/local/sensor/temperature\"]}",
+      "rtt": {
+        "count": 50,
+        "mean_ms": 17.205,
+        "stdev_ms": 6.278,
+        "min_ms": 10.473,
+        "p50_ms": 14.93,
+        "p95_ms": 31.5,
+        "p99_ms": 37.736,
+        "max_ms": 37.736
+      }
+    },
+    "unicast": {
+      "mode": "unicast",
+      "sent": 50,
+      "received": 50,
+      "delivery_ratio": 1.0,
+      "tx_app_bytes_per_op": 39.0,
+      "rx_app_bytes_per_op": 113.0,
+      "wlan_frames_per_op": 1.94,
+      "wlan_l2_bytes_per_op": 228.18,
+      "sample_response": "{\"endpoint\":\"10.99.0.21:5684\",\"services\":[\"ndn/local/sensor/temperature\"]}",
+      "rtt": {
+        "count": 50,
+        "mean_ms": 13.369,
+        "stdev_ms": 1.907,
+        "min_ms": 9.5,
+        "p50_ms": 12.985,
+        "p95_ms": 17.454,
+        "p99_ms": 19.104,
+        "max_ms": 19.104
+      }
+    }
+  },
+  "protocols": [
+    {
+      "protocol": "levis_udp_3way",
+      "payload_bytes": 64,
+      "sent": 100,
+      "received": 100,
+      "delivery_ratio": 1.0,
+      "app_bytes_per_txn": 247.0,
+      "wlan_frames_per_txn": 2.17,
+      "wlan_l2_bytes_per_txn": 270.01,
+      "sample_sensor_payload": "1|36.14C;37.3%|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "req_resp_rtt": {
+        "count": 100,
+        "mean_ms": 23.029,
+        "stdev_ms": 4.495,
+        "min_ms": 13.252,
+        "p50_ms": 22.905,
+        "p95_ms": 28.644,
+        "p99_ms": 42.115,
+        "max_ms": 48.705
+      },
+      "full_3way_rtt": {
+        "count": 100,
+        "mean_ms": 23.096,
+        "stdev_ms": 4.495,
+        "min_ms": 13.336,
+        "p50_ms": 22.959,
+        "p95_ms": 28.728,
+        "p99_ms": 42.182,
+        "max_ms": 48.838
+      }
+    },
+    {
+      "protocol": "coap_con_udp",
+      "payload_bytes": 64,
+      "sent": 100,
+      "received": 100,
+      "delivery_ratio": 1.0,
+      "app_bytes_per_txn": 151.0,
+      "wlan_frames_per_txn": 1.05,
+      "wlan_l2_bytes_per_txn": 123.4,
+      "sample_sensor_payload": "1|36.14C;37.3%|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "rtt": {
+        "count": 100,
+        "mean_ms": 13.3,
+        "stdev_ms": 4.219,
+        "min_ms": 9.718,
+        "p50_ms": 11.42,
+        "p95_ms": 20.19,
+        "p99_ms": 33.203,
+        "max_ms": 35.639
+      }
+    },
+    {
+      "protocol": "mqtt_311_qos1",
+      "payload_bytes": 64,
+      "sent": 100,
+      "received": 100,
+      "delivery_ratio": 1.0,
+      "app_bytes_per_txn_client_broker": 177.0,
+      "wlan_frames_per_txn": 7.05,
+      "wlan_l2_bytes_per_txn": 557.74,
+      "sample_sensor_payload": "1|36.14C;37.3%|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "rtt": {
+        "count": 100,
+        "mean_ms": 244.948,
+        "stdev_ms": 32.297,
+        "min_ms": 60.101,
+        "p50_ms": 251.002,
+        "p95_ms": 265.607,
+        "p99_ms": 278.737,
+        "max_ms": 290.51
+      }
+    },
+    {
+      "protocol": "levis_udp_3way",
+      "payload_bytes": 256,
+      "sent": 100,
+      "received": 100,
+      "delivery_ratio": 1.0,
+      "app_bytes_per_txn": 631.0,
+      "wlan_frames_per_txn": 2.23,
+      "wlan_l2_bytes_per_txn": 563.55,
+      "sample_sensor_payload": "1|36.12C;37.2%|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "req_resp_rtt": {
+        "count": 100,
+        "mean_ms": 22.05,
+        "stdev_ms": 2.941,
+        "min_ms": 18.43,
+        "p50_ms": 20.723,
+        "p95_ms": 25.816,
+        "p99_ms": 29.401,
+        "max_ms": 39.787
+      },
+      "full_3way_rtt": {
+        "count": 100,
+        "mean_ms": 22.125,
+        "stdev_ms": 2.943,
+        "min_ms": 18.488,
+        "p50_ms": 20.824,
+        "p95_ms": 25.902,
+        "p99_ms": 29.517,
+        "max_ms": 39.854
+      }
+    },
+    {
+      "protocol": "coap_con_udp",
+      "payload_bytes": 256,
+      "sent": 100,
+      "received": 100,
+      "delivery_ratio": 1.0,
+      "app_bytes_per_txn": 535.0,
+      "wlan_frames_per_txn": 1.85,
+      "wlan_l2_bytes_per_txn": 572.6,
+      "sample_sensor_payload": "1|36.12C;37.2%|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "rtt": {
+        "count": 100,
+        "mean_ms": 17.648,
+        "stdev_ms": 7.214,
+        "min_ms": 10.673,
+        "p50_ms": 15.939,
+        "p95_ms": 31.467,
+        "p99_ms": 40.905,
+        "max_ms": 55.893
+      }
+    },
+    {
+      "protocol": "mqtt_311_qos1",
+      "payload_bytes": 256,
+      "sent": 100,
+      "received": 100,
+      "delivery_ratio": 1.0,
+      "app_bytes_per_txn_client_broker": 562.0,
+      "wlan_frames_per_txn": 7.15,
+      "wlan_l2_bytes_per_txn": 949.14,
+      "sample_sensor_payload": "1|36.12C;37.2%|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "rtt": {
+        "count": 100,
+        "mean_ms": 245.407,
+        "stdev_ms": 39.141,
+        "min_ms": 41.531,
+        "p50_ms": 251.028,
+        "p95_ms": 262.818,
+        "p99_ms": 281.789,
+        "max_ms": 406.612
+      }
+    },
+    {
+      "protocol": "levis_udp_3way",
+      "payload_bytes": 512,
+      "sent": 100,
+      "received": 100,
+      "delivery_ratio": 1.0,
+      "app_bytes_per_txn": 1143.0,
+      "wlan_frames_per_txn": 3.0,
+      "wlan_l2_bytes_per_txn": 1269.0,
+      "sample_sensor_payload": "1|36.14C;37.1%|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "req_resp_rtt": {
+        "count": 100,
+        "mean_ms": 26.128,
+        "stdev_ms": 8.898,
+        "min_ms": 17.548,
+        "p50_ms": 24.143,
+        "p95_ms": 39.939,
+        "p99_ms": 66.582,
+        "max_ms": 84.979
+      },
+      "full_3way_rtt": {
+        "count": 100,
+        "mean_ms": 26.201,
+        "stdev_ms": 8.899,
+        "min_ms": 17.584,
+        "p50_ms": 24.181,
+        "p95_ms": 40.036,
+        "p99_ms": 66.69,
+        "max_ms": 85.035
+      }
+    },
+    {
+      "protocol": "coap_con_udp",
+      "payload_bytes": 512,
+      "sent": 100,
+      "received": 100,
+      "delivery_ratio": 1.0,
+      "app_bytes_per_txn": 1047.0,
+      "wlan_frames_per_txn": 0.99,
+      "wlan_l2_bytes_per_txn": 559.87,
+      "sample_sensor_payload": "1|36.14C;37.1%|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "rtt": {
+        "count": 100,
+        "mean_ms": 12.954,
+        "stdev_ms": 1.986,
+        "min_ms": 11.05,
+        "p50_ms": 12.138,
+        "p95_ms": 16.133,
+        "p99_ms": 21.197,
+        "max_ms": 24.203
+      }
+    },
+    {
+      "protocol": "mqtt_311_qos1",
+      "payload_bytes": 512,
+      "sent": 100,
+      "received": 100,
+      "delivery_ratio": 1.0,
+      "app_bytes_per_txn_client_broker": 1074.0,
+      "wlan_frames_per_txn": 7.25,
+      "wlan_l2_bytes_per_txn": 1455.83,
+      "sample_sensor_payload": "1|36.14C;37.1%|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "rtt": {
+        "count": 100,
+        "mean_ms": 247.423,
+        "stdev_ms": 28.289,
+        "min_ms": 57.959,
+        "p50_ms": 250.857,
+        "p95_ms": 272.556,
+        "p99_ms": 305.268,
+        "max_ms": 306.896
+      }
+    }
+  ],
+  "wifi_content_store": {
+    "requests": 200,
+    "topics": 16,
+    "zipf_s": 1.0,
+    "cs_capacity": 8,
+    "hits": 139,
+    "misses": 61,
+    "hit_ratio": 0.695,
+    "uncached_rtt": {
+      "count": 200,
+      "mean_ms": 23.249,
+      "stdev_ms": 5.784,
+      "min_ms": 18.45,
+      "p50_ms": 21.383,
+      "p95_ms": 32.774,
+      "p99_ms": 39.345,
+      "max_ms": 62.027
+    },
+    "cached_overall_rtt": {
+      "count": 200,
+      "mean_ms": 8.234,
+      "stdev_ms": 13.346,
+      "min_ms": 0.0,
+      "p50_ms": 0.002,
+      "p95_ms": 33.328,
+      "p99_ms": 52.536,
+      "max_ms": 55.905
+    },
+    "cache_hit_rtt": {
+      "count": 139,
+      "mean_ms": 0.002,
+      "stdev_ms": 0.002,
+      "min_ms": 0.0,
+      "p50_ms": 0.001,
+      "p95_ms": 0.005,
+      "p99_ms": 0.008,
+      "max_ms": 0.012
+    },
+    "cache_miss_wifi_rtt": {
+      "count": 61,
+      "mean_ms": 26.994,
+      "stdev_ms": 8.716,
+      "min_ms": 18.807,
+      "p50_ms": 24.272,
+      "p95_ms": 44.502,
+      "p99_ms": 55.905,
+      "max_ms": 55.905
+    },
+    "mean_rtt_reduction_pct": 64.58,
+    "uncached_wlan": {
+      "wlan_frames": 600,
+      "wlan_l2_bytes": 74600
+    },
+    "cached_wlan": {
+      "wlan_frames": 183,
+      "wlan_l2_bytes": 22753
+    },
+    "wlan_bytes_saved_pct": 69.5,
+    "wlan_frames_saved_pct": 69.5
+  },
+  "radio_after": {
+    "info_raw": "Interface wlan0\n\tifindex 6\n\twdev 0x300000001\n\taddr c4:e9:84:df:a9:bc\n\tssid Levis-Testbed\n\ttype AP\n\twiphy 3\n\tchannel 6 (2437 MHz), width: 20 MHz, center1: 2437 MHz\n\ttxpower 20.00 dBm\n\tmulticast TXQ:\n\t\tqsz-byt\tqsz-pkt\tflows\tdrops\tmarks\toverlmt\thashcol\ttx-bytes\ttx-packets\n\t\t0\t0\t125\t0\t0\t0\t0\t13864\t\t125",
+    "channel": 6,
+    "freq_mhz": 2437,
+    "width": "20 MHz",
+    "txpower_dbm": 20.0,
+    "station_raw": "Station f0:08:d1:cb:d0:78 (on wlan0)\n\tauthorized:\tyes\n\tauthenticated:\tyes\n\tassociated:\tyes\n\tpreamble:\tshort\n\tWMM/WME:\tyes\n\tMFP:\t\tno\n\tTDLS peer:\tno\n\tinactive time:\t332 ms\n\trx bytes:\t513195\n\trx packets:\t2094\n\ttx bytes:\t549111\n\ttx packets:\t2895\n\ttx retries:\t0\n\ttx failed:\t0\n\trx drop misc:\t91\n\tsignal:  \t-7 [-7] dBm\n\tsignal avg:\t-6 [-6] dBm\n\ttx bitrate:\t65.0 MBit/s MCS 7\n\ttx duration:\t0 us\n\trx bitrate:\t65.0 MBit/s MCS 7\n\trx duration:\t0 us\n\tDTIM period:\t2\n\tbeacon interval:100\n\tshort slot time:yes\n\tconnected time:\t112 seconds\n\tassociated at [boottime]:\t5769.664s\n\tassociated at:\t1797684601348 ms\n\tcurrent time:\t1797684713550 ms",
+    "station_mac": "f0:08:d1:cb:d0:78",
+    "signal_dbm": -7,
+    "signal_avg_dbm": -6,
+    "tx_bitrate": "65.0 MBit/s MCS 7",
+    "rx_bitrate": "65.0 MBit/s MCS 7",
+    "rx_bytes": 513195,
+    "rx_packets": 2094,
+    "tx_bytes": 549111,
+    "tx_packets": 2895,
+    "tx_retries": 0,
+    "tx_failed": 0
+  }
+}
