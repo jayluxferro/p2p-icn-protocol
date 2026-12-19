@@ -7,5 +7,6 @@ artifacts/latest-stress-bundle/
 artifacts/latest-transport-benchmark-bundle/
 .DS_Store
 .resilient_write/
+levis-paper/
 
 tmp/
