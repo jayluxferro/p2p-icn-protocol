@@ -59,19 +59,21 @@ def fragment_packet(packet: Packet, mtu: int = DEFAULT_MTU) -> list[bytes]:
     return fragments
 
 
-def reassemble_fragments(fragments: list[bytes]) -> Packet:
-    """Reassemble sorted raw fragment bytes into the original packet.
+def reassemble_fragments(fragments: list[bytes], *, seq: int = 0) -> Packet:
+    """Reassemble sorted raw fragment bytes into a finalized Packet.
 
     Verifies:
-    - No gaps in ``seqNum``
-    - All fragments share the same ``ndnPayloadHash`` and ``msgType``
+    - Each fragment passes RFC 1071 header checksum validation
+    - No gaps in ``seqNum`` and total count equals ``seqLen``
+    - All fragments share the same ``ndnPayloadHash``, ``msgType``, and ``seqLen``
     """
     if not fragments:
         raise ValueError("No fragments to reassemble")
 
     import struct
+    from .hash import internet_checksum16
 
-    # Decode each fragment's header to extract metadata.
+    # Decode each fragment's header and verify its RFC 1071 header checksum.
     decoded: list[tuple[int, int, bytes, int, bytes]] = []  # (seqNum, seqLen, name, msgType, optionalData)
     for raw in fragments:
         if len(raw) < LEVIS_HEADER_SIZE:
@@ -80,6 +82,12 @@ def reassemble_fragments(fragments: list[bytes]) -> Packet:
         msg_type = raw[28] & 0x07
         seq_num = struct.unpack_from(">I", raw, 29)[0]
         seq_len = struct.unpack_from(">I", raw, 33)[0]
+        checksum = struct.unpack_from(">H", raw, 37)[0]
+        computed = internet_checksum16(raw[:37])
+        if computed != checksum:
+            raise ValueError(
+                f"Fragment checksum mismatch: expected 0x{checksum:04x}, computed 0x{computed:04x}"
+            )
         optional = raw[LEVIS_HEADER_SIZE:]
         decoded.append((seq_num, seq_len, name, msg_type, optional))
 
@@ -92,6 +100,10 @@ def reassemble_fragments(fragments: list[bytes]) -> Packet:
     for i, (seq_num, seq_len, name, msg_type, _chunk) in enumerate(decoded):
         if seq_num != i:
             raise ValueError(f"Fragment gap at index {i}: expected seq={i}, got seq={seq_num}")
+        if seq_len != expected_count:
+            raise ValueError(
+                f"Fragment {i} seqLen mismatch: expected {expected_count}, got {seq_len}"
+            )
         if name != base_name:
             raise ValueError(
                 f"Fragment {i} ndnPayloadHash mismatch: "
@@ -102,6 +114,11 @@ def reassemble_fragments(fragments: list[bytes]) -> Packet:
                 f"Fragment {i} msgType mismatch: "
                 f"expected {base_msg_type}, got {msg_type}"
             )
+
+    if expected_count < 1 or len(decoded) != expected_count:
+        raise ValueError(
+            f"Missing fragments: expected {expected_count}, got {len(decoded)}"
+        )
 
     # Concatenate optionalData bytes in order.
     import json
@@ -114,14 +131,18 @@ def reassemble_fragments(fragments: list[bytes]) -> Packet:
         raise ValueError(f"Reassembled payload is not valid JSON: {exc}") from exc
 
     # Map wire msgType back to kind.
-    _TYPE_TO_KIND = {0: "discovery", 1: "discovery", 2: "request", 3: "response", 4: "ack"}
+    _TYPE_TO_KIND = {
+        0: "discovery",
+        1: "discovery_response",
+        2: "request",
+        3: "response",
+        4: "ack",
+    }
     kind = _TYPE_TO_KIND.get(base_msg_type, "discovery")
-
-    from .hash import internet_checksum16
 
     return Packet(
         kind=kind,
         name=base_name,
-        seq=0,  # reassembled packet has seq 0
+        seq=seq,
         payload=payload,
-    )
+    ).finalize()

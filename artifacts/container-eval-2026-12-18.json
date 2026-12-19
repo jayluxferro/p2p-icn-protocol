@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-12-18T21:48:00Z",
+  "environment": {
+    "platform": "Daedalus hardware-isolated Linux 6.12.28 aarch64 containers (1 vCPU, 256 MB RAM each)",
+    "containers": {
+      "levis-exp-go": {"image": "alpine:3.22", "ip": "192.168.64.23", "runtime": "Go 1.25.12 static binary"},
+      "levis-exp-ts": {"image": "node:20-alpine", "ip": "192.168.64.24", "runtime": "Node.js 20.20.2 / TypeScript"},
+      "levis-exp-py": {"image": "ubuntu:24.04", "ip": "192.168.64.25", "runtime": "Python 3.12.3 / OpenSSL 3.0.13"}
+    },
+    "scope_note": "Hardware-isolated Linux ARM64 VM containers on a shared virtual Ethernet bridge; not physical Wi-Fi or bare-metal Raspberry Pi/Jetson measurements."
+  },
+  "primitive_microbenchmark_go_linux_arm64": {
+    "iterations": 500000,
+    "rfc1071_37b_ns": 12.46,
+    "sha256_37b_ns": 57.04,
+    "speedup_rfc1071_vs_sha256": 4.58,
+    "blake2b224_ns": 154.93,
+    "hmac_sha256_150b_ns": 250.56,
+    "levis_codec_rt_ns": 53.67,
+    "rss_mb": 7.57,
+    "peak_mb": 8.09
+  },
+  "cross_container_udp_multicast_discovery": {
+    "sender": "levis-exp-py (192.168.64.25)",
+    "responder": "levis-exp-ts (192.168.64.24)",
+    "multicast_group": "239.255.0.1:5683",
+    "sent": 50,
+    "received": 50,
+    "mean_ms": 0.6971,
+    "p50_ms": 0.301,
+    "p95_ms": 0.7885
+  },
+  "cross_container_tcp_interop": {
+    "python_to_go_plain": {
+      "rss_mb": 20.539,
+      "peak_mb": 20.539,
+      "results": [
+        {"payload_bytes": 0, "wire_bytes": 75, "iterations": 200, "mean_ms": 0.1922, "p50_ms": 0.1732, "p95_ms": 0.315},
+        {"payload_bytes": 64, "wire_bytes": 140, "iterations": 200, "mean_ms": 0.1149, "p50_ms": 0.114, "p95_ms": 0.1264},
+        {"payload_bytes": 256, "wire_bytes": 333, "iterations": 200, "mean_ms": 0.1193, "p50_ms": 0.1176, "p95_ms": 0.1322},
+        {"payload_bytes": 512, "wire_bytes": 589, "iterations": 200, "mean_ms": 0.1195, "p50_ms": 0.1195, "p95_ms": 0.1304},
+        {"payload_bytes": 1024, "wire_bytes": 1102, "iterations": 200, "mean_ms": 0.117, "p50_ms": 0.1161, "p95_ms": 0.1313}
+      ]
+    },
+    "python_to_go_auth": {
+      "rss_mb": 19.301,
+      "peak_mb": 19.301,
+      "results": [
+        {"payload_bytes": 0, "wire_bytes": 304, "iterations": 200, "mean_ms": 0.2138, "p50_ms": 0.2077, "p95_ms": 0.3667},
+        {"payload_bytes": 64, "wire_bytes": 434, "iterations": 200, "mean_ms": 0.1351, "p50_ms": 0.1335, "p95_ms": 0.1528},
+        {"payload_bytes": 256, "wire_bytes": 820, "iterations": 200, "mean_ms": 0.1757, "p50_ms": 0.1428, "p95_ms": 0.158},
+        {"payload_bytes": 512, "wire_bytes": 1332, "iterations": 200, "mean_ms": 0.1527, "p50_ms": 0.1508, "p95_ms": 0.1621},
+        {"payload_bytes": 1024, "wire_bytes": 2358, "iterations": 200, "mean_ms": 0.1726, "p50_ms": 0.1712, "p95_ms": 0.1845}
+      ]
+    },
+    "typescript_to_go_plain": {
+      "rss_mb": 54.988,
+      "peak_mb": 54.988,
+      "results": [
+        {"payload_bytes": 0, "wire_bytes": 75, "iterations": 200, "mean_ms": 0.2217, "p50_ms": 0.1922, "p95_ms": 0.3724},
+        {"payload_bytes": 64, "wire_bytes": 140, "iterations": 200, "mean_ms": 0.1421, "p50_ms": 0.1411, "p95_ms": 0.1565},
+        {"payload_bytes": 256, "wire_bytes": 333, "iterations": 200, "mean_ms": 0.1282, "p50_ms": 0.1337, "p95_ms": 0.151},
+        {"payload_bytes": 512, "wire_bytes": 589, "iterations": 200, "mean_ms": 0.1336, "p50_ms": 0.132, "p95_ms": 0.1487},
+        {"payload_bytes": 1024, "wire_bytes": 1102, "iterations": 200, "mean_ms": 0.1319, "p50_ms": 0.1312, "p95_ms": 0.1531}
+      ]
+    },
+    "typescript_to_go_auth": {
+      "rss_mb": 51.125,
+      "peak_mb": 56.973,
+      "results": [
+        {"payload_bytes": 0, "wire_bytes": 304, "iterations": 200, "mean_ms": 0.2407, "p50_ms": 0.2281, "p95_ms": 0.372},
+        {"payload_bytes": 64, "wire_bytes": 434, "iterations": 200, "mean_ms": 0.1582, "p50_ms": 0.156, "p95_ms": 0.1738},
+        {"payload_bytes": 256, "wire_bytes": 820, "iterations": 200, "mean_ms": 0.1619, "p50_ms": 0.1603, "p95_ms": 0.1823},
+        {"payload_bytes": 512, "wire_bytes": 1332, "iterations": 200, "mean_ms": 0.174, "p50_ms": 0.1726, "p95_ms": 0.1968},
+        {"payload_bytes": 1024, "wire_bytes": 2358, "iterations": 200, "mean_ms": 0.2031, "p50_ms": 0.1858, "p95_ms": 0.2296}
+      ]
+    },
+    "go_loopback_plain": {
+      "rss_mb": 6.211,
+      "peak_mb": 6.211,
+      "results": [
+        {"payload_bytes": 0, "wire_bytes": 74, "iterations": 200, "mean_ms": 0.0539, "p50_ms": 0.0496, "p95_ms": 0.0958},
+        {"payload_bytes": 64, "wire_bytes": 139, "iterations": 200, "mean_ms": 0.0196, "p50_ms": 0.0152, "p95_ms": 0.0324},
+        {"payload_bytes": 256, "wire_bytes": 332, "iterations": 200, "mean_ms": 0.0202, "p50_ms": 0.017, "p95_ms": 0.0328},
+        {"payload_bytes": 512, "wire_bytes": 588, "iterations": 200, "mean_ms": 0.042, "p50_ms": 0.0423, "p95_ms": 0.0618},
+        {"payload_bytes": 1024, "wire_bytes": 1101, "iterations": 200, "mean_ms": 0.0467, "p50_ms": 0.0468, "p95_ms": 0.0623}
+      ]
+    },
+    "go_loopback_auth": {
+      "rss_mb": 8.172,
+      "peak_mb": 8.172,
+      "results": [
+        {"payload_bytes": 0, "wire_bytes": 302, "iterations": 200, "mean_ms": 0.0796, "p50_ms": 0.0775, "p95_ms": 0.1443},
+        {"payload_bytes": 64, "wire_bytes": 432, "iterations": 200, "mean_ms": 0.063, "p50_ms": 0.0573, "p95_ms": 0.0898},
+        {"payload_bytes": 256, "wire_bytes": 818, "iterations": 200, "mean_ms": 0.0676, "p50_ms": 0.066, "p95_ms": 0.0869},
+        {"payload_bytes": 512, "wire_bytes": 1330, "iterations": 200, "mean_ms": 0.0684, "p50_ms": 0.0667, "p95_ms": 0.083},
+        {"payload_bytes": 1024, "wire_bytes": 2356, "iterations": 200, "mean_ms": 0.0952, "p50_ms": 0.0745, "p95_ms": 0.0883}
+      ]
+    }
+  },
+  "dtls_psk_self_test_linux_vm": {
+    "backend": "emulated_psk_udp_record_layer",
+    "note": "Python 3.12 stdlib ssl on Ubuntu 24.04 / OpenSSL 3.0.13 does not expose ssl.PROTOCOL_DTLS; deploy/dtls.py exercises its emulated PSK UDP record layer as a functional stand-in.",
+    "handshake_ms": 0.15,
+    "rtt_ms_avg": 0.207,
+    "packets_echoed": 3,
+    "errors": []
+  }
+}

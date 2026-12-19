@@ -12,6 +12,16 @@ from collections.abc import Callable
 
 from .protocol import Packet
 
+MAX_FRAME_BYTES = 10 * 1024 * 1024  # 10 MiB hard cap against OOM frame-length DoS
+
+
+def _validate_frame_size(size: int) -> int:
+    if size == 0 or size > MAX_FRAME_BYTES:
+        raise ValueError(
+            f"TCP frame size {size} out of bounds (allowed: 1..{MAX_FRAME_BYTES} bytes)"
+        )
+    return size
+
 
 def _recv_exact(sock: socket.socket, size: int) -> bytes:
     """Receive exactly *size* bytes from a socket."""
@@ -45,7 +55,9 @@ class TcpTransport:
         frame = len(wire).to_bytes(4, "big") + wire
         self._sock.sendall(frame)
 
-        resp_len = int.from_bytes(_recv_exact(self._sock, 4), "big")
+        resp_len = _validate_frame_size(
+            int.from_bytes(_recv_exact(self._sock, 4), "big")
+        )
         resp_wire = _recv_exact(self._sock, resp_len)
         return Packet.decode_levis(resp_wire)
 
@@ -110,9 +122,11 @@ class TcpServer:
                 conn.settimeout(0.5)
                 try:
                     header = _recv_exact(conn, 4)
-                except (TimeoutError, ConnectionError, OSError):
+                except TimeoutError:
                     continue
-                size = int.from_bytes(header, "big")
+                except (ConnectionError, OSError):
+                    break
+                size = _validate_frame_size(int.from_bytes(header, "big"))
                 wire = _recv_exact(conn, size)
                 packet = Packet.decode_levis(wire)
 

@@ -14,6 +14,7 @@ from .protocol import (
     AuthenticatedChannel,
     FlowState,
     Packet,
+    build_discovery_response,
 )
 from .resilience import (
     build_stress_bundle,

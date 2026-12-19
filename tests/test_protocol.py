@@ -1304,3 +1304,72 @@ def test_save_transport_benchmark_default_path_and_cli_output(
     assert '"authenticated_levis"' in captured.out
     assert explicit.exists() is True
     assert (bundle_dir / "transport-summary.md").exists() is True
+
+
+def test_reassemble_rejects_trailing_missing_fragment_and_corrupted_checksum() -> None:
+    from p2p_icn_protocol.fragmentation import fragment_packet, reassemble_fragments
+
+    pkt = build_response(
+        "ndn/local/sensor",
+        seq=5,
+        data="A" * 200,
+        flow_id=fixture_flow_id(5),
+    )
+    frags = fragment_packet(pkt, mtu=100)
+    assert len(frags) >= 2
+
+    # Dropping trailing fragment must fail with missing fragments even when seqNum has no gap.
+    with pytest.raises(ValueError, match="Missing fragments"):
+        reassemble_fragments(frags[:-1])
+
+    # Corrupting a header byte must fail checksum verification.
+    corrupted = bytearray(frags[0])
+    corrupted[0] ^= 0xFF
+    with pytest.raises(ValueError, match="checksum mismatch"):
+        reassemble_fragments([bytes(corrupted), *frags[1:]])
+
+
+def test_discovery_response_encodes_wire_type_1_and_bypasses_flowstate() -> None:
+    from p2p_icn_protocol.protocol import build_discovery_response
+
+    pkt = build_discovery_response("ndn/local/sensor", ["ndn/local/sensor/temperature"], seq=3)
+    wire = pkt.encode_levis()
+    assert (wire[28] & 0x07) == 1
+    decoded = Packet.decode_levis(wire)
+    assert decoded.kind == "discovery_response"
+    assert decoded.payload == {"services": ["ndn/local/sensor/temperature"]}
+
+    flow = FlowState()
+    flow.observe(decoded, tick=1)
+    assert flow.status() == "idle"
+
+
+def test_fragmented_response_reassembles_verifies_and_completes_flowstate() -> None:
+    from p2p_icn_protocol.fragmentation import fragment_packet, reassemble_fragments
+
+    flow = FlowState()
+    req = build_request("ndn/local/sensor", seq=7, interest="telemetry/latest", flow_id="flow-frag-7")
+    flow.observe(req, tick=1)
+
+    resp = build_response("ndn/local/sensor", seq=7, data="T" * 300, flow_id="flow-frag-7")
+    frags = fragment_packet(resp, mtu=120)
+    assert len(frags) >= 3
+
+    rebuilt = reassemble_fragments(list(reversed(frags)), seq=7)
+    assert rebuilt.verify() is True
+    assert rebuilt.payload["data"] == "T" * 300
+
+    flow.observe(rebuilt, tick=2)
+    assert flow.status() == "awaiting_ack"
+    flow.observe(build_ack("ndn/local/sensor", seq=7, flow_id="flow-frag-7"), tick=3)
+    assert flow.status() == "completed"
+
+
+def test_tcp_frame_size_validation_rejects_oversized_and_zero_frames() -> None:
+    from p2p_icn_protocol.tcp_transport import MAX_FRAME_BYTES, _validate_frame_size
+
+    assert _validate_frame_size(39) == 39
+    with pytest.raises(ValueError, match="out of bounds"):
+        _validate_frame_size(0)
+    with pytest.raises(ValueError, match="out of bounds"):
+        _validate_frame_size(MAX_FRAME_BYTES + 1)

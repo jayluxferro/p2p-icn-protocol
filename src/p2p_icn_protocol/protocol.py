@@ -16,21 +16,17 @@ from .hash import blake2b224, internet_checksum16
 _FIXED_HEADER_SIZE = 39  # 28 (hash) + 1 (msgType) + 4 (seqNum) + 4 (seqLen) + 2 (checksum)
 
 _KIND_TO_LEVIS_TYPE: dict[str, int] = {
-    "discovery": 0,   # DiscoveryRequest
-    "request":   2,   # Request
-    "response":  3,   # Response
-    "ack":        4,  # Acknowledgment
+    "discovery": 0,           # DiscoveryRequest
+    "discovery_response": 1,  # DiscoveryResponse
+    "request": 2,             # Request
+    "response": 3,            # Response
+    "ack": 4,                 # Acknowledgment
 }
 _LEVIS_TYPE_TO_KIND: dict[int, str] = {v: k for k, v in _KIND_TO_LEVIS_TYPE.items()}
-# Discovery type 1 (DiscoveryResponse) is used on the wire but maps to "discovery" kind.
-_LEVIS_TYPE_TO_KIND[1] = "discovery"
-_KIND_TO_LEVIS_TYPE.setdefault("discovery", 0)  # outgoing uses type 0
 
-_ALLOWED_KINDS = {"discovery", "request", "response", "ack"}
+_ALLOWED_KINDS = {"discovery", "discovery_response", "request", "response", "ack"}
+_DISCOVERY_KINDS = {"discovery", "discovery_response"}
 _FLOW_CONTROL_KINDS = {"request", "response", "ack"}
-
-# Discovery response type on the wire is 1 (distinct from request=0).
-_DISCOVERY_RESPONSE_LEVIS_TYPE = 1
 
 
 def _canonical_json(obj: dict[str, Any]) -> str:
@@ -369,7 +365,7 @@ class FlowState:
 
     def observe(self, packet: Packet, tick: int | None = None) -> None:
         self._validate_observed_packet(packet)
-        if packet.kind == "discovery":
+        if packet.kind in _DISCOVERY_KINDS:
             return
 
         flow_id = self._flow_identity(packet)
@@ -479,6 +475,12 @@ def build_packet(
 
 def build_discovery(name: str, seq: int = 0) -> Packet:
     return build_packet("discovery", name, seq, {"probe": True})
+
+
+def build_discovery_response(
+    name: str, services: list[str], seq: int = 0
+) -> Packet:
+    return build_packet("discovery_response", name, seq, {"services": list(services)})
 
 
 def new_flow_id() -> str:

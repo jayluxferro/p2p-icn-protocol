@@ -17,11 +17,14 @@ Content names are **never** sent on the wire — only their 28-byte Blake2b-224 
 - **Fragmentation** — MTU-aware split/reassemble matching the TS implementation
 - **UDP multicast transport** — `UdpTransport` for discovery and broadcast
 - **TCP unicast transport** — `TcpTransport` / `TcpServer` with length-prefixed framing
-- **Stress matrix** — 14+ deterministic scenarios with JSON output matching cross-language schema
-- **Transport benchmark** — Codec microbenchmark + localhost TCP loopback
-- **SVG figure generation** — Dependency-free manuscript figures from benchmark JSON
-- **Golden fixtures** — Binary `.bin` files for cross-language interop verification
-- **63 pytest tests** — Full coverage of packet, flow, auth, fragmentation, resilience, and transport
+- **Stress matrix** — 8 deterministic scenarios (4 loss budgets + 4 fault/poisoning rejections) with bit-identical JSON output across Python, TypeScript, and Go
+- **Transport & protocol benchmarks** — Local codec/loopback benchmarks, 3-VM cross-language interop (`artifacts/container-eval-2026-12-18.json`), and head-to-head Levis vs. CoAP (RFC 7252) vs. MQTT 3.1.1 (Mosquitto) baselines (`artifacts/ieee-access-baselines-2026-12-19.json`)
+- **SVG/TikZ figure generation** — Reproducible manuscript figures (`paper/figures/`)
+- **Golden fixtures** — 7 binary `.bin` files for cross-language interop verification
+- **67 pytest tests** — Full coverage of packet, flow, auth, fragmentation, resilience, and transport (187 leaf tests combined with Go `v2` and TypeScript)
+- **Automated 3-language interop verifier** — `scripts/verify_interop.py` verifies all 7 golden `.bin` fixtures and 8 stress scenarios match identically across Python, TypeScript, and Go
+- **IEEE *Access* Manuscript** — `paper/Levis-IEEE-Access.tex` → `paper/Levis-IEEE-Access.pdf` (13 pages, 44 DOI-verified references)
+- **Plain-English Concept Guide** — [docs/CONCEPT-GUIDE.md](docs/CONCEPT-GUIDE.md) explains Levis end to end in under 5 minutes
 
 ## Layout
 
@@ -39,7 +42,7 @@ src/p2p_icn_protocol/
 ├── udp_transport.py     # UDP multicast transport
 ├── tcp_transport.py     # TCP client + server
 tests/
-├── test_protocol.py     # 63 tests
+├── test_protocol.py     # 67 tests
 fixtures/
 ├── packet-*.bin         # Golden wire-format fixtures
 ├── envelope-auth.bin    # Auth envelope fixture
@@ -59,7 +62,8 @@ deploy/
 
 ```bash
 uv sync --group dev
-uv run pytest -q                                    # 63 tests
+uv run pytest -q                                    # 67 tests
+uv run python scripts/verify_interop.py             # 3-language interop check
 uv run p2p-icn-demo                                 # Happy-path exchange
 uv run p2p-icn-resilience --mode stress             # Stress matrix
 uv run p2p-icn-resilience --mode stress \
@@ -104,24 +108,24 @@ assert flow.completed
 
 | Decision | Rationale |
 |---|---|
-| Blake2b-224 for content hashing | 28 bytes fits one cache line; faster than SHA-256 on ARM |
-| Internet checksum (RFC 1071) | < 50 ns vs ~1.2 µs for SHA-256 header integrity |
-| Bounded flow cache (8 entries) | Survives 2 consecutive losses (common WiFi burst pattern) |
-| Single binary wire format | Cross-language interop guaranteed by frozen spec |
+| Blake2b-224 for content hashing | 28 bytes fits one cache line; 154.93 ns in Go ARM64 |
+| Internet checksum (RFC 1071) | 12.46 ns vs 57.04 ns for SHA-256 over 37 B in Go ARM64 (4.58x faster) |
+| Bounded flow cache (8 entries) | Rejects completed-flow replays; default `max_retries=2` survives 2 consecutive losses |
+| Single binary wire format | Cross-language interop guaranteed by frozen spec and `verify_interop.py` |
 | Separable layers | Wire → flow → auth → transport; each testable in isolation |
 
 ## Sister Repositories
 
 | Language | Repository | Description |
 |----------|-----------|-------------|
-| **TypeScript** | [`jayluxferro/levis-ts-client`](https://github.com/jayluxferro/levis-ts-client) | Browser & Node.js client library |
-| **Go** | [`jayluxferro/levis`](https://github.com/jayluxferro/levis) | Embedded Linux targets (Raspberry Pi, Jetson, Tegra) |
+| **TypeScript** | [`jayluxferro/levis-ts-client`](https://github.com/jayluxferro/levis-ts-client) | Browser & Node.js client library (49 tests) |
+| **Go** | [`jayluxferro/levis`](https://github.com/jayluxferro/levis) | Embedded Linux targets (`v2`: 71 leaf tests, 6.21–8.17 MB peak RSS) |
 
-All three share the same wire format, FlowState semantics, and pass the same stress matrix scenarios.
+All three share the same wire format, FlowState semantics, and pass the same 8-scenario stress matrix and 7 golden binary fixtures.
 
-## Next Milestones
+## Next Milestones (Post-Submission / Future Work)
 
-- Live LAN/WiFi benchmarks → populate paper results tables
-- Constrained-device profiles → Pi/Jetson RAM/CPU/power data
-- DTLS integration → handshake + session resumption benchmarks
-- Paper revision → address reviewer comments, submit final PDF
+- Compact binary MAC/AEAD trailer to replace the reference hex-in-JSON `AuthenticatedChannel` (+336 B overhead)
+- Native DTLS 1.3 transport integration (`pion/dtls` in Go, OpenSSL 3 bindings in Python)
+- Physical IEEE 802.11 / IEEE 802.15.4 hardware testbed (Raspberry Pi + ESP32/nRF52 airtime & energy profiling)
+- Multi-hop Pool Gateway FIB convergence and Content Store hit-ratio evaluation at scale

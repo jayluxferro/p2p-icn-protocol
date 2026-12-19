@@ -67,7 +67,7 @@ Every Request/Response/Acknowledgment triplet shares a `flow_id` — a UUID stri
 | # | Scenario | Behavior |
 |---|---|---|
 | 1 | First request arrives | Bind flow_id, seq, content name hash. Enter `awaiting_response`. |
-| 2 | Matching response arrives | Record response checksum. Enter `awaiting_ack`. |
+| 2 | Matching response arrives | Record response Blake2b-224 fingerprint. Enter `awaiting_ack`. |
 | 3 | Matching ack arrives | Mark flow completed. Cache flow_id for replay rejection. |
 | 4 | Duplicate request with same fingerprint | Tolerate as retry (increment retry count). |
 | 5 | Duplicate request with different fingerprint | Reject — doesn't match original binding. |
@@ -99,7 +99,7 @@ An optional HMAC-based envelope that wraps any packet for integrity and replay p
 {"channel_id":"...","nonce":"...","packet_hex":"...","mac":"..."}
 ```
 
-**MAC:** HMAC-SHA256 over the canonical JSON of `{channel_id, transport, nonce, packet_hex}`, keyed with a shared secret.
+**MAC:** HMAC-SHA256 over the canonical JSON of `{channel_id, nonce, packet_hex}`, keyed with a shared secret.
 
 **Replay protection:** Sliding window of seen nonces (default window: 32). Nonces are UUIDs.
 
@@ -427,7 +427,7 @@ levis-go/
 │   └── levis-demo/        # CLI: demo exchange
 └── v2_test/
     ├── packet_test.go
-    ├── flow_test.go       # All 14 scenarios
+    ├── flow_test.go       # Full 18-rule FlowState & 8 stress scenarios
     ├── auth_test.go
     ├── fragment_test.go
     └── transport_test.go
@@ -512,7 +512,7 @@ func (ac *AuthenticatedChannel) Decode(wire []byte) (*LevisPacket, error)
 - Use `net` package for UDP/TCP (standard library)
 - UUID generation: `github.com/google/uuid` or `crypto/rand` + formatting
 - Legacy Go LiMP v1 compat: the `v1/` package preserves the published 2-byte format exactly as it appeared in Technologies 2022
-- Tests use `testing` package; table-driven tests for the 14 scenarios
+- Tests use `testing` package; table-driven tests covering all 18 FlowState rules and the 8 cross-language stress scenarios
 - CLI tools use `flag` package
 
 ---

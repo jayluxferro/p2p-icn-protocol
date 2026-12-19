@@ -1,0 +1,103 @@
+{
+  "verified_at": "2026-12-19T09:07:39.682726+00:00",
+  "fixture_count": 7,
+  "decoded_checks": 6,
+  "fixtures_python_equals_typescript": true,
+  "fixtures_python_equals_go": true,
+  "fixtures_all_equal": true,
+  "stress_python_equals_typescript": true,
+  "stress_python_equals_go": true,
+  "stress_all_equal": true,
+  "decoded_records": [
+    {
+      "file": "packet-discovery.bin",
+      "hash_hex": "80d4a1e561d8d373f0ca9f48bfa0274bfa43c69e155ea201ca5f04d1",
+      "msg_type": 0,
+      "seq_num": 0,
+      "seq_len": 1,
+      "checksum": 59526,
+      "wire_bytes": 53,
+      "payload": {
+        "probe": true
+      }
+    },
+    {
+      "file": "packet-request.bin",
+      "hash_hex": "80d4a1e561d8d373f0ca9f48bfa0274bfa43c69e155ea201ca5f04d1",
+      "msg_type": 2,
+      "seq_num": 1,
+      "seq_len": 1,
+      "checksum": 58758,
+      "wire_bytes": 89,
+      "payload": {
+        "flow_id": "flow-1",
+        "interest": "telemetry/latest"
+      }
+    },
+    {
+      "file": "packet-response.bin",
+      "hash_hex": "80d4a1e561d8d373f0ca9f48bfa0274bfa43c69e155ea201ca5f04d1",
+      "msg_type": 3,
+      "seq_num": 1,
+      "seq_len": 1,
+      "checksum": 58502,
+      "wire_bytes": 85,
+      "payload": {
+        "data": "temperature=25.0",
+        "flow_id": "flow-1"
+      }
+    },
+    {
+      "file": "packet-ack.bin",
+      "hash_hex": "80d4a1e561d8d373f0ca9f48bfa0274bfa43c69e155ea201ca5f04d1",
+      "msg_type": 4,
+      "seq_num": 1,
+      "seq_len": 1,
+      "checksum": 58246,
+      "wire_bytes": 69,
+      "payload": {
+        "flow_id": "flow-1",
+        "ok": true
+      }
+    },
+    {
+      "file": "packet-fragmented-reassembled",
+      "hash_hex": "80d4a1e561d8d373f0ca9f48bfa0274bfa43c69e155ea201ca5f04d1",
+      "msg_type": 3,
+      "seq_num": 0,
+      "seq_len": 2,
+      "checksum": 58502,
+      "wire_bytes": 224,
+      "payload": {
+        "data": "sensor-01=temperature:20.0;humidity:45|sensor-02=temperature:20.3;humidity:46|sensor-03=temperature:20.6;humidity:47",
+        "flow_id": "flow-1"
+      }
+    },
+    {
+      "file": "envelope-auth.bin",
+      "hash_hex": "80d4a1e561d8d373f0ca9f48bfa0274bfa43c69e155ea201ca5f04d1",
+      "msg_type": 2,
+      "seq_num": 1,
+      "seq_len": 1,
+      "checksum": 58758,
+      "wire_bytes": 289,
+      "payload": {
+        "flow_id": "flow-1",
+        "interest": "test"
+      }
+    }
+  ],
+  "stress_summary": {
+    "completed": 3,
+    "rejected": 4,
+    "timed_out": 1
+  },
+  "manuscript_summary": {
+    "completed_scenarios": 3,
+    "timed_out_scenarios": 1,
+    "rejected_scenarios": 4,
+    "average_completed_latency_ticks": 6.0,
+    "max_completed_latency_ticks": 10,
+    "average_completed_packet_count": 4.0
+  }
+}

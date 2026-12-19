@@ -18,8 +18,8 @@ class UdpTransport:
 
     def __init__(
         self,
-        multicast_address: str = "224.0.0.1",
-        port: int = 5353,
+        multicast_address: str = "239.255.0.1",
+        port: int = 5683,
         bind_address: str = "0.0.0.0",
     ) -> None:
         self.multicast_address = multicast_address

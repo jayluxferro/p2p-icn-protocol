@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-19T08:48:00Z",
+  "environment": {
+    "platform": "3 hardware-isolated Linux 6.12.28 aarch64 VMs (Alpine 3.22, 1 vCPU, 256 MB RAM each) on shared virtual Ethernet bridge",
+    "nodes": {
+      "levis-base-srv": {"ip": "192.168.64.26", "services": ["Levis 3-way TCP :5681", "Levis 3-way UDP :5684", "CoAP RFC 7252 UDP :5685", "Eclipse Mosquitto 2.0.21 :1883 (set_tcp_nodelay true, Peak RSS 1.31 MB)"]},
+      "levis-base-cli": {"ip": "192.168.64.27", "role": "Client benchmark runner (Python 3.12.16)"},
+      "levis-base-sub": {"ip": "192.168.64.28", "role": "MQTT 3.1.1 QoS 1 responder (2-hop brokered IoT peer)"}
+    },
+    "script": "scripts/container_eval_baselines.py"
+  },
+  "mosquitto_broker_rss_mb": 1.313,
+  "head_to_head_200_iters": {
+    "levis_udp_3way_flowstate": [
+      {"payload_bytes": 64, "req_wire_bytes": 140, "resp_wire_bytes": 136, "ack_wire_bytes": 72, "total_wire_bytes": 348, "n": 200, "mean_ms": 0.3011, "stdev_ms": 0.093, "p50_ms": 0.2756, "p95_ms": 0.4698, "p99_ms": 0.6276},
+      {"payload_bytes": 256, "req_wire_bytes": 333, "resp_wire_bytes": 329, "ack_wire_bytes": 73, "total_wire_bytes": 735, "n": 200, "mean_ms": 0.1952, "stdev_ms": 0.0211, "p50_ms": 0.1898, "p95_ms": 0.2305, "p99_ms": 0.2819},
+      {"payload_bytes": 512, "req_wire_bytes": 589, "resp_wire_bytes": 585, "ack_wire_bytes": 73, "total_wire_bytes": 1247, "n": 200, "mean_ms": 0.1987, "stdev_ms": 0.0289, "p50_ms": 0.1899, "p95_ms": 0.2502, "p99_ms": 0.3175},
+      {"payload_bytes": 1024, "req_wire_bytes": 1102, "resp_wire_bytes": 1098, "ack_wire_bytes": 74, "total_wire_bytes": 2274, "n": 200, "mean_ms": 0.1963, "stdev_ms": 0.0224, "p50_ms": 0.1912, "p95_ms": 0.2296, "p99_ms": 0.2979}
+    ],
+    "levis_tcp_3way_flowstate": [
+      {"payload_bytes": 64, "req_wire_bytes": 140, "resp_wire_bytes": 136, "ack_wire_bytes": 72, "total_wire_bytes": 348, "n": 200, "mean_ms": 0.271, "stdev_ms": 0.1008, "p50_ms": 0.2479, "p95_ms": 0.4557, "p99_ms": 0.639},
+      {"payload_bytes": 256, "req_wire_bytes": 333, "resp_wire_bytes": 329, "ack_wire_bytes": 73, "total_wire_bytes": 735, "n": 200, "mean_ms": 0.1934, "stdev_ms": 0.0138, "p50_ms": 0.1925, "p95_ms": 0.2135, "p99_ms": 0.2348},
+      {"payload_bytes": 512, "req_wire_bytes": 589, "resp_wire_bytes": 585, "ack_wire_bytes": 73, "total_wire_bytes": 1247, "n": 200, "mean_ms": 0.198, "stdev_ms": 0.012, "p50_ms": 0.1967, "p95_ms": 0.2182, "p99_ms": 0.2321},
+      {"payload_bytes": 1024, "req_wire_bytes": 1102, "resp_wire_bytes": 1098, "ack_wire_bytes": 74, "total_wire_bytes": 2274, "n": 200, "mean_ms": 0.2129, "stdev_ms": 0.0139, "p50_ms": 0.2111, "p95_ms": 0.2367, "p99_ms": 0.2491}
+    ],
+    "coap_rfc7252_udp_con": [
+      {"payload_bytes": 64, "req_wire_bytes": 100, "resp_wire_bytes": 71, "total_wire_bytes": 171, "n": 200, "mean_ms": 0.2059, "stdev_ms": 0.0631, "p50_ms": 0.1875, "p95_ms": 0.2913, "p99_ms": 0.4651},
+      {"payload_bytes": 256, "req_wire_bytes": 292, "resp_wire_bytes": 263, "total_wire_bytes": 555, "n": 200, "mean_ms": 0.1121, "stdev_ms": 0.0215, "p50_ms": 0.1062, "p95_ms": 0.1539, "p99_ms": 0.194},
+      {"payload_bytes": 512, "req_wire_bytes": 548, "resp_wire_bytes": 519, "total_wire_bytes": 1067, "n": 200, "mean_ms": 0.106, "stdev_ms": 0.0131, "p50_ms": 0.1042, "p95_ms": 0.12, "p99_ms": 0.1566},
+      {"payload_bytes": 1024, "req_wire_bytes": 1060, "resp_wire_bytes": 1031, "total_wire_bytes": 2091, "n": 200, "mean_ms": 0.1128, "stdev_ms": 0.0212, "p50_ms": 0.1066, "p95_ms": 0.1483, "p99_ms": 0.2132}
+    ],
+    "mqtt_311_qos1_mosquitto_nodelay": [
+      {"payload_bytes": 64, "client_side_wire_bytes": 213, "total_2hop_wire_bytes": 426, "n": 200, "mean_ms": 0.3682, "stdev_ms": 0.1722, "p50_ms": 0.3392, "p95_ms": 0.7188, "p99_ms": 0.7943},
+      {"payload_bytes": 256, "client_side_wire_bytes": 598, "total_2hop_wire_bytes": 1196, "n": 200, "mean_ms": 0.2197, "stdev_ms": 0.0307, "p50_ms": 0.2117, "p95_ms": 0.2765, "p99_ms": 0.3646},
+      {"payload_bytes": 512, "client_side_wire_bytes": 1110, "total_2hop_wire_bytes": 2220, "n": 200, "mean_ms": 0.2246, "stdev_ms": 0.0191, "p50_ms": 0.2218, "p95_ms": 0.2397, "p99_ms": 0.288},
+      {"payload_bytes": 1024, "client_side_wire_bytes": 2134, "total_2hop_wire_bytes": 4268, "n": 200, "mean_ms": 0.1927, "stdev_ms": 0.0418, "p50_ms": 0.1725, "p95_ms": 0.2515, "p99_ms": 0.3452}
+    ]
+  },
+  "stochastic_loss_jitter_sweep": {
+    "config": {"flows_per_rate": 80, "max_retries": 2, "rto_ms": 25.0, "mean_rtt_ms": 10.0, "jitter_ms": 4.0},
+    "levis_udp": [
+      {"oneway_loss_rate": 0.0, "completed": 80, "total": 80, "delivery_rate_pct": 100.0, "avg_packets": 3.0, "mean_ms": 12.3733, "stdev_ms": 2.6473, "p50_ms": 12.043, "p95_ms": 15.6378},
+      {"oneway_loss_rate": 0.05, "completed": 80, "total": 80, "delivery_rate_pct": 100.0, "avg_packets": 3.06, "mean_ms": 14.7419, "stdev_ms": 8.9425, "p50_ms": 12.5946, "p95_ms": 40.2536},
+      {"oneway_loss_rate": 0.10, "completed": 80, "total": 80, "delivery_rate_pct": 100.0, "avg_packets": 3.21, "mean_ms": 20.1584, "stdev_ms": 16.0716, "p50_ms": 12.9913, "p95_ms": 50.8558},
+      {"oneway_loss_rate": 0.20, "completed": 75, "total": 80, "delivery_rate_pct": 93.75, "avg_packets": 3.40, "mean_ms": 27.3483, "stdev_ms": 23.6143, "p50_ms": 13.9916, "p95_ms": 84.8634}
+    ],
+    "coap_udp": [
+      {"oneway_loss_rate": 0.0, "completed": 80, "total": 80, "delivery_rate_pct": 100.0, "avg_packets": 2.0, "mean_ms": 11.8889, "stdev_ms": 1.6192, "p50_ms": 11.9179, "p95_ms": 14.6201},
+      {"oneway_loss_rate": 0.05, "completed": 79, "total": 80, "delivery_rate_pct": 98.75, "avg_packets": 2.16, "mean_ms": 17.9412, "stdev_ms": 15.1631, "p50_ms": 12.1737, "p95_ms": 50.8895},
+      {"oneway_loss_rate": 0.10, "completed": 78, "total": 80, "delivery_rate_pct": 97.50, "avg_packets": 2.23, "mean_ms": 20.3719, "stdev_ms": 17.2384, "p50_ms": 12.6002, "p95_ms": 54.8249},
+      {"oneway_loss_rate": 0.20, "completed": 73, "total": 80, "delivery_rate_pct": 91.25, "avg_packets": 2.51, "mean_ms": 30.2417, "stdev_ms": 27.0439, "p50_ms": 13.2226, "p95_ms": 85.4177}
+    ]
+  }
+}
