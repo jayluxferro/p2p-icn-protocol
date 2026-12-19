@@ -155,7 +155,7 @@ Under a **0%–20% one-way stochastic UDP loss sweep** (80 flows/rate, `10 ± 4 
 
 ---
 
-## 8. Verify Everything Yourself (3 Commands)
+## 8. Verify Everything Yourself (2 Commands)
 
 From the `p2p-icn-protocol/` directory:
 
@@ -167,7 +167,4 @@ uv run pytest -q
 
 # 2. Mechanically verify all 7 golden .bin fixtures + 8 stress scenarios match across Python, TS, and Go
 uv run python scripts/verify_interop.py
-
-# 3. Rebuild the 13-page IEEE Access manuscript PDF cleanly
-(cd paper && latexmk -pdf Levis-IEEE-Access.tex)
 ```

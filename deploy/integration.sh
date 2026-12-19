@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Daedalus-based multi-node integration test harness for Levis protocol
+# Container-based multi-node integration test harness for Levis protocol
 # =============================================================================
 # Spins up N containerized IoT nodes, runs cross-node protocol tests,
 # captures pcaps, tests adversarial scenarios, and tears down cleanly.
 #
 # Prerequisites:
-#   daedalus must be running (daedalus_health shows apiserver_running: true)
+#   Linux container CLI (`/usr/local/bin/container`) must be running
 #
 # Usage:
 #   ./deploy/integration.sh quick       # 3 nodes, fast smoke test
@@ -394,7 +394,7 @@ teardown_all() {
 
 MODE="${1:-quick}"
 
-echo "=== P2P-ICN Levis Daedalus Integration Tests ==="
+echo "=== P2P-ICN Levis Container Integration Tests ==="
 echo "Mode:    ${MODE}"
 echo "Results: ${RESULTS_DIR}"
 echo ""

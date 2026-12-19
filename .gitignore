@@ -5,14 +5,6 @@ __pycache__/
 dist/
 artifacts/latest-stress-bundle/
 artifacts/latest-transport-benchmark-bundle/
-paper/*.aux
-paper/*.bbl
-paper/*.blg
-paper/*.fdb_latexmk
-paper/*.fls
-paper/*.log
-paper/*.out
-paper/*.synctex.gz
 .DS_Store
 .resilient_write/
 

@@ -19,11 +19,10 @@ Content names are **never** sent on the wire — only their 28-byte Blake2b-224 
 - **TCP unicast transport** — `TcpTransport` / `TcpServer` with length-prefixed framing
 - **Stress matrix** — 8 deterministic scenarios (4 loss budgets + 4 fault/poisoning rejections) with bit-identical JSON output across Python, TypeScript, and Go
 - **Transport & protocol benchmarks** — Local codec/loopback benchmarks, 3-VM cross-language interop (`artifacts/container-eval-2026-12-18.json`), and head-to-head Levis vs. CoAP (RFC 7252) vs. MQTT 3.1.1 (Mosquitto) baselines (`artifacts/ieee-access-baselines-2026-12-19.json`)
-- **SVG/TikZ figure generation** — Reproducible manuscript figures (`paper/figures/`)
+- **SVG figure generation** — Dependency-free benchmark charts via `p2p_icn_protocol.manuscript`
 - **Golden fixtures** — 7 binary `.bin` files for cross-language interop verification
 - **67 pytest tests** — Full coverage of packet, flow, auth, fragmentation, resilience, and transport (187 leaf tests combined with Go `v2` and TypeScript)
 - **Automated 3-language interop verifier** — `scripts/verify_interop.py` verifies all 7 golden `.bin` fixtures and 8 stress scenarios match identically across Python, TypeScript, and Go
-- **IEEE *Access* Manuscript** — `paper/Levis-IEEE-Access.tex` → `paper/Levis-IEEE-Access.pdf` (13 pages, 44 DOI-verified references)
 - **Plain-English Concept Guide** — [docs/CONCEPT-GUIDE.md](docs/CONCEPT-GUIDE.md) explains Levis end to end in under 5 minutes
 
 ## Layout
